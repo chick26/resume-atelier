@@ -100,15 +100,14 @@ body.theme-light .lapis-cv:where(.resume-layout-styled).lapis-cv-zh {
 .lapis-cv.resume-layout-styled ul.resume-section-tags {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.5mm;
-  row-gap: var(--resume-list-gap);
-  padding: 0 !important;
+  gap: var(--resume-list-gap) 1.5mm;
+  padding: 0;
   list-style: none;
 }
 .lapis-cv.resume-layout-styled ul.resume-section-tags > li {
   max-width: 100%;
-  margin: 0 !important;
-  padding: .25mm 1.6mm !important;
+  margin: 0;
+  padding: .25mm 1.6mm;
   border: .5pt solid var(--border-color);
   border-radius: 1.5mm;
   overflow-wrap: anywhere;

@@ -1,58 +1,57 @@
 /* Base text — unified serif, crisp lining numerals */
-.lapis-cv:where(.resume-layout-styled) p,
-.lapis-cv:where(.resume-layout-styled) li {
-  font-family: var(--text-font) !important;
+.lapis-cv.resume-layout-styled p,
+.lapis-cv.resume-layout-styled li {
+  font-family: var(--text-font);
   font-size: var(--text-size);
   line-height: var(--line-height);
   color: var(--text-normal);
   font-variant-numeric: lining-nums;
 }
 
-.lapis-cv:where(.resume-layout-styled) a,
-.lapis-cv:where(.resume-layout-styled) a span {
-  font-family: var(--link-font) !important;
+.lapis-cv.resume-layout-styled a,
+.lapis-cv.resume-layout-styled a span {
+  font-family: var(--link-font);
   color: var(--link-color);
   text-decoration: none;
   font-weight: 400;
 }
 
-.lapis-cv:where(.resume-layout-styled) .external-link {
+.lapis-cv.resume-layout-styled .external-link {
   background-image: none;
   padding-right: 0;
 }
 
-.lapis-cv:where(.resume-layout-styled) code {
-  font-family: var(--code-font) !important;
-  font-size: inherit !important;
+.lapis-cv.resume-layout-styled code {
+  font-family: var(--code-font);
+  font-size: inherit;
   font-variant-numeric: lining-nums tabular-nums;
-  background: transparent !important;
-  background-color: transparent !important;
-  color: var(--text-normal) !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+  background: transparent;
+  color: var(--text-normal);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.lapis-cv:where(.resume-layout-styled) strong,
-.lapis-cv:where(.resume-layout-styled) b {
+.lapis-cv.resume-layout-styled strong,
+.lapis-cv.resume-layout-styled b {
   color: var(--text-strong);
   font-weight: 700;
 }
 
 /* Headings */
-.lapis-cv:where(.resume-layout-styled) h1,
-.lapis-cv:where(.resume-layout-styled) h2,
-.lapis-cv:where(.resume-layout-styled) h3,
-.lapis-cv:where(.resume-layout-styled) h4,
-.lapis-cv:where(.resume-layout-styled) h5,
-.lapis-cv:where(.resume-layout-styled) h6 {
-  font-family: var(--title-font) !important;
+.lapis-cv.resume-layout-styled h1,
+.lapis-cv.resume-layout-styled h2,
+.lapis-cv.resume-layout-styled h3,
+.lapis-cv.resume-layout-styled h4,
+.lapis-cv.resume-layout-styled h5,
+.lapis-cv.resume-layout-styled h6 {
+  font-family: var(--title-font);
   font-weight: 700;
   font-variant-numeric: lining-nums;
 }
 
-.lapis-cv:where(.resume-layout-styled) h1 {
+.lapis-cv.resume-layout-styled h1 {
   color: var(--h1-color);
   font-size: var(--h1-size);
   line-height: 1.12;
@@ -63,7 +62,7 @@
   margin: 0 0 1mm 0;
 }
 
-.lapis-cv:where(.resume-layout-styled) h2 {
+.lapis-cv.resume-layout-styled h2 {
   display: flex;
   align-items: center;
   gap: 1.3mm;
@@ -73,13 +72,16 @@
   letter-spacing: 0.075em;
   text-transform: uppercase;
   border-bottom: 0.75pt solid var(--border-color);
-  margin-top: var(--resume-heading-top) !important;
-  margin-bottom: var(--resume-heading-bottom) !important;
   padding: 0 0 0.65mm 0;
 }
 
-.lapis-cv:where(.resume-layout-styled) h2 > .resume-layout-icon {
-  font-family: var(--icon-font) !important;
+/* Obsidian also sets heading spacing based on the preceding Markdown block. */
+.lapis-cv.resume-layout-styled.resume-atelier-note h2 {
+  margin-top: var(--resume-heading-top);
+  margin-bottom: var(--resume-heading-bottom);
+}
+
+.lapis-cv.resume-layout-styled h2 > .resume-layout-icon {
   font-weight: 400;
   font-size: 1.02em;
   letter-spacing: 0;
@@ -89,63 +91,63 @@
   transform: translateY(-0.03em);
 }
 
-.lapis-cv:where(.resume-layout-styled) h3,
-.lapis-cv:where(.resume-layout-styled) h4,
-.lapis-cv:where(.resume-layout-styled) h5,
-.lapis-cv:where(.resume-layout-styled) h6 {
+.lapis-cv.resume-layout-styled h3,
+.lapis-cv.resume-layout-styled h4,
+.lapis-cv.resume-layout-styled h5,
+.lapis-cv.resume-layout-styled h6 {
   color: var(--h3-color);
   font-size: var(--h3-size);
   line-height: 1.3;
   letter-spacing: -0.005em;
 }
 
-.lapis-cv:where(.resume-layout-styled) h3 a,
-.lapis-cv:where(.resume-layout-styled) h4 a,
-.lapis-cv:where(.resume-layout-styled) h5 a,
-.lapis-cv:where(.resume-layout-styled) h6 a {
+.lapis-cv.resume-layout-styled h3 a,
+.lapis-cv.resume-layout-styled h4 a,
+.lapis-cv.resume-layout-styled h5 a,
+.lapis-cv.resume-layout-styled h6 a {
   font-size: calc(var(--h3-size) - 0.5pt);
   font-weight: 400;
 }
 
-.lapis-cv:where(.resume-layout-styled) :is(h1, h3, h4, h5, h6, blockquote, p, li p) {
+.lapis-cv.resume-layout-styled :is(h1, h3, h4, h5, h6, blockquote, p, li p) {
   margin-top: 0;
   margin-bottom: 0;
 }
 
 /* Contact row beneath name */
-.lapis-cv:where(.resume-layout-styled) blockquote,
-.lapis-cv:where(.resume-layout-styled) blockquote * {
+.lapis-cv.resume-layout-styled blockquote,
+.lapis-cv.resume-layout-styled blockquote * {
   line-height: 1.35;
   padding: 0;
-  border-inline-start: 0 !important;
-  border-left: 0 !important;
-  background: transparent !important;
+  border-inline-start: 0;
+  border-left: 0;
+  background: transparent;
   font-size: var(--blockquote-size);
 }
 
-.lapis-cv:where(.resume-layout-styled) blockquote {
-  margin: 0 0 2mm 0 !important;
+.lapis-cv.resume-layout-styled blockquote {
+  margin: 0 0 2mm 0;
 }
 
-.lapis-cv:where(.resume-layout-styled) blockquote p {
+.lapis-cv.resume-layout-styled blockquote p {
   text-align: left;
   color: var(--text-muted);
 }
 
-.lapis-cv:where(.resume-layout-styled) blockquote code,
-.lapis-cv:where(.resume-layout-styled) blockquote a {
-  color: var(--text-normal) !important;
+.lapis-cv.resume-layout-styled blockquote code,
+.lapis-cv.resume-layout-styled blockquote a {
+  color: var(--text-normal);
 }
 
-.lapis-cv:where(.resume-layout-styled) .contact-sep {
+.lapis-cv.resume-layout-styled .contact-sep {
   color: var(--text-faint);
   margin: 0 1.8mm;
 }
 
 /* Icons */
-.lapis-cv:where(.resume-layout-styled) :is(.resume-layout-icon, .icon, span[alt="icon"]) {
+.lapis-cv.resume-layout-styled :is(.resume-layout-icon, .icon, span[alt="icon"]) {
   color: var(--color-accent);
-  font-family: var(--icon-font) !important;
+  font-family: var(--icon-font);
   font-weight: 400;
   font-size: 0.94em;
   margin-right: 0.25mm;
@@ -153,20 +155,20 @@
 }
 
 /* Entry headers (role/org/date, project/stack/context, school/degree/date) */
-.lapis-cv:where(.resume-layout-styled) h3.resume-entry-heading {
+.lapis-cv.resume-layout-styled h3.resume-entry-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.1em 0.7em;
-  margin-top: var(--resume-entry-gap) !important;
+  margin-top: var(--resume-entry-gap);
 }
-.lapis-cv:where(.resume-layout-styled) .resume-entry-heading > :is(.entry-main, .entry-date) {
+.lapis-cv.resume-layout-styled .resume-entry-heading > :is(.entry-main, .entry-date) {
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
-.lapis-cv:where(.resume-layout-styled) .resume-entry-heading .entry-sub { font-family: var(--text-font); font-weight: 400; color: var(--text-muted); }
-.lapis-cv:where(.resume-layout-styled) .resume-entry-heading .entry-date {
+.lapis-cv.resume-layout-styled .resume-entry-heading .entry-sub { font-family: var(--text-font); font-weight: 400; color: var(--text-muted); }
+.lapis-cv.resume-layout-styled .resume-entry-heading .entry-date {
   flex: 0 1 auto;
   margin-inline-start: var(--resume-date-offset, 0);
   text-align: start;
@@ -176,57 +178,53 @@
 }
 
 /* Lists — clean single indent, subtle lapis bullet markers */
-.lapis-cv:where(.resume-layout-styled) ul {
+.lapis-cv.resume-layout-styled ul {
   list-style-type: "\2022";
-  padding-inline-start: 3mm !important;
-  padding-inline-end: 0 !important;
-  margin-block: 0.3mm 0.65mm !important;
-  margin-inline: 0 !important;
+  padding-inline: 3mm 0;
 }
 
-.lapis-cv:where(.resume-layout-styled) ol {
-  padding-inline-start: 4.5mm !important;
-  padding-inline-end: 0 !important;
-  margin-block: 0.3mm 0.65mm !important;
-  margin-inline: 0 !important;
+.lapis-cv.resume-layout-styled ol {
+  padding-inline: 4.5mm 0;
 }
 
-.lapis-cv:where(.resume-layout-styled) ul > li,
-.lapis-cv:where(.resume-layout-styled) .markdown-rendered ul > li {
-  margin-inline-start: 0 !important;
-  padding-left: 1.2mm !important;
-  margin-top: 0 !important;
-  margin-bottom: var(--resume-list-gap) !important;
+.lapis-cv.resume-layout-styled :is(ul, ol) {
+  margin-block: 0.3mm 0.65mm;
+  margin-inline: 0;
+}
+
+.lapis-cv.resume-layout-styled ul > li {
+  margin-inline-start: 0;
+  padding-left: 1.2mm;
+  margin-block: 0 var(--resume-list-gap);
   line-height: var(--line-height);
 }
 
-.lapis-cv:where(.resume-layout-styled) li > p {
-  margin-block: 0 !important;
+.lapis-cv.resume-layout-styled li > p {
+  margin-block: 0;
 }
 
-.lapis-cv:where(.resume-layout-styled) ul > li:last-child,
-.lapis-cv:where(.resume-layout-styled) .markdown-rendered ul > li:last-child {
-  margin-bottom: 0 !important;
+.lapis-cv.resume-layout-styled ul > li:last-child {
+  margin-bottom: 0;
 }
 
-.lapis-cv:where(.resume-layout-styled) ol > li {
+.lapis-cv.resume-layout-styled ol > li {
   padding-left: 0.6mm;
   margin-bottom: 0.55mm;
 }
 
-.lapis-cv:where(.resume-layout-styled) ul > li::marker {
+.lapis-cv.resume-layout-styled ul > li::marker {
   color: var(--list-marker-color);
   font-size: 0.86em;
   font-weight: 700;
 }
 
-.lapis-cv:where(.resume-layout-styled) ol > li::marker {
+.lapis-cv.resume-layout-styled ol > li::marker {
   color: var(--text-muted);
   font-weight: 400;
 }
 
 /* Compact bullet lists (Skills / Certifications / Honors) */
-.lapis-cv:where(.resume-layout-styled) .el-h2 + .el-ul ul,
-.lapis-cv:where(.resume-layout-styled) h2 + ul {
-  margin-top: 0.55mm !important;
+.lapis-cv.resume-layout-styled .el-h2 + .el-ul ul,
+.lapis-cv.resume-layout-styled h2 + ul {
+  margin-top: 0.55mm;
 }

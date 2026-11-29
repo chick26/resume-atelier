@@ -35,7 +35,7 @@ a {
 `;
 
 const MODERN_CSS = `${MODERN_TYPOGRAPHY_CSS}
-h3.resume-entry-heading:has(> .entry-date) {
+h3.resume-entry-heading.has-entry-date {
   flex-flow: column nowrap;
   align-items: flex-start;
   gap: 0.35mm;
@@ -53,7 +53,7 @@ const BUILT_IN_TEMPLATE_CSS = {
 
 :scope { --timeline-inset: 4.5mm; }
 
-h3.resume-entry-heading:has(> .entry-date) {
+h3.resume-entry-heading.has-entry-date {
   position: relative;
   padding-inline-start: var(--timeline-inset);
 }
@@ -66,7 +66,7 @@ h3.resume-entry-heading > .entry-date {
   color: var(--color-accent);
 }
 
-h3.resume-entry-heading:has(> .entry-date)::before {
+h3.resume-entry-heading.has-entry-date::before {
   content: "";
   position: absolute;
   inset-inline-start: 0.45mm;
@@ -77,7 +77,7 @@ h3.resume-entry-heading:has(> .entry-date)::before {
   background: var(--color-accent);
 }
 
-h3.resume-entry-heading:has(> .entry-date)::after {
+h3.resume-entry-heading.has-entry-date::after {
   content: "";
   position: absolute;
   inset-inline-start: 1.08mm;
@@ -85,11 +85,11 @@ h3.resume-entry-heading:has(> .entry-date)::after {
   border-inline-start: 0.5pt solid var(--border-color);
 }
 
-h3.resume-entry-heading:has(> .entry-date) + :is(p, ul, ol),
-h3.resume-entry-heading:has(> .entry-date) + p + :is(ul, ol),
-div:has(> h3.resume-entry-heading > .entry-date) + div > :is(p, ul, ol),
-div:has(> h3.resume-entry-heading > .entry-date) + div:has(> p) + div > :is(ul, ol) {
-  margin-inline-start: var(--timeline-inset) !important;
+h3.resume-entry-heading.has-entry-date + :is(p, ul, ol),
+h3.resume-entry-heading.has-entry-date + p + :is(ul, ol),
+div:has(> h3.resume-entry-heading.has-entry-date) + div > :is(p, ul, ol),
+div:has(> h3.resume-entry-heading.has-entry-date) + div:has(> p) + div > :is(ul, ol) {
+  margin-inline-start: var(--timeline-inset);
 }
 `,
   "简洁蓝": `:scope {

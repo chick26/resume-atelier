@@ -25,7 +25,7 @@
 
 body.theme-dark .resume-atelier { --studio-warning: #f2a8a2; }
 
-.resume-atelier [hidden] { display: none !important; }
+.resume-atelier :is(.resume-layout-header, .resume-layout-body) [hidden] { display: none; }
 
 .resume-atelier .resume-layout-header {
   display: grid;

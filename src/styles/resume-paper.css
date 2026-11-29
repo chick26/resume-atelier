@@ -134,8 +134,7 @@ body.theme-light .lapis-cv:where(.resume-layout-styled) {
 }
 
 /* Paper sheet preview inside Obsidian */
-.lapis-cv:where(.resume-layout-styled) .markdown-preview-sizer,
-.lapis-cv:where(.resume-layout-styled) .cm-sizer {
+.lapis-cv:where(.resume-layout-styled) .markdown-preview-sizer {
   box-sizing: border-box;
   margin: 12px auto 24px;
   max-width: var(--file-line-width) !important;

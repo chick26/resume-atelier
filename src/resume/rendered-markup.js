@@ -34,7 +34,10 @@ function decorateEntryHeadings(root) {
     for (const child of [...heading.childNodes]) main.append(child);
     if (subtitle) main.append(" · ", subtitle);
     heading.append(main);
-    if (date) heading.append(date);
+    if (date) {
+      heading.append(date);
+      heading.classList.add("has-entry-date");
+    }
     heading.classList.add("resume-entry-heading");
   }
 }
