@@ -50,4 +50,11 @@ git archive --format=zip --output="$release_zip" HEAD main.js manifest.json styl
 unzip -l "$release_zip"
 ```
 
-发布时将三份安装文件分别附到 GitHub Release，并让标签与 `manifest.json` 的版本号一致。在 `versions.json` 核对最低桌面版本。当前最低桌面版本为 1.7.2，工作台使用这一版本公开的 `Workspace.revealLeaf()`。[中文 A4 单栏示例](../examples/sample-resume.zh.md) · [英文 Letter 时间轴示例](../examples/sample-resume.en.md)
+## 发布新版本
+
+1. 更新 `manifest.json` 的版本号，在 `versions.json` 为该版本记录相同的 `minAppVersion`。运行构建和检查，将版本文件和构建产物一起提交到 `main`。
+2. 从发布提交创建并推送与 `manifest.json` 一致的数字标签，例如 `0.8.4`。标签使用 `x.y.z` 格式。
+3. 查看 [GitHub Release 工作流](../.github/workflows/release.yml) 的运行结果。它校验版本和构建产物，运行测试，再用 Obsidian 官方 Action 扫描、为 `main.js` 和 `styles.css` 生成构建证明并创建发布草稿。草稿附有三份独立安装文件和手动安装 ZIP。重跑会补传草稿缺少的附件。现有附件的校验值与构建产物不一致时，工作流会报错。
+4. 在 GitHub 核对草稿和安装附件，填写更新说明后发布。Obsidian 社区目录会定期检查已发布的 Release，也可以在插件管理页点 **Check for new releases** 提前检查。[官方更新说明](https://docs.obsidian.md/community-directory/faq)
+
+当前最低桌面版本为 1.7.2，工作台使用这一版本公开的 `Workspace.revealLeaf()`。[中文 A4 单栏示例](../examples/sample-resume.zh.md) · [英文 Letter 时间轴示例](../examples/sample-resume.en.md)

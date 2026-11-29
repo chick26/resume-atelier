@@ -1,0 +1,98 @@
+name: Prepare Obsidian release
+
+on:
+  push:
+    tags: ['*.*.*']
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Validate tag and manifest
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { version, minAppVersion } = require('./manifest.json');
+          const versions = require('./versions.json');
+          const tag = process.env.GITHUB_REF_NAME;
+          assert.match(tag, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/, 'Use an x.y.z tag without a v prefix');
+          assert.equal(tag, version, 'Tag must match manifest.json');
+          assert.equal(versions[version], minAppVersion, 'Record minAppVersion in versions.json');
+          NODE
+
+      - name: Check build and package
+        run: |
+          npm ci
+          npm run check
+          git diff --exit-code -- main.js manifest.json styles.css
+          mkdir -p dist
+          git archive --format=zip --output="dist/resume-atelier-${GITHUB_REF_NAME}.zip" HEAD main.js manifest.json styles.css
+
+      - name: Find existing release
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          state=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -r --arg tag "$GITHUB_REF_NAME" '
+              [.[][] | select(.tag_name == $tag)] |
+              if length == 0 then "missing" elif .[0].draft then "draft" else "published" end
+            ')
+          printf 'state=%s\n' "$state" >> "$GITHUB_OUTPUT"
+
+      - name: Scan, attest, and create release draft
+        if: steps.existing.outputs.state == 'missing'
+        uses: obsidianmd/obsidian-workflows@v1
+        with:
+          type: plugin
+          mode: release
+          # npm run check already rebuilt and compared the tracked assets.
+          build: 'false'
+          node-version: '22'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Complete draft attachments
+        if: steps.existing.outputs.state != 'published'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release=$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft,assets)
+          jq -e '.isDraft' <<< "$release" > /dev/null
+          missing=()
+          for file in main.js manifest.json styles.css "dist/resume-atelier-${GITHUB_REF_NAME}.zip"; do
+            name="${file##*/}"
+            expected="sha256:$(sha256sum "$file" | cut -d ' ' -f1)"
+            attached=$(jq -r --arg name "$name" '.assets[] | select(.name == $name) | .digest // "unavailable"' <<< "$release")
+            if [[ -z "$attached" ]]; then
+              missing+=("$file")
+            elif [[ "$attached" != "$expected" ]]; then
+              printf 'Existing asset differs from this build: %s\n' "$name" >&2
+              exit 1
+            fi
+          done
+          if (( ${#missing[@]} > 0 )); then
+            gh release upload "$GITHUB_REF_NAME" "${missing[@]}" --repo "$GITHUB_REPOSITORY"
+          fi
