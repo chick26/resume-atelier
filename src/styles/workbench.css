@@ -159,7 +159,7 @@ body.theme-dark .resume-atelier { --studio-warning: #f2a8a2; }
   min-height: 0;
 }
 
-.resume-atelier .resume-layout-body:has(.resume-layout-inspector[hidden]):not(.is-source-editing) {
+.resume-atelier .resume-layout-body.is-inspector-hidden:not(.is-source-editing) {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 

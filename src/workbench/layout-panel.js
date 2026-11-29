@@ -235,7 +235,8 @@ class LayoutPanel {
 
   addMarginHandle(field) {
     const { key } = field;
-    const handle = this.view.preview.guide.createSpan({
+    const guide = this.view.preview.guide;
+    const handle = guide.createSpan({
       cls: `resume-layout-margin-handle is-${key}`,
       attr: { title: this.t("dragMargin", { side: this.t(key) }) },
     });
@@ -250,6 +251,7 @@ class LayoutPanel {
       handle.setPointerCapture(event.pointerId);
       drag = { coordinate: coordinate(event), layout: { ...this.current }, file: this.view.selected.file };
       handle.addClass("is-dragging");
+      guide.addClass("is-margin-dragging");
     });
     handle.addEventListener("pointermove", event => {
       const box = handle.getBoundingClientRect();
@@ -265,6 +267,7 @@ class LayoutPanel {
     });
     const end = (event, save) => {
       handle.removeClass("is-dragging");
+      guide.toggleClass("is-margin-dragging", !!guide.querySelector(".resume-layout-margin-handle.is-dragging"));
       if (drag && drag.file === this.view.selected?.file) {
         if (save) this.commit();
         else {

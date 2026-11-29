@@ -2380,7 +2380,8 @@ var require_layout_panel = __commonJS({
       }
       addMarginHandle(field) {
         const { key } = field;
-        const handle = this.view.preview.guide.createSpan({
+        const guide = this.view.preview.guide;
+        const handle = guide.createSpan({
           cls: `resume-layout-margin-handle is-${key}`,
           attr: { title: this.t("dragMargin", { side: this.t(key) }) }
         });
@@ -2395,6 +2396,7 @@ var require_layout_panel = __commonJS({
           handle.setPointerCapture(event.pointerId);
           drag = { coordinate: coordinate(event), layout: { ...this.current }, file: this.view.selected.file };
           handle.addClass("is-dragging");
+          guide.addClass("is-margin-dragging");
         });
         handle.addEventListener("pointermove", (event) => {
           const box = handle.getBoundingClientRect();
@@ -2410,6 +2412,7 @@ var require_layout_panel = __commonJS({
         });
         const end = (event, save) => {
           handle.removeClass("is-dragging");
+          guide.toggleClass("is-margin-dragging", !!guide.querySelector(".resume-layout-margin-handle.is-dragging"));
           if (drag && drag.file === this.view.selected?.file) {
             if (save) this.commit();
             else {
@@ -4261,6 +4264,7 @@ var require_view = __commonJS({
       toggleInspector(collapsed = !this.inspectorCollapsed) {
         this.inspectorCollapsed = collapsed;
         this.inspector.hidden = collapsed || !this.selected || !!this.editor.edit;
+        this.body.toggleClass("is-inspector-hidden", this.inspector.hidden);
         const label = collapsed ? this.t("showPanel") : this.t("hidePanel");
         this.inspectorButton.setAttribute("aria-label", label);
         this.inspectorButton.setAttribute("aria-expanded", String(!collapsed));

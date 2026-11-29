@@ -195,6 +195,7 @@ class ResumeLayoutView extends FileView {
   toggleInspector(collapsed = !this.inspectorCollapsed) {
     this.inspectorCollapsed = collapsed;
     this.inspector.hidden = collapsed || !this.selected || !!this.editor.edit;
+    this.body.toggleClass("is-inspector-hidden", this.inspector.hidden);
     const label = collapsed ? this.t("showPanel") : this.t("hidePanel");
     this.inspectorButton.setAttribute("aria-label", label);
     this.inspectorButton.setAttribute("aria-expanded", String(!collapsed));

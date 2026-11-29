@@ -72,7 +72,7 @@
 }
 
 .resume-atelier .resume-layout-guide.is-guides-muted .resume-layout-crop { opacity: 0; }
-.resume-atelier .resume-layout-guide:has(.resume-layout-margin-handle:is(:hover, .is-dragging)) .resume-layout-crop { opacity: 0.7; }
+.resume-atelier .resume-layout-guide:is(:hover, .is-margin-dragging) .resume-layout-crop { opacity: 0.7; }
 
 .resume-atelier .resume-layout-crop.is-top-left { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
 .resume-atelier .resume-layout-crop.is-top-right { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }

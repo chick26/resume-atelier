@@ -370,16 +370,27 @@ test("margin handles measure the displayed paper at both zooms and preserve lock
   const saves = [];
   panel.queueLayoutSave = target => saves.push(target);
   const handles = new Map();
+  const dragging = new Set();
+  let guideDragging = false;
   let width;
   view.preview.paper = { getBoundingClientRect: () => ({ width }) };
-  view.preview.guide = { createSpan({ cls }) {
-    const events = new Map();
-    handles.set(cls.split("is-")[1], events);
-    return { style: { setProperty() {} }, addClass() {}, removeClass() {},
-      getBoundingClientRect: () => ({ left: 0, top: 0, width, height: 10 }),
-      setPointerCapture() {}, hasPointerCapture: () => false,
-      addEventListener: (name, callback) => events.set(name, callback) };
-  } };
+  view.preview.guide = {
+    addClass(name) { if (name === "is-margin-dragging") guideDragging = true; },
+    toggleClass(name, active) { if (name === "is-margin-dragging") guideDragging = active; },
+    querySelector: () => dragging.values().next().value,
+    createSpan({ cls }) {
+      const events = new Map();
+      handles.set(cls.split("is-")[1], events);
+      return {
+        style: { setProperty() {} },
+        addClass() { dragging.add(cls); },
+        removeClass() { dragging.delete(cls); },
+        getBoundingClientRect: () => ({ left: 0, top: 0, width, height: 10 }),
+        setPointerCapture() {}, hasPointerCapture: () => false,
+        addEventListener: (name, callback) => events.set(name, callback),
+      };
+    },
+  };
   panel.mountMarginHandles();
   for (const zoom of [1, 0.6]) {
     width = 210 * 96 / 25.4 * zoom;
@@ -393,15 +404,18 @@ test("margin handles measure the displayed paper at both zooms and preserve lock
         button: 0, pointerId: 1, clientX: 80 + offset, clientY: 80 + offset, preventDefault() {},
       });
       fire("pointerdown", 0);
+      assert.equal(guideDragging, true);
       fire("pointermove", delta);
       assert.equal(panel.current[side], before + 4, side);
       assert.equal(panel.current[opposite], before + 4, opposite);
       fire("pointercancel", delta);
+      assert.equal(guideDragging, false);
       assert.equal(panel.current[side], before);
       assert.equal(saves.length, 0);
       fire("pointerdown", 0);
       fire("pointermove", delta);
       fire("pointerup", delta);
+      assert.equal(guideDragging, false);
       assert.equal(saves.pop(), file);
       panel.undoLayoutChange();
       assert.equal(panel.current[side], before);
