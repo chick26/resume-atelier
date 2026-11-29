@@ -44,8 +44,17 @@ class SectionsPanel {
     sections.forEach(({ title }, index) =>
       this.renderSection(list, title, index, sections.length, source, editable, !!title && !issues.duplicate.includes(title)));
     if (editable && sections.length > 1) this.enableSectionDrag(list, resume.file, source);
-    if (!sections.length) panel.createDiv({ cls: "resume-layout-modal-hint", text: editable
-      ? this.t("createSectionsHelp") : this.t("emptySections") });
+    if (sections.length) {
+      panel.createDiv({
+        cls: "resume-layout-hint",
+        text: this.t(editable ? "sectionsHelpEditable" : "sectionsHelpReadOnly"),
+      });
+    } else {
+      panel.createDiv({
+        cls: "resume-layout-modal-hint",
+        text: editable ? this.t("createSectionsHelp") : this.t("emptySections"),
+      });
+    }
   }
 
   renderSectionActions(actions, resume, source, sections) {

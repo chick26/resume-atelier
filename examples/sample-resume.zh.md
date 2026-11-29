@@ -1,7 +1,7 @@
 ---
 type: resume-draft
 language: zh
-resume_style: 现代无衬线
+resume_style: modern-sans
 resume_density: comfortable
 resume_layout:
   paper: A4

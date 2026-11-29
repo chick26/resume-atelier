@@ -54,7 +54,7 @@ class ResumeLayoutSettingTab extends PluginSettingTab {
         }));
     if (settings.draftLocationMode === "folder") {
       const row = new Setting(advanced).setName(this.t("draftFolderPath"));
-      row.addText(text => text.setValue(settings.draftFolder).onChange(value => {
+      row.addText(text => text.setPlaceholder("resumes/drafts").setValue(settings.draftFolder).onChange(value => {
         try {
           const folder = vaultFolder(value, this.t);
           row.setDesc("");

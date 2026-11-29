@@ -46,7 +46,7 @@ var require_localization = __commonJS({
       addPhoto: ["\u6DFB\u52A0\u5934\u50CF", "Add photo"],
       replacePhoto: ["\u66F4\u6362\u5934\u50CF", "Replace photo"],
       removePhoto: ["\u79FB\u9664\u5934\u50CF", "Remove photo"],
-      legacyEllipse: ["\u65E7\u7A3F\u692D\u5706", "Legacy oval"],
+      legacyEllipse: ["\u692D\u5706\uFF08\u65E7\u7248\u517C\u5BB9\uFF09", "Oval (legacy)"],
       customColor: ["\u81EA\u5B9A\u4E49\u989C\u8272", "Custom color"],
       navy: ["\u85CF\u84DD", "Navy"],
       teal: ["\u9752\u7EFF", "Teal"],
@@ -54,7 +54,7 @@ var require_localization = __commonJS({
       green: ["\u58A8\u7EFF", "Forest"],
       ink: ["\u58A8\u9ED1", "Charcoal"],
       copyBuiltIn: ["\u4ECE\u5185\u7F6E\u4E3B\u9898\u590D\u5236\u81EA\u5B9A\u4E49\u2026", "Customize a built-in theme\u2026"],
-      sectionsTabHidden: ["\u680F\u76EE \xB7 {count} \u9690", "Sections \xB7 {count} hidden"],
+      sectionsTabHidden: ["\u680F\u76EE \xB7 \u9690\u85CF {count}", "Sections \xB7 {count} hidden"],
       hiddenExportHint: ["\u5DF2\u9690\u85CF {count} \u680F", "{count} hidden"],
       mixedPages: ["\u9884\u8BA1 {pages} \u9875 \xB7 \u542B\u81EA\u52A8\u5206\u9875", "{pages} pages \xB7 auto break"],
       manualPageTag: ["{page} \xB7 \u624B\u52A8\u5206\u9875", "{page} \xB7 Manual"],
@@ -64,23 +64,23 @@ var require_localization = __commonJS({
       fitSuccess: ["\u5DF2\u6536\u7D27\u81F3 1 \u9875", "Fitted to one page"],
       fitUndone: ["\u5DF2\u8FD8\u539F\u6536\u7D27\u524D\u7684\u7248\u5F0F", "Fit undone"],
       clearRule: ["\u6E05\u9664", "Clear"],
-      undoSourceStale: ["\u6B63\u6587\u5DF2\u53D8\u5316\uFF0C\u5DF2\u8DF3\u8FC7\u8FD9\u6B21\u64A4\u9500\u3002", "The text changed. Skipped this undo step."],
-      applyBeforeEdit: ["\u5148\u5E94\u7528\u7B80\u5386\u6392\u7248\uFF0C\u5373\u53EF\u7F16\u8F91\u6B64\u7B14\u8BB0\u3002", "Apply the resume layout to edit this note."],
+      undoSourceStale: ["\u6B63\u6587\u5DF2\u5728\u5916\u90E8\u6539\u52A8\uFF0C\u4E3A\u907F\u514D\u8986\u76D6\u6700\u65B0\u5185\u5BB9\uFF0C\u5DF2\u8DF3\u8FC7\u8FD9\u6B21\u64A4\u9500\u3002", "The text changed outside the workbench, so this undo step was skipped."],
+      applyBeforeEdit: ["\u70B9\u53F3\u4FA7\u5E95\u90E8\u7684\u300C\u5E94\u7528\u7B80\u5386\u6392\u7248\u300D\uFF0C\u5373\u53EF\u4FDD\u5B58\u7248\u5F0F\u5E76\u76F4\u63A5\u7F16\u8F91\u6B64\u7B14\u8BB0\u3002", "Click \u201CUse resume layout\u201D in the panel to save layout settings and edit this note."],
       pluginName: ["\u7B80\u5386\u5DE5\u574A", "Resume Atelier"],
       openCommand: ["\u6253\u5F00\u5DE5\u4F5C\u53F0", "Open workbench"],
       openAtelier: ["\u6253\u5F00\u7B80\u5386\u5DE5\u574A", "Open Resume Atelier"],
       newResumeMenu: ["\u65B0\u5EFA\u7B80\u5386", "New resume"],
-      layoutThisResume: ["\u6392\u7248\u8FD9\u4EFD\u7B80\u5386", "Lay out this resume"],
-      layoutLinkedResume: ["\u6392\u7248\u5173\u8054\u7B80\u5386", "Lay out linked resume"],
+      layoutThisResume: ["\u7528\u7B80\u5386\u5DE5\u574A\u6392\u7248", "Open in Resume Atelier"],
+      layoutLinkedResume: ["\u5728\u7B80\u5386\u5DE5\u574A\u6253\u5F00\u5173\u8054\u7B80\u5386", "Open linked resume in Resume Atelier"],
       previewAsResume: ["\u4EE5\u7B80\u5386\u6837\u5F0F\u9884\u89C8", "Preview as a resume"],
       workbench: ["\u6392\u7248\u5DE5\u4F5C\u53F0", "Resume workbench"],
       workbenchHelp: ["\u9884\u89C8\u7B80\u5386\u3001\u8C03\u6574\u680F\u76EE\u987A\u5E8F\u6216\u5BFC\u51FA PDF\u3002", "Preview your resume, reorder sections, or export a PDF."],
       openWorkbench: ["\u6253\u5F00\u5DE5\u4F5C\u53F0", "Open workbench"],
       layoutDefaults: ["\u9ED8\u8BA4\u7248\u5F0F", "Layout defaults"],
-      defaultTheme: ["\u9ED8\u8BA4\u89C6\u89C9\u4E3B\u9898", "Default theme"],
-      defaultThemeHelp: ["\u7528\u4E8E\u65B0\u5EFA\u8349\u7A3F\u548C\u5C1A\u672A\u4FDD\u5B58\u7248\u5F0F\u7684\u7B14\u8BB0\uFF1B\u5DF2\u6709\u7248\u5F0F\u5C5E\u6027\u7684\u7B80\u5386\u4FDD\u6301\u81EA\u8EAB\u8BBE\u7F6E\u3002", "Used for new drafts and notes without saved layout settings."],
+      defaultTheme: ["\u9ED8\u8BA4\u4E3B\u9898", "Default theme"],
+      defaultThemeHelp: ["\u7528\u4E8E\u65B0\u5EFA\u7B80\u5386\u548C\u5C1A\u672A\u8BBE\u7F6E\u8FC7\u7248\u5F0F\u7684\u7B14\u8BB0\uFF0C\u4E0D\u5F71\u54CD\u5DF2\u6709\u7B80\u5386\u7684\u6837\u5F0F\u3002", "Used for new resumes and notes without saved layout settings. Existing resumes keep their own theme."],
       defaultDensity: ["\u9ED8\u8BA4\u6392\u7248\u5BC6\u5EA6", "Default spacing"],
-      defaultDensityHelp: ["\u63A7\u5236\u7AE0\u8282\u95F4\u8DDD\u4E0E\u9ED8\u8BA4\u884C\u9AD8\u3002\u5355\u9875\u4FE1\u606F\u8F83\u591A\u65F6\u5EFA\u8BAE\u9009\u62E9\u300C\u7D27\u51D1\u300D\u3002", "Sets section spacing and line height. Choose Compact to fit more on one page."],
+      defaultDensityHelp: ["\u7528\u4E8E\u65B0\u5EFA\u7B80\u5386\u548C\u5C1A\u672A\u8BBE\u7F6E\u8FC7\u7248\u5F0F\u7684\u7B14\u8BB0\uFF0C\u63A7\u5236\u680F\u76EE\u95F4\u8DDD\u4E0E\u884C\u9AD8\u3002\u4E00\u9875\u5185\u5BB9\u8F83\u591A\u65F6\u5EFA\u8BAE\u9009\u300C\u7D27\u51D1\u300D\u3002", "Used for new resumes and notes without saved layout settings. Choose Compact to fit more on one page."],
       themes: ["\u4E3B\u9898\u7BA1\u7406", "Themes"],
       customThemes: ["\u81EA\u5B9A\u4E49\u4E3B\u9898", "Custom themes"],
       newTheme: ["\u65B0\u5EFA\u4E3B\u9898", "New theme"],
@@ -92,7 +92,7 @@ var require_localization = __commonJS({
       undoDelete: ["\u64A4\u9500\u5220\u9664", "Undo deletion"],
       copiesAndProtection: ["\u526F\u672C\u4E0E\u4FDD\u62A4", "Copies and protection"],
       copyLocation: ["\u7F16\u8F91\u526F\u672C\u4FDD\u5B58\u4F4D\u7F6E", "Location for editable copies"],
-      copyLocationHelp: ["\u5BF9\u53EA\u8BFB\u7B80\u5386\u70B9\u51FB\u300C\u521B\u5EFA\u526F\u672C\u5E76\u7F16\u8F91\u300D\u65F6\uFF0C\u65B0\u8349\u7A3F\u7684\u5B58\u653E\u4F4D\u7F6E\u3002", "Where drafts created with Copy and edit are saved."],
+      copyLocationHelp: ["\u70B9\u51FB\u300C\u521B\u5EFA\u526F\u672C\u5E76\u7F16\u8F91\u300D\u6216\u4ECE\u7A7A\u767D\u5DE5\u4F5C\u53F0\u65B0\u5EFA\u793A\u4F8B\u7B80\u5386\u65F6\u7684\u9ED8\u8BA4\u4FDD\u5B58\u4F4D\u7F6E\u3002", "Where editable copies and new sample resumes are saved by default."],
       sameFolder: ["\u4E0E\u539F\u6587\u4EF6\u540C\u76EE\u5F55", "Same folder as original"],
       customFolder: ["\u6307\u5B9A\u76EE\u5F55", "Choose a folder"],
       draftFolderPath: ["\u8349\u7A3F\u76EE\u5F55\u8DEF\u5F84", "Draft folder path"],
@@ -100,8 +100,8 @@ var require_localization = __commonJS({
       autoSaveLayout: ["\u81EA\u52A8\u4FDD\u5B58\u53EF\u7F16\u8F91\u7B80\u5386\u7684\u7248\u5F0F\u6539\u52A8", "Auto-save resume layouts"],
       autoSaveLayoutHelp: ["\u5F00\u542F\u540E\uFF0C\u4E3B\u9898\u3001\u5BC6\u5EA6\u4E0E\u8FB9\u8DDD\u8C03\u6574\u81EA\u52A8\u5199\u56DE\u7B14\u8BB0\u5C5E\u6027\u5E76\u652F\u6301\u64A4\u9500\uFF1B\u666E\u901A\u975E\u7B80\u5386\u7B14\u8BB0\u4ECD\u4EC5\u4F5C\u9884\u89C8\u3002", "Saves theme, spacing, and margins to editable resume properties and supports undo. Other notes open in preview."],
       advanced: ["\u9AD8\u7EA7\u9009\u9879", "Advanced"],
-      extraProtectedFolders: ["\u989D\u5916\u53EA\u8BFB\u4FDD\u62A4\u76EE\u5F55", "Additional read-only folders"],
-      extraProtectedFoldersHelp: ["\u6BCF\u884C\u4E00\u4E2A\u76EE\u5F55\u3002\u4F4D\u4E8E\u8FD9\u4E9B\u76EE\u5F55\u5185\u7684\u7B80\u5386\u5C06\u4EE5\u53EA\u8BFB\u8BD5\u6392\u6253\u5F00\u3002", "Enter one folder per line. Resumes in these folders open in read-only preview."],
+      extraProtectedFolders: ["\u53EA\u8BFB\u4FDD\u62A4\u76EE\u5F55", "Read-only folders"],
+      extraProtectedFoldersHelp: ["\u6BCF\u884C\u586B\u4E00\u4E2A\u5E93\u5185\u76EE\u5F55\u8DEF\u5F84\u3002\u8FD9\u4E9B\u76EE\u5F55\u91CC\u7684\u7B80\u5386\u4F1A\u4EE5\u53EA\u8BFB\u6A21\u5F0F\u6253\u5F00\uFF0C\u907F\u514D\u8BEF\u6539\u539F\u4EF6\uFF1B\u9700\u8981\u4FEE\u6539\u65F6\u53EF\u4E00\u952E\u521B\u5EFA\u526F\u672C\u3002", "Enter one vault folder path per line. Resumes in these folders open read-only so originals stay untouched; click Copy and edit when you want to edit a copy."],
       themeClassic: ["\u7ECF\u5178\u886C\u7EBF", "Classic Serif"],
       themeClassicCredit: ["\u7ECF\u5178\u886C\u7EBF\uFF08\u57FA\u4E8E LapisCV\uFF09", "Classic Serif (LapisCV)"],
       themeBlue: ["\u7B80\u6D01\u84DD", "Minimal Blue"],
@@ -139,11 +139,16 @@ var require_localization = __commonJS({
       doneEditing: ["\u5B8C\u6210\u7F16\u8F91", "Done editing"],
       doneEditingHelp: ["\u4FDD\u5B58\u5E76\u8FD4\u56DE\u6392\u7248", "Save and return to layout"],
       copyAndEdit: ["\u521B\u5EFA\u526F\u672C\u5E76\u7F16\u8F91", "Copy and edit"],
+      copyAndEditHelp: ["\u590D\u5236\u4E00\u4EFD\u53EF\u7F16\u8F91\u8349\u7A3F\u5E76\u6253\u5F00\u7F16\u8F91\uFF0C\u4E0D\u6539\u52A8\u539F\u6587\u4EF6", "Create an editable copy without modifying the original note"],
       hidePanel: ["\u6536\u8D77\u6392\u7248\u9762\u677F", "Hide layout panel"],
       showPanel: ["\u5C55\u5F00\u6392\u7248\u9762\u677F", "Show layout panel"],
       exportPdf: ["\u5BFC\u51FA PDF", "Export PDF"],
       estimatedPages: ["\u9884\u8BA1 {pages} \u9875", "{pages} estimated pages"],
-      pageGuideDetail: ["\u9884\u8BA1 {pages} \u9875\uFF0C\u624B\u52A8\u5206\u9875 {manual} \u5904\uFF0C\u9884\u8BA1\u81EA\u52A8\u5206\u9875 {automatic} \u5904\u3002", "{pages} estimated pages, {manual} manual breaks and {automatic} automatic breaks."],
+      pageGuideManualOne: ["\u9884\u8BA1 {pages} \u9875\uFF0C\u542B 1 \u5904\u624B\u52A8\u5206\u9875\u3002", "{pages} estimated pages \xB7 1 manual page break."],
+      pageGuideManualMany: ["\u9884\u8BA1 {pages} \u9875\uFF0C\u542B {manual} \u5904\u624B\u52A8\u5206\u9875\u3002", "{pages} estimated pages \xB7 {manual} manual page breaks."],
+      pageGuideAutoOne: ["\u9884\u8BA1 {pages} \u9875\uFF0C\u542B 1 \u5904\u81EA\u52A8\u5206\u9875\u3002", "{pages} estimated pages \xB7 1 automatic page break."],
+      pageGuideAutoMany: ["\u9884\u8BA1 {pages} \u9875\uFF0C\u542B {automatic} \u5904\u81EA\u52A8\u5206\u9875\u3002", "{pages} estimated pages \xB7 {automatic} automatic page breaks."],
+      pageGuideMixed: ["\u9884\u8BA1 {pages} \u9875\uFF0C\u542B {manual} \u5904\u624B\u52A8\u5206\u9875\u3001{automatic} \u5904\u81EA\u52A8\u5206\u9875\u3002", "{pages} estimated pages \xB7 Page breaks: {manual} manual, {automatic} automatic."],
       manualGuide: ["\u624B\u52A8\u5206\u9875", "Manual page break"],
       automaticGuide: ["\u9884\u8BA1\u5206\u9875", "Estimated page break"],
       previewLabel: ["\u7B80\u5386\u7EB8\u9762\u9884\u89C8", "Resume page preview"],
@@ -164,7 +169,7 @@ var require_localization = __commonJS({
       undo: ["\u64A4\u9500", "Undo"],
       undoLayout: ["\u64A4\u9500\u4E0A\u4E00\u6B65", "Undo last action"],
       cannotOpenResume: ["\u65E0\u6CD5\u6253\u5F00\u8FD9\u4EFD\u7B80\u5386\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u3002", "Could not open this resume. Choose another note."],
-      emptyWorkbench: ["\u4ECE\u4E00\u4EFD\u7B80\u5386\u5F00\u59CB\u6392\u7248\u3002", "Choose a resume to start."],
+      emptyWorkbench: ["\u9009\u4E00\u4EFD\u5DF2\u6709\u7B14\u8BB0\uFF0C\u6216\u65B0\u5EFA\u793A\u4F8B\u7B80\u5386\u5F00\u59CB\u6392\u7248\u3002", "Start with a sample resume or choose an existing Markdown note."],
       createExample: ["\u65B0\u5EFA\u793A\u4F8B\u7B80\u5386", "Create sample resume"],
       chooseExisting: ["\u9009\u62E9\u5DF2\u6709\u7B14\u8BB0", "Choose an existing note"],
       cannotCreateSample: ["\u65E0\u6CD5\u65B0\u5EFA\u793A\u4F8B\u7B80\u5386\uFF0C\u8BF7\u68C0\u67E5\u5F53\u524D\u5E93\u662F\u5426\u53EF\u5199\u3002", "Could not create a sample resume. Check that this vault is writable."],
@@ -202,7 +207,7 @@ var require_localization = __commonJS({
       retryBackup: ["\u91CD\u8BD5\u5907\u4EFD", "Retry backup"],
       discardAndClose: ["\u653E\u5F03\u5E76\u5173\u95ED", "Discard and close"],
       backupFailed: ["\u5907\u4EFD\u4ECD\u672A\u80FD\u5199\u5165\uFF0C\u8BF7\u5148\u590D\u5236\u6B63\u6587\u3002", "Backup failed again. Copy your edits to keep them."],
-      theme: ["\u89C6\u89C9\u4E3B\u9898", "Theme"],
+      theme: ["\u4E3B\u9898", "Theme"],
       manageSettings: ["\u7BA1\u7406\u4E3B\u9898\u4E0E\u9ED8\u8BA4\u8BBE\u7F6E", "Manage themes and defaults"],
       density: ["\u6392\u7248\u5BC6\u5EA6", "Spacing"],
       comfortable: ["\u8212\u9002", "Relaxed"],
@@ -212,7 +217,7 @@ var require_localization = __commonJS({
       backToLayout: ["\u2190 \u8FD4\u56DE\u6392\u7248", "\u2190 Back to layout"],
       themeName: ["\u4E3B\u9898\u540D\u79F0", "Theme name"],
       themeCopyName: ["{name} \u526F\u672C", "{name} copy"],
-      themeScopeHelp: ["\u7528 :scope \u8BBE\u7F6E\u7EB8\u9762\u989C\u8272\u548C\u5B57\u4F53\u3002", "Use :scope to set page colors and fonts."],
+      themeScopeHelp: ["\u8FD9\u91CC\u7684 CSS \u53EA\u5F71\u54CD\u7B80\u5386\u7EB8\u9762\uFF0C\u4E0D\u4F1A\u6539\u53D8 Obsidian \u754C\u9762\u3002\u53EF\u7528 :scope \u8BBE\u7F6E\u989C\u8272\u548C\u5B57\u4F53\u3002", "CSS here only affects the resume page, not Obsidian\u2019s interface. Use :scope to set colors and fonts."],
       cssReference: ["\u5E38\u7528 CSS \u53D8\u91CF\u901F\u67E5", "Common CSS variables"],
       copySnippet: ["\u590D\u5236\u7247\u6BB5", "Copy snippet"],
       saveTheme: ["\u4FDD\u5B58\u4E3B\u9898", "Save theme"],
@@ -234,8 +239,10 @@ var require_localization = __commonJS({
       sectionNameRequired: ["\u8BF7\u586B\u5199\u4E00\u884C\u680F\u76EE\u540D\u79F0\u3002", "Enter a section name on one line."],
       sectionNameDuplicate: ["\u5DF2\u7ECF\u6709\u540C\u540D\u680F\u76EE\u3002", "A section with this name already exists."],
       themeTimeline: ["\u8F7B\u91CF\u65F6\u95F4\u8F74", "Light timeline"],
-      sectionAsTags: ["\u5C06\u300C{title}\u300D\u6E05\u5355\u663E\u793A\u4E3A\u6807\u7B7E", "Show {title} list as tags"],
-      sectionAsList: ["\u5C06\u300C{title}\u300D\u6807\u7B7E\u6062\u590D\u4E3A\u6E05\u5355", "Show {title} tags as a list"],
+      sectionAsTags: ["\u5C06\u300C{title}\u300D\u5217\u8868\u663E\u793A\u4E3A\u6807\u7B7E", "Show \u201C{title}\u201D list as tags"],
+      sectionAsList: ["\u5C06\u300C{title}\u300D\u6807\u7B7E\u6062\u590D\u4E3A\u5217\u8868", "Show \u201C{title}\u201D tags as a list"],
+      sectionsHelpEditable: ["\u62D6\u52A8\u53EF\u8C03\u6574\u987A\u5E8F\uFF1B\u70B9\u6807\u7B7E\u56FE\u6807\u53EF\u5C06\u5217\u8868\u663E\u793A\u4E3A\u6807\u7B7E\uFF0C\u70B9\u773C\u775B\u56FE\u6807\u53EF\u4E34\u65F6\u9690\u85CF\u680F\u76EE\u3002", "Drag to reorder sections. Use the tag icon to show a list as tags, or the eye icon to hide a section."],
+      sectionsHelpReadOnly: ["\u70B9\u6807\u7B7E\u56FE\u6807\u53EF\u5C06\u5217\u8868\u663E\u793A\u4E3A\u6807\u7B7E\uFF0C\u70B9\u773C\u775B\u56FE\u6807\u53EF\u4E34\u65F6\u9690\u85CF\u680F\u76EE\u3002", "Use the tag icon to show a list as tags, or the eye icon to hide a section."],
       quickStyles: ["\u5FEB\u6377\u6837\u5F0F\u4E0E\u5934\u50CF", "Quick styles and photo"],
       accent: ["\u5F3A\u8C03\u8272", "Accent color"],
       sectionGap: ["\u680F\u76EE\u524D\u95F4\u8DDD", "Section spacing"],
@@ -251,7 +258,7 @@ var require_localization = __commonJS({
       resetAppearance: ["\u6062\u590D\u4E3B\u9898\u6837\u5F0F", "Restore theme styling"],
       hideSection: ["\u9690\u85CF\u300C{title}\u300D", "Hide {title}"],
       showSection: ["\u663E\u793A\u300C{title}\u300D", "Show {title}"],
-      duplicateSectionRule: ["\u6709\u591A\u4E2A\u300C{title}\u300D\u680F\u76EE\u3002\u8BF7\u7528\u4E0D\u540C\u7684\u6807\u9898\u533A\u5206\u5B83\u4EEC\uFF0C\u518D\u6307\u5B9A\u680F\u4F4D\u6216\u663E\u9690\u3002", "Several sections are named \u201C{title}\u201D. Give them distinct headings to control their placement or visibility."],
+      duplicateSectionRule: ["\u6709\u591A\u4E2A\u540D\u4E3A\u300C{title}\u300D\u7684\u680F\u76EE\u3002\u8BF7\u5148\u6539\u6210\u4E0D\u540C\u6807\u9898\uFF0C\u518D\u5355\u72EC\u8BBE\u7F6E\u6807\u7B7E\u6837\u5F0F\u6216\u663E\u9690\u3002", "Several sections are named \u201C{title}\u201D. Give them distinct headings to control their tag style or visibility."],
       missingSectionRule: ["\u6B63\u6587\u4E2D\u5DF2\u6CA1\u6709\u300C{title}\u300D\u680F\u76EE\u3002", "Section \u201C{title}\u201D is no longer in the note."],
       sectionAdded: ["\u5DF2\u65B0\u589E\u680F\u76EE", "Section added"],
       sectionsChanged: ["\u680F\u76EE\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u64CD\u4F5C\u3002", "The sections changed. Try again."],
@@ -274,12 +281,12 @@ var require_localization = __commonJS({
       protectedBadge: ["\u53EA\u8BFB\u8D44\u6599", "Read-only note"],
       protectedHelp: ["\u5F53\u524D\u7B14\u8BB0\u53D7\u4FDD\u62A4\u3002\u53EF\u8BD5\u6392\u6216\u521B\u5EFA\u7F16\u8F91\u526F\u672C\u3002", "This note is protected. Preview the layout or create an editable copy."],
       previewBadge: ["\u8BD5\u6392\u9884\u89C8", "Preview only"],
-      previewHelp: ["\u7248\u5F0F\u4EC5\u4F9B\u9884\u89C8\u3002\u9009\u62E9\u5199\u5165\u7248\u5F0F\u540E\u624D\u4F1A\u6DFB\u52A0\u5C5E\u6027\u3002", "Preview layout changes. Apply the layout to add properties to this note."],
+      previewHelp: ["\u5F53\u524D\u4EC5\u9884\u89C8\uFF0C\u4E0D\u4F1A\u6539\u52A8\u539F\u7B14\u8BB0\u3002\u70B9\u51FB\u53F3\u4FA7\u5E95\u90E8\u7684\u300C\u5E94\u7528\u7B80\u5386\u6392\u7248\u300D\u624D\u4F1A\u4FDD\u5B58\u7248\u5F0F\u5E76\u5F00\u542F\u7F16\u8F91\u3002", "Preview only\u2014your original note is untouched. Click \u201CUse resume layout\u201D in the panel to save layout settings and edit."],
       previewUnavailable: ["\u9884\u89C8\u6682\u672A\u66F4\u65B0", "Preview unavailable"],
       loading: ["\u8F7D\u5165\u4E2D\u2026", "Loading\u2026"],
-      localPreviewHelp: ["\u6B64\u7A3F\u4E3A\u53EA\u8BFB\uFF0C\u8BD5\u6392\u8BBE\u7F6E\u6682\u5B58\u5728\u5F53\u524D\u5E93\u3002\u521B\u5EFA\u526F\u672C\u540E\u53EF\u968F\u7B14\u8BB0\u4FDD\u5B58\u3002", "Read-only note. Preview settings stay in this vault until you create an editable copy."],
+      localPreviewHelp: ["\u6B64\u7B80\u5386\u4E3A\u53EA\u8BFB\uFF0C\u539F\u6587\u4EF6\u4E0D\u4F1A\u88AB\u4FEE\u6539\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u521B\u5EFA\u526F\u672C\u5E76\u7F16\u8F91\u300D\u53EF\u751F\u6210\u4E00\u4EFD\u65B0\u8349\u7A3F\u3002", "Read-only resume\u2014the original note stays untouched. Click \u201CCopy and edit\u201D to work on an editable draft."],
       layoutSaving: ["\u6B63\u5728\u4FDD\u5B58\u7248\u5F0F\u2026", "Saving layout\u2026"],
-      previewOnly: ["\u5F53\u524D\u4E3A\u8BD5\u6392\u9884\u89C8\uFF0C\u672A\u4FEE\u6539\u539F\u7B14\u8BB0", "Layout preview"],
+      previewOnly: ["\u5F53\u524D\u4E3A\u8BD5\u6392\u9884\u89C8\uFF0C\u5C1A\u672A\u6539\u52A8\u539F\u7B14\u8BB0\u3002\u70B9\u4E0A\u65B9\u6309\u94AE\u5373\u53EF\u8BBE\u4E3A\u7B80\u5386\u5E76\u4FDD\u5B58\u7248\u5F0F\u3002", "Preview only\u2014your note is untouched. Click above to save layout settings and edit."],
       layoutUnsaved: ["\u7248\u5F0F\u5C1A\u672A\u4FDD\u5B58", "Layout unsaved"],
       finishThemeBeforeExport: ["\u4FDD\u5B58\u6216\u53D6\u6D88\u4E3B\u9898\u7F16\u8F91\u540E\u5373\u53EF\u5BFC\u51FA", "Save or cancel theme edits to export"],
       layoutRestored: ["\u5DF2\u8FD8\u539F\u4E4B\u524D\u7684\u6392\u7248", "Previous layout restored"],
@@ -299,7 +306,7 @@ var require_localization = __commonJS({
       invalidThemeCss: ["\u6CA1\u6709\u53EF\u5E94\u7528\u7684 CSS \u89C4\u5219\u3002\u8BF7\u68C0\u67E5\u9009\u62E9\u5668\u548C\u5927\u62EC\u53F7\u3002", "No usable CSS rules found. Check the selectors and braces."],
       duplicateTheme: ["\u5DF2\u6709\u540C\u540D\u4E3B\u9898\u3002", "A theme with this name already exists."],
       themeEditStale: ["\u4E3B\u9898\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u540E\u7F16\u8F91\u3002", "The theme changed. Reopen it to edit."],
-      themeProtected: ["\u5DF2\u6709\u4FDD\u7559\u7248\u672C\u4F7F\u7528\u6B64\u4E3B\u9898\uFF0C\u53EF\u4EE5\u590D\u5236\u540E\u7F16\u8F91 CSS\u3002", "A protected resume uses this theme. Copy the theme to edit its CSS."],
+      themeProtected: ["\u6709\u53EA\u8BFB\u7B80\u5386\u6B63\u5728\u4F7F\u7528\u6B64\u4E3B\u9898\uFF0C\u4E3A\u907F\u514D\u5F71\u54CD\u539F\u4EF6\uFF0C\u8BF7\u590D\u5236\u540E\u518D\u7F16\u8F91\u3002", "A read-only resume uses this theme. Copy the theme to edit its CSS without changing the original."],
       customThemeRequired: ["\u8BF7\u9009\u62E9\u4E00\u4E2A\u81EA\u5B9A\u4E49\u4E3B\u9898\u3002", "Choose a custom theme."],
       themeStillInUse: ["\u4ECD\u6709\u7B14\u8BB0\u5728\u4F7F\u7528\u6B64\u4E3B\u9898\uFF0C\u5207\u6362\u540E\u53EF\u4EE5\u5220\u9664\u3002", "Switch the theme on the notes using it before deleting."],
       themeDeleteStale: ["\u4E3B\u9898\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u52A0\u8F7D\u540E\u518D\u64CD\u4F5C\u3002", "The theme changed. Reload it and try again."],
@@ -309,11 +316,11 @@ var require_localization = __commonJS({
       resume: ["\u7B80\u5386", "Resume"],
       draftName: ["{name} \u8349\u7A3F", "{name} draft"],
       editableLayoutRequired: ["\u8BF7\u5728\u53EF\u7F16\u8F91\u7B14\u8BB0\u4E2D\u4FDD\u5B58\u7248\u5F0F\u3002", "Open an editable note to save the layout."],
-      noteLayoutChanged: ["\u7B14\u8BB0\u7248\u5F0F\u5DF2\u53D8\u5316\uFF0C\u8BF7\u6309\u6700\u65B0\u5C5E\u6027\u91CD\u65B0\u8C03\u6574\u3002", "The note\u2019s layout changed. Adjust the layout using the latest properties."],
+      noteLayoutChanged: ["\u8FD9\u4EFD\u7B80\u5386\u7684\u7248\u5F0F\u521A\u5728\u5916\u90E8\u88AB\u4FEE\u6539\uFF0C\u5DF2\u5237\u65B0\u4E3A\u6700\u65B0\u72B6\u6001\uFF0C\u8BF7\u91CD\u65B0\u8C03\u6574\u3002", "This resume\u2019s layout changed outside the workbench. Review the refreshed preview and try again."],
       editableResumeRequired: ["\u8BF7\u5728\u53EF\u7F16\u8F91\u7684\u7B80\u5386\u7B14\u8BB0\u4E2D\u4FEE\u6539\u6B63\u6587\u3002", "Open an editable resume to change its text."],
       fileUpdated: ["\u6587\u4EF6\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u6309\u5237\u65B0\u540E\u7684\u9884\u89C8\u91CD\u65B0\u64CD\u4F5C\u3002", "The note was updated. Try again from the refreshed preview."],
-      yamlRequired: ["\u65E0\u5C5E\u6027\u7B14\u8BB0\u7684\u6B63\u6587\u5F00\u5934\u4E0D\u80FD\u5F62\u6210 --- \u5C5E\u6027\u5757\u3002\u8BF7\u5728\u539F\u7B14\u8BB0\u9876\u90E8\u6DFB\u52A0\u5C5E\u6027\u3002", "In a note without properties, body text cannot start a --- frontmatter block. Add properties in the original note."],
-      sourceBusy: ["\u6B63\u6587\u6B63\u5728\u66F4\u65B0\uFF0C\u7B49\u9884\u89C8\u540C\u6B65\u540E\u518D\u8BD5\u3002", "Wait for the preview to catch up with the text, then try again."],
+      yamlRequired: ["\u6CA1\u6709\u5C5E\u6027\u7684\u7B14\u8BB0\uFF0C\u4E0D\u80FD\u5728\u6B63\u6587\u5F00\u5934\u5199\u6210\u5C5E\u6027\u5757\u3002\u9700\u8981\u6DFB\u52A0\u5C5E\u6027\u65F6\uFF0C\u8BF7\u6253\u5F00\u539F\u7B14\u8BB0\u7F16\u8F91\u3002", "In a note without properties, the text cannot start with a frontmatter block. Open the original note to add properties."],
+      sourceBusy: ["\u539F\u7B14\u8BB0\u5728\u53E6\u4E00\u4E2A\u6807\u7B7E\u9875\u6709\u672A\u4FDD\u5B58\u7684\u6539\u52A8\uFF0C\u8BF7\u7A0D\u5019\u6216\u5148\u4FDD\u5B58\u539F\u7B14\u8BB0\u540E\u518D\u8BD5\u3002", "The original note has unsaved changes in another tab. Wait a moment or save it, then try again."],
       noteNotFound: ["\u627E\u4E0D\u5230\u8FD9\u4EFD Markdown \u7B14\u8BB0", "Could not find this Markdown note"],
       themeNeedsNote: ["\u6253\u5F00\u4E00\u4EFD Markdown \u7B14\u8BB0\u5373\u53EF\u5B9E\u65F6\u9884\u89C8\u4E3B\u9898\u3002", "Open a Markdown note to preview the theme live."],
       settingsSaveFailed: ["\u672A\u80FD\u4FDD\u5B58\u7B80\u5386\u5DE5\u574A\u7684\u8BBE\u7F6E\uFF0C\u5F53\u524D\u9884\u89C8\u4ECD\u53EF\u7528\u3002", "Could not save Resume Atelier settings. The preview is still available."],
@@ -729,7 +736,7 @@ var require_files = __commonJS({
   "src/resume/files.js"(exports2, module2) {
     var { normalizePath, stringifyYaml } = require("obsidian");
     var { RESUME_CLASS } = require_identity();
-    var { geometryForSave, layoutMetadata, noteLayoutKey } = require_geometry();
+    var { BASE_TEMPLATE, geometryForSave, layoutMetadata, noteLayoutKey } = require_geometry();
     var { DRAFT_FOLDER } = require_store();
     var { sourceText, sourceParts, editableBody, withEditedBody } = require_markdown();
     var { rebaseAvatar } = require_avatar();
@@ -740,13 +747,14 @@ var require_files = __commonJS({
       return normalizePath(trimmed);
     }
     var ResumeFiles2 = class {
-      constructor(app, catalog, state, t, exampleMarkdown, onLayoutChange) {
+      constructor(app, catalog, state, t, exampleMarkdown, onLayoutChange, themes) {
         this.app = app;
         this.catalog = catalog;
         this.state = state;
         this.t = t;
         this.exampleMarkdown = exampleMarkdown;
         this.onLayoutChange = onLayoutChange;
+        this.themes = themes;
       }
       async draftPath(file, name) {
         const { vault } = this.app;
@@ -761,15 +769,24 @@ var require_files = __commonJS({
         }
         return vault.getAvailablePath(`${folder}/${name}`, "md");
       }
+      exampleContents() {
+        const { prefix, body } = sourceParts(this.exampleMarkdown);
+        if (!prefix) return this.exampleMarkdown;
+        const template = this.themes.templateId(this.state.settings.defaultTemplate) ?? BASE_TEMPLATE;
+        const density = this.state.settings.defaultDensity;
+        const yamlTemplate = this.themes.templates.get(template)?.builtIn ? template : JSON.stringify(template);
+        return prefix.replace(/^resume_style:.*$/m, () => `resume_style: ${yamlTemplate}`).replace(/^resume_density:.*$/m, () => `resume_density: ${density}`) + body;
+      }
       async createExampleResume(folder) {
         const { vault } = this.app;
         const title = this.t("sampleResume");
         const name = folder && !folder.isRoot() ? `${folder.path}/${title}` : title;
         const nextPath = () => folder ? vault.getAvailablePath(name, "md") : this.draftPath(null, title);
+        const contents = this.exampleContents();
         let path = await nextPath();
         for (; ; ) {
           try {
-            return await vault.create(path, this.exampleMarkdown);
+            return await vault.create(path, contents);
           } catch (error) {
             if (!vault.getAbstractFileByPath(path)) throw error;
             const available = await nextPath();
@@ -916,7 +933,7 @@ var require_tab = __commonJS({
         }));
         if (settings.draftLocationMode === "folder") {
           const row2 = new Setting(advanced).setName(this.t("draftFolderPath"));
-          row2.addText((text) => text.setValue(settings.draftFolder).onChange((value) => {
+          row2.addText((text) => text.setPlaceholder("resumes/drafts").setValue(settings.draftFolder).onChange((value) => {
             try {
               const folder = vaultFolder(value, this.t);
               row2.setDesc("");
@@ -1117,16 +1134,28 @@ var require_catalog = __commonJS({
 var require_built_ins = __commonJS({
   "src/themes/built-ins.js"(exports2, module2) {
     var { BASE_TEMPLATE } = require_geometry();
-    var TIMELINE_TEMPLATE = "\u65F6\u95F4\u8F74";
-    var THEME_LABELS = { [BASE_TEMPLATE]: "\u7ECF\u5178\u886C\u7EBF", "\u9ED1\u767D ATS": "\u9ED1\u767D\u7B80\u7EA6\uFF08ATS \u53CB\u597D\uFF09" };
+    var TIMELINE_TEMPLATE = "light-timeline";
+    var LEGACY_BLUE_TEMPLATE = "minimal-blue";
+    var THEME_LABELS = { [BASE_TEMPLATE]: "\u7ECF\u5178\u886C\u7EBF", monochrome: "\u9ED1\u767D\u7B80\u7EA6\uFF08ATS \u53CB\u597D\uFF09" };
     var BUILT_IN_THEME_MESSAGES = {
       [BASE_TEMPLATE]: "themeClassic",
-      "\u7B80\u6D01\u84DD": "themeBlue",
-      "\u73B0\u4EE3\u65E0\u886C\u7EBF": "themeSans",
-      "\u65E5\u671F\u9760\u53F3": "themeRightAlignedDates",
-      "\u9ED1\u767D ATS": "themeAts",
+      [LEGACY_BLUE_TEMPLATE]: "themeBlue",
+      "modern-sans": "themeSans",
+      "right-aligned-dates": "themeRightAlignedDates",
+      monochrome: "themeAts",
       [TIMELINE_TEMPLATE]: "themeTimeline"
     };
+    var BUILT_IN_THEME_ALIASES = {
+      [BASE_TEMPLATE]: [BASE_TEMPLATE, "classic-serif", "Classic Serif", "\u7ECF\u5178\u886C\u7EBF"],
+      [TIMELINE_TEMPLATE]: [TIMELINE_TEMPLATE, "timeline", "Light timeline", "\u65F6\u95F4\u8F74", "\u8F7B\u91CF\u65F6\u95F4\u8F74"],
+      [LEGACY_BLUE_TEMPLATE]: [LEGACY_BLUE_TEMPLATE, "Minimal Blue", "\u7B80\u6D01\u84DD"],
+      "modern-sans": ["modern-sans", "Modern Sans", "\u73B0\u4EE3\u65E0\u886C\u7EBF"],
+      "right-aligned-dates": ["right-aligned-dates", "Right-aligned dates", "\u65E5\u671F\u9760\u53F3"],
+      monochrome: ["monochrome", "ats", "Monochrome", "Monochrome (ATS-friendly)", "\u9ED1\u767D ATS", "\u9ED1\u767D\u7B80\u7EA6\uFF08ATS \u53CB\u597D\uFF09"]
+    };
+    var BUILT_IN_ALIAS_MAP = new Map(
+      Object.entries(BUILT_IN_THEME_ALIASES).flatMap(([id, names]) => names.map((name) => [name.toLowerCase(), id]))
+    );
     var MODERN_TYPOGRAPHY_CSS = `:scope {
   --title-font: var(--resume-sans-font);
   --text-font: var(--resume-sans-font);
@@ -1206,7 +1235,7 @@ div:has(> h3.resume-entry-heading.has-entry-date) + div:has(> p) + div > :is(ul,
   margin-inline-start: var(--timeline-inset);
 }
 `,
-      "\u7B80\u6D01\u84DD": `:scope {
+      [LEGACY_BLUE_TEMPLATE]: `:scope {
   --color-accent: #254f78;
   --h2-color: var(--color-accent);
   --border-color: #a8bed2;
@@ -1221,15 +1250,15 @@ h2 {
   border-bottom-width: 1pt;
 }
 `,
-      "\u73B0\u4EE3\u65E0\u886C\u7EBF": MODERN_CSS,
-      "\u65E5\u671F\u9760\u53F3": `${MODERN_TYPOGRAPHY_CSS}
+      "modern-sans": MODERN_CSS,
+      "right-aligned-dates": `${MODERN_TYPOGRAPHY_CSS}
 :scope { --resume-date-offset: auto; }
 
 h3.resume-entry-heading > .entry-date {
   text-align: end;
 }
 `,
-      "\u9ED1\u767D ATS": `:scope {
+      monochrome: `:scope {
   --title-font: var(--resume-sans-font);
   --text-font: var(--resume-sans-font);
   --color-accent: #202020;
@@ -1247,7 +1276,14 @@ span[alt="icon"] {
 `
     };
     var BUILT_IN_TEMPLATES = Object.keys(BUILT_IN_TEMPLATE_CSS);
-    module2.exports = { BUILT_IN_TEMPLATE_CSS, BUILT_IN_TEMPLATES, THEME_LABELS, BUILT_IN_THEME_MESSAGES };
+    module2.exports = {
+      BUILT_IN_TEMPLATE_CSS,
+      BUILT_IN_TEMPLATES,
+      BUILT_IN_ALIAS_MAP,
+      LEGACY_BLUE_TEMPLATE,
+      THEME_LABELS,
+      BUILT_IN_THEME_MESSAGES
+    };
   }
 });
 
@@ -1393,9 +1429,17 @@ var require_library = __commonJS({
   "src/themes/library.js"(exports2, module2) {
     var { Notice: Notice2 } = require("obsidian");
     var { BASE_TEMPLATE } = require_geometry();
-    var { BUILT_IN_TEMPLATE_CSS, BUILT_IN_TEMPLATES, THEME_LABELS, BUILT_IN_THEME_MESSAGES } = require_built_ins();
+    var {
+      BUILT_IN_TEMPLATE_CSS,
+      BUILT_IN_TEMPLATES,
+      BUILT_IN_ALIAS_MAP,
+      LEGACY_BLUE_TEMPLATE,
+      THEME_LABELS,
+      BUILT_IN_THEME_MESSAGES
+    } = require_built_ins();
     var { scopedCss } = require_scoped_css();
     var TEMPLATE_NAME = /^[\p{L}\p{N}][\p{L}\p{N} _-]{0,47}$/u;
+    var BUILT_IN_PREFIX = "builtin/";
     var ThemeLibrary2 = class {
       constructor(app, pluginId, catalog, t, onChange) {
         this.app = app;
@@ -1403,25 +1447,34 @@ var require_library = __commonJS({
         this.t = t;
         this.onChange = onChange;
         this.templateFolder = [app.vault.configDir, "plugins", pluginId, "templates"].join("/");
-        this.templates = new Map(Object.entries(BUILT_IN_TEMPLATE_CSS).map(([id, css]) => [id, this.themeRecord(id, css)]));
+        this.templates = new Map(Object.entries(BUILT_IN_TEMPLATE_CSS).map(([id, css]) => [id, this.themeRecord(id, css, id)]));
       }
-      themeRecord(id, raw) {
+      themeRecord(id, raw, builtInId) {
         const metadata = raw.match(/^\/\* Resume Atelier theme: (.+?) \*\/\r?\n/u);
-        const builtIn = BUILT_IN_TEMPLATES.includes(id);
-        const customLabel = !builtIn && TEMPLATE_NAME.test(metadata?.[1] ?? "") ? metadata[1] : id;
+        const customLabel = !builtInId && TEMPLATE_NAME.test(metadata?.[1] ?? "") ? metadata[1] : id;
         return {
           id,
-          label: THEME_LABELS[id] ?? customLabel,
+          label: builtInId && THEME_LABELS[builtInId] || customLabel,
           css: metadata ? raw.slice(metadata[0].length) : raw,
           raw,
-          builtIn
+          builtIn: !!builtInId,
+          builtInId
         };
       }
+      builtInTemplateId(id) {
+        const qualified = BUILT_IN_PREFIX + id;
+        return this.templates.has(qualified) ? qualified : id;
+      }
       visibleTemplates(current) {
-        return [...this.templates.values()].filter((theme) => theme.id !== "\u7B80\u6D01\u84DD" || theme.id === current);
+        const active = this.templateId(current);
+        return [...this.templates.values()].filter((theme) => theme.builtInId !== LEGACY_BLUE_TEMPLATE || theme.id === active);
       }
       themeName(theme) {
-        return theme.builtIn ? this.t(BUILT_IN_THEME_MESSAGES[theme.id]) : theme.label;
+        return theme.builtIn ? this.t(BUILT_IN_THEME_MESSAGES[theme.builtInId]) : theme.label;
+      }
+      isReservedName(name) {
+        const lower = typeof name === "string" ? name.toLowerCase() : "";
+        return lower === "\u7D27\u51D1" || BUILT_IN_ALIAS_MAP.has(lower);
       }
       async loadTemplates() {
         const adapter = this.app.vault.adapter;
@@ -1433,7 +1486,7 @@ var require_library = __commonJS({
             if (!leaf.endsWith(".css")) continue;
             const id = leaf.slice(0, -4);
             if (TEMPLATE_NAME.test(id) && id !== BASE_TEMPLATE && id !== "\u7D27\u51D1") {
-              this.templates.set(id, this.themeRecord(id, await adapter.read(path)));
+              this.registerCustomTheme(this.themeRecord(id, await adapter.read(path)));
             }
           }
         } catch (error) {
@@ -1441,10 +1494,26 @@ var require_library = __commonJS({
           new Notice2(this.t("themesLoadFailed"));
         }
       }
+      registerCustomTheme(theme) {
+        const builtIn = this.templates.get(theme.id);
+        if (builtIn?.builtIn) {
+          const qualified = BUILT_IN_PREFIX + theme.id;
+          this.templates.set(qualified, { ...builtIn, id: qualified });
+        }
+        this.templates.set(theme.id, theme);
+      }
       templateId(name) {
         if (typeof name !== "string" || !name) return void 0;
         if (this.templates.has(name)) return name;
-        return [...this.templates.values()].find((theme) => theme.label.toLowerCase() === name.toLowerCase())?.id;
+        if (name.startsWith(BUILT_IN_PREFIX)) {
+          const id = name.slice(BUILT_IN_PREFIX.length);
+          return BUILT_IN_TEMPLATES.includes(id) ? this.builtInTemplateId(id) : void 0;
+        }
+        const lower = name.toLowerCase();
+        const custom = [...this.templates.values()].find((theme) => !theme.builtIn && theme.label.toLowerCase() === lower);
+        if (custom) return custom.id;
+        const builtIn = BUILT_IN_ALIAS_MAP.get(lower);
+        return builtIn && this.builtInTemplateId(builtIn);
       }
       templateUsers(id) {
         return this.app.vault.getMarkdownFiles().filter(
@@ -1452,14 +1521,14 @@ var require_library = __commonJS({
         );
       }
       async saveTemplate(label, css, original) {
-        if (!TEMPLATE_NAME.test(label) || [...BUILT_IN_TEMPLATES, "\u7D27\u51D1"].some((name) => name.toLowerCase() === label.toLowerCase())) {
+        if (!TEMPLATE_NAME.test(label) || this.isReservedName(label) && label !== original?.label) {
           throw new Error(this.t("invalidThemeName"));
         }
         if (css.trim() && !scopedCss(css, ".resume-template-preview", document)) {
           throw new Error(this.t("invalidThemeCss"));
         }
         const id = original?.id ?? label;
-        if ([...this.templates.values()].some((theme) => theme.id !== id && [theme.label, theme.id].some((name) => name.toLowerCase() === label.toLowerCase()))) {
+        if ([...this.templates.values()].some((theme) => theme.id !== id && (!theme.builtIn || label !== original?.label) && [theme.label, theme.id].some((name) => name.toLowerCase() === label.toLowerCase()))) {
           throw new Error(this.t("duplicateTheme"));
         }
         const adapter = this.app.vault.adapter;
@@ -1502,11 +1571,13 @@ ${css}`;
         const adapter = this.app.vault.adapter;
         const theme = this.themeRecord(id, await adapter.read(deletedPath));
         const path = `${this.templateFolder}/${id}.css`;
-        if (this.templateId(theme.id) || this.templateId(theme.label) || await adapter.exists(path)) {
+        if (theme.id === BASE_TEMPLATE || theme.id === "\u7D27\u51D1" || [...this.templates.values()].some(
+          (existing) => !existing.builtIn && [existing.id, existing.label].some((name) => [theme.id, theme.label].some((restored) => name.toLowerCase() === restored.toLowerCase()))
+        ) || await adapter.exists(path)) {
           throw new Error(this.t("duplicateTheme"));
         }
         await adapter.rename(deletedPath, path);
-        this.templates.set(theme.id, theme);
+        this.registerCustomTheme(theme);
         if (this.deletedTemplate?.deletedPath === deletedPath) this.deletedTemplate = null;
         this.onChange();
         return theme.id;
@@ -2171,6 +2242,7 @@ var require_layout_panel = __commonJS({
     } = require_geometry();
     var { appearanceFor, withoutGapOverrides } = require_appearance();
     var { ruleFor } = require_section_layout();
+    var { LEGACY_BLUE_TEMPLATE } = require_built_ins();
     var { iconButton } = require_dom();
     var { mountAppearanceControls } = require_appearance_controls();
     var LayoutPanel = class {
@@ -2472,7 +2544,11 @@ var require_layout_panel = __commonJS({
       update() {
         if (!this.view.selected || !this.current) return;
         const layout = this.current;
-        if (layout.template === "\u7B80\u6D01\u84DD" !== !!this.templateSelect.querySelector('option[value="\u7B80\u6D01\u84DD"]')) this.refreshTemplateOptions();
+        const legacyTemplate = this.view.plugin.themes.builtInTemplateId(LEGACY_BLUE_TEMPLATE);
+        const legacyOption = this.templateSelect.querySelector(`option[value="${legacyTemplate}"]`);
+        if (layout.template === legacyTemplate !== !!legacyOption && this.view.plugin.themes.templates.get(legacyTemplate)?.builtIn) {
+          this.refreshTemplateOptions();
+        }
         this.templateSelect.value = layout.template;
         for (const [value, button] of this.paperButtons) button.setAttribute("aria-pressed", String(value === layout.paper));
         for (const [density, button] of this.densityButtons) button.setAttribute("aria-pressed", String(density === layout.density));
@@ -2961,11 +3037,16 @@ ${body}` : body, next, file.path, renderer);
         if (automatic && manual) label = this.t("mixedPages", { pages });
         else if (automatic) label = this.t("overflowPages", { pages, excess: Math.max(0, Math.ceil(used - printable)) });
         else if (manual) label = this.t("estimatedPages", { pages });
-        const detail = pages > 1 ? this.t("pageGuideDetail", { pages, manual, automatic }) : this.t("onePageDetail", { usage, remaining: Math.max(0, Math.floor(printable - used)) });
+        const detail = pages > 1 ? this.pageGuideDetail(pages, manual, automatic) : this.t("onePageDetail", { usage, remaining: Math.max(0, Math.floor(printable - used)) });
         this.pageStatus.toggleClass("is-overflowing", automatic > 0);
         this.fill.style.setProperty("--page-usage", `${Math.min(100, used / printable * 100)}%`);
         this.setPageMeasurement(label, detail);
         this.view.layout.syncFitButton(automatic > 0, manual);
+      }
+      pageGuideDetail(pages, manual, automatic) {
+        if (manual && automatic) return this.t("pageGuideMixed", { pages, manual, automatic });
+        if (manual) return this.t(manual === 1 ? "pageGuideManualOne" : "pageGuideManualMany", { pages, manual });
+        return this.t(automatic === 1 ? "pageGuideAutoOne" : "pageGuideAutoMany", { pages, automatic });
       }
       showPageGuides(starts, zoom) {
         if (starts.length < 2) {
@@ -3587,7 +3668,7 @@ var require_source_editor = __commonJS({
         this.sourcePane.hidden = !editing;
         this.view.body.toggleClass("is-source-editing", editing);
         this.view.editButton.setText(editing ? this.t("doneEditing") : this.view.selected?.protected ? this.t("copyAndEdit") : this.t("editSource"));
-        this.view.editButton.title = editing ? this.t("doneEditingHelp") : this.t("editSourceHelp");
+        this.view.editButton.title = editing ? this.t("doneEditingHelp") : this.view.selected?.protected ? this.t("copyAndEditHelp") : this.t("editSourceHelp");
         this.view.inspectorButton.hidden = editing || !this.view.selected;
         this.view.toggleInspector(!!this.view.inspectorCollapsed);
       }
@@ -3790,7 +3871,8 @@ var require_source_editor = __commonJS({
           if (!open) return;
           event.preventDefault();
           if (selected.protected) {
-            new Notice2(this.t("protectedHelp"));
+            const help = { master: "masterHelp", frozen: "frozenHelp" }[selected.protectionReason] ?? "protectedHelp";
+            new Notice2(this.t(help));
             return;
           }
           await this.openEditor();
@@ -3894,7 +3976,17 @@ var require_sections_panel = __commonJS({
         const list = panel.createDiv({ cls: "resume-layout-section-list" });
         sections.forEach(({ title }, index) => this.renderSection(list, title, index, sections.length, source, editable, !!title && !issues.duplicate.includes(title)));
         if (editable && sections.length > 1) this.enableSectionDrag(list, resume.file, source);
-        if (!sections.length) panel.createDiv({ cls: "resume-layout-modal-hint", text: editable ? this.t("createSectionsHelp") : this.t("emptySections") });
+        if (sections.length) {
+          panel.createDiv({
+            cls: "resume-layout-hint",
+            text: this.t(editable ? "sectionsHelpEditable" : "sectionsHelpReadOnly")
+          });
+        } else {
+          panel.createDiv({
+            cls: "resume-layout-modal-hint",
+            text: editable ? this.t("createSectionsHelp") : this.t("emptySections")
+          });
+        }
       }
       renderSectionActions(actions, resume, source, sections) {
         const panel = this.view.contentPanel;
@@ -4402,14 +4494,14 @@ var require_view = __commonJS({
 // examples/sample-resume.en.md
 var require_sample_resume_en = __commonJS({
   "examples/sample-resume.en.md"(exports2, module2) {
-    module2.exports = "---\ntype: resume-draft\nlanguage: en\nresume_style: \u65F6\u95F4\u8F74\nresume_density: comfortable\nresume_layout:\n  paper: Letter\nresume_sections:\n  Skills:\n    display: tags\n---\n\n# Alex Morgan\n\n> Product Designer \xB7 Hong Kong\n\n## Profile\n\nProduct designer focused on making complex tools easier to use. I work across research, interaction design, and design systems.\n\n## Experience\n\n### Senior Product Designer \xB7 Example Studio | 2022 \u2013 Present\n\n- Redesigned a support workspace used by three teams to triage requests.\n- Built reusable components and documented how to apply them across the product.\n\n### Product Designer \xB7 Example Labs | 2019 \u2013 2022\n\n- Interviewed new users and prototyped a guided onboarding flow.\n- Designed a reporting dashboard with clear metric definitions.\n\n## Selected Project\n\n**Research library** \xB7 Built a searchable catalog of interview findings so teams could reuse past research.\n\n## Skills\n\n- Interaction design\n- Prototyping\n- User research\n- Design systems\n";
+    module2.exports = "---\ntype: resume-draft\nlanguage: en\nresume_style: light-timeline\nresume_density: comfortable\nresume_layout:\n  paper: Letter\nresume_sections:\n  Skills:\n    display: tags\n---\n\n# Alex Morgan\n\n> Product Designer \xB7 Hong Kong\n\n## Profile\n\nProduct designer focused on making complex tools easier to use. I work across research, interaction design, and design systems.\n\n## Experience\n\n### Senior Product Designer \xB7 Example Studio | 2022 \u2013 Present\n\n- Redesigned a support workspace used by three teams to triage requests.\n- Built reusable components and documented how to apply them across the product.\n\n### Product Designer \xB7 Example Labs | 2019 \u2013 2022\n\n- Interviewed new users and prototyped a guided onboarding flow.\n- Designed a reporting dashboard with clear metric definitions.\n\n## Selected Project\n\n**Research library** \xB7 Built a searchable catalog of interview findings so teams could reuse past research.\n\n## Skills\n\n- Interaction design\n- Prototyping\n- User research\n- Design systems\n";
   }
 });
 
 // examples/sample-resume.zh.md
 var require_sample_resume_zh = __commonJS({
   "examples/sample-resume.zh.md"(exports2, module2) {
-    module2.exports = "---\ntype: resume-draft\nlanguage: zh\nresume_style: \u73B0\u4EE3\u65E0\u886C\u7EBF\nresume_density: comfortable\nresume_layout:\n  paper: A4\nresume_sections:\n  \u6838\u5FC3\u6280\u80FD:\n    display: tags\n---\n\n# \u6797\u5B89\n\n> \u4EA7\u54C1\u8BBE\u8BA1\u5E08 \xB7 \u9999\u6E2F\n\n## \u4E2A\u4EBA\u7B80\u4ECB\n\n\u64C5\u957F\u4ECE\u7528\u6237\u8BBF\u8C08\u548C\u6570\u636E\u4E2D\u68B3\u7406\u95EE\u9898\uFF0C\u8D1F\u8D23\u4EA4\u4E92\u8BBE\u8BA1\u3001\u539F\u578B\u9A8C\u8BC1\u548C\u8BBE\u8BA1\u89C4\u8303\u3002\n\n## \u5DE5\u4F5C\u7ECF\u5386\n\n### \u9AD8\u7EA7\u4EA7\u54C1\u8BBE\u8BA1\u5E08 \xB7 \u793A\u4F8B\u5DE5\u4F5C\u5BA4 | 2022.06 \u2013 \u81F3\u4ECA\n\n- \u91CD\u65B0\u8BBE\u8BA1\u5BA2\u670D\u5DE5\u4F5C\u53F0\uFF0C\u5E2E\u52A9\u56E2\u961F\u5FEB\u901F\u627E\u5230\u5F85\u5904\u7406\u7684\u8BF7\u6C42\u3002\n- \u5EFA\u7ACB\u53EF\u590D\u7528\u7684\u7EC4\u4EF6\u4E0E\u4EA4\u4E92\u89C4\u8303\uFF0C\u6574\u7406\u5E38\u89C1\u573A\u666F\u7684\u4F7F\u7528\u793A\u4F8B\u3002\n\n### \u4EA7\u54C1\u8BBE\u8BA1\u5E08 \xB7 \u793A\u4F8B\u8BBE\u8BA1\u5B9E\u9A8C\u5BA4 | 2019.07 \u2013 2022.05\n\n- \u8BBF\u8C08\u65B0\u7528\u6237\uFF0C\u8BBE\u8BA1\u5E76\u9A8C\u8BC1\u5206\u6B65\u9AA4\u7684\u65B0\u624B\u5F15\u5BFC\u3002\n- \u4E0E\u4E1A\u52A1\u56E2\u961F\u68B3\u7406\u6307\u6807\u5B9A\u4E49\uFF0C\u8BBE\u8BA1\u8FD0\u8425\u5206\u6790\u4EEA\u8868\u76D8\u3002\n\n## \u9879\u76EE\u7ECF\u5386\n\n**\u7528\u6237\u7814\u7A76\u7D22\u5F15** \xB7 \u6574\u7406\u8BBF\u8C08\u8BB0\u5F55\u548C\u7814\u7A76\u7ED3\u8BBA\uFF0C\u65B9\u4FBF\u4EA7\u54C1\u56E2\u961F\u68C0\u7D22\u53CA\u590D\u7528\u3002\n\n## \u6838\u5FC3\u6280\u80FD\n\n- \u4EA4\u4E92\u8BBE\u8BA1\n- \u539F\u578B\u8BBE\u8BA1\n- \u7528\u6237\u7814\u7A76\n- \u8BBE\u8BA1\u7CFB\u7EDF\n";
+    module2.exports = "---\ntype: resume-draft\nlanguage: zh\nresume_style: modern-sans\nresume_density: comfortable\nresume_layout:\n  paper: A4\nresume_sections:\n  \u6838\u5FC3\u6280\u80FD:\n    display: tags\n---\n\n# \u6797\u5B89\n\n> \u4EA7\u54C1\u8BBE\u8BA1\u5E08 \xB7 \u9999\u6E2F\n\n## \u4E2A\u4EBA\u7B80\u4ECB\n\n\u64C5\u957F\u4ECE\u7528\u6237\u8BBF\u8C08\u548C\u6570\u636E\u4E2D\u68B3\u7406\u95EE\u9898\uFF0C\u8D1F\u8D23\u4EA4\u4E92\u8BBE\u8BA1\u3001\u539F\u578B\u9A8C\u8BC1\u548C\u8BBE\u8BA1\u89C4\u8303\u3002\n\n## \u5DE5\u4F5C\u7ECF\u5386\n\n### \u9AD8\u7EA7\u4EA7\u54C1\u8BBE\u8BA1\u5E08 \xB7 \u793A\u4F8B\u5DE5\u4F5C\u5BA4 | 2022.06 \u2013 \u81F3\u4ECA\n\n- \u91CD\u65B0\u8BBE\u8BA1\u5BA2\u670D\u5DE5\u4F5C\u53F0\uFF0C\u5E2E\u52A9\u56E2\u961F\u5FEB\u901F\u627E\u5230\u5F85\u5904\u7406\u7684\u8BF7\u6C42\u3002\n- \u5EFA\u7ACB\u53EF\u590D\u7528\u7684\u7EC4\u4EF6\u4E0E\u4EA4\u4E92\u89C4\u8303\uFF0C\u6574\u7406\u5E38\u89C1\u573A\u666F\u7684\u4F7F\u7528\u793A\u4F8B\u3002\n\n### \u4EA7\u54C1\u8BBE\u8BA1\u5E08 \xB7 \u793A\u4F8B\u8BBE\u8BA1\u5B9E\u9A8C\u5BA4 | 2019.07 \u2013 2022.05\n\n- \u8BBF\u8C08\u65B0\u7528\u6237\uFF0C\u8BBE\u8BA1\u5E76\u9A8C\u8BC1\u5206\u6B65\u9AA4\u7684\u65B0\u624B\u5F15\u5BFC\u3002\n- \u4E0E\u4E1A\u52A1\u56E2\u961F\u68B3\u7406\u6307\u6807\u5B9A\u4E49\uFF0C\u8BBE\u8BA1\u8FD0\u8425\u5206\u6790\u4EEA\u8868\u76D8\u3002\n\n## \u9879\u76EE\u7ECF\u5386\n\n**\u7528\u6237\u7814\u7A76\u7D22\u5F15** \xB7 \u6574\u7406\u8BBF\u8C08\u8BB0\u5F55\u548C\u7814\u7A76\u7ED3\u8BBA\uFF0C\u65B9\u4FBF\u4EA7\u54C1\u56E2\u961F\u68C0\u7D22\u53CA\u590D\u7528\u3002\n\n## \u6838\u5FC3\u6280\u80FD\n\n- \u4EA4\u4E92\u8BBE\u8BA1\n- \u539F\u578B\u8BBE\u8BA1\n- \u7528\u6237\u7814\u7A76\n- \u8BBE\u8BA1\u7CFB\u7EDF\n";
   }
 });
 
@@ -4444,7 +4536,7 @@ var ResumeLayoutPlugin = class extends Plugin {
     const refresh = () => this.presentation.scheduleReadingStyles();
     this.themes = new ThemeLibrary(this.app, this.manifest.id, this.catalog, this.t, refresh);
     this.layouts = new ResumeLayouts(this.state, this.themes);
-    this.files = new ResumeFiles(this.app, this.catalog, this.state, this.t, EXAMPLES[language], refresh);
+    this.files = new ResumeFiles(this.app, this.catalog, this.state, this.t, EXAMPLES[language], refresh, this.themes);
     this.styles = new ResumeStyleSheets();
     this.presentation = new ResumePresentation(this.app, this.catalog, this.layouts, this.themes, this.styles, this.t);
     await this.themes.loadTemplates();
@@ -4513,7 +4605,6 @@ var ResumeLayoutPlugin = class extends Plugin {
     if (workspace.activeLeaf !== leaf) workspace.setActiveLeaf(leaf, { focus: true });
     if (file && leaf.view.file !== file) await leaf.view.bindFile(file);
     else if (file && path) await leaf.view.show(file);
-    if (!leaf.view.file && !allowPreview && vault.getMarkdownFiles().length) leaf.view.openPicker();
     return leaf.view;
   }
   showSettings() {

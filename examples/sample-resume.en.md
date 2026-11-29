@@ -1,7 +1,7 @@
 ---
 type: resume-draft
 language: en
-resume_style: 时间轴
+resume_style: light-timeline
 resume_density: comfortable
 resume_layout:
   paper: Letter

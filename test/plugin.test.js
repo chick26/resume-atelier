@@ -31,7 +31,8 @@ function frontMatterInfo(markdown) {
   return { exists: !!prefix, contentStart: prefix?.length ?? 0 };
 }
 
-async function loadPlugin({ language = "en", data, notes = new Map() } = {}) {
+async function loadPlugin({ language = "en", data, notes = new Map(), templates = {} } = {}) {
+  const notices = [];
   const sandbox = {
     module: {},
     require(name) {
@@ -41,7 +42,7 @@ async function loadPlugin({ language = "en", data, notes = new Map() } = {}) {
         stringifyYaml: JSON.stringify,
         getLanguage: () => language, normalizePath: value => value,
         Plugin: class {}, PluginSettingTab: class {}, FuzzySuggestModal: class {},
-        Modal: class {}, Notice: class {},
+        Modal: class {}, Notice: class { constructor(message) { notices.push(message); } },
       };
     },
   };
@@ -67,7 +68,12 @@ async function loadPlugin({ language = "en", data, notes = new Map() } = {}) {
   };
   const vault = {
     configDir: ".obsidian",
-    adapter: { async exists() { return false; } },
+    adapter: {
+      async exists() { return Object.keys(templates).length > 0; },
+      async list(folder) { return { files: Object.keys(templates).map(name => `${folder}/${name}.css`) }; },
+      async read(file) { return templates[path.basename(file, ".css")]; },
+      async write(file, content) { templates[path.basename(file, ".css")] = content; },
+    },
     on() {},
     getMarkdownFiles: () => [...notes.values()],
     getAbstractFileByPath: value => notes.get(value),
@@ -105,7 +111,7 @@ async function loadPlugin({ language = "en", data, notes = new Map() } = {}) {
     registerMarkdownPostProcessor() {},
   });
   await plugin.onload();
-  return { plugin, viewFactory, command, ribbon, listeners, writes, persisted, workspace, vault };
+  return { plugin, viewFactory, command, ribbon, listeners, writes, persisted, notices, workspace, vault };
 }
 
 function note(filePath, properties, contents = "") {
@@ -124,16 +130,23 @@ test("the bundled plugin registers its view and restores the old file state", as
   assert.equal(view.restoredState.file, data.lastPath);
 });
 
-test("the sample notes used by the UI come from the downloadable Markdown files", async () => {
+test("the sample notes used by the UI come from the downloadable Markdown files and respect defaults", async () => {
   for (const [language, title, commandName] of [
     ["en", "Sample Resume", "Open workbench"],
     ["zh", "示例简历", "打开工作台"],
   ]) {
-    const { plugin, command, writes } = await loadPlugin({ language });
+    const { plugin, command, writes } = await loadPlugin({
+      language,
+      data: { settings: { defaultTemplate: "现代无衬线", defaultDensity: "compact" } },
+    });
     assert.equal(command.name, commandName);
     await plugin.files.createExampleResume();
     assert.equal(writes[0].filePath, title + ".md");
-    assert.equal(writes[0].contents, readFileSync(path.join(root, "examples", `sample-resume.${language}.md`), "utf8"));
+    const sample = readFileSync(path.join(root, "examples", `sample-resume.${language}.md`), "utf8");
+    const expected = sample
+      .replace(/^resume_style:.*$/m, "resume_style: modern-sans")
+      .replace(/^resume_density:.*$/m, "resume_density: compact");
+    assert.equal(writes[0].contents, expected);
     assert.match(writes[0].contents, /^### .+ · .+ \| .+$/m);
   }
 });
@@ -161,7 +174,11 @@ test("ribbon and folder menu create and open a localized sample in the chosen fo
       await callback();
     }
     assert.deepEqual(opened.slice(1), [`Jobs/${title} 1.md`, title + ".md"]);
-    assert.equal(writes[0].contents, readFileSync(path.join(root, "examples", `sample-resume.${language}.md`), "utf8"));
+    const sample = readFileSync(path.join(root, "examples", `sample-resume.${language}.md`), "utf8");
+    assert.equal(
+      writes[0].contents,
+      sample.replace(/^resume_style:.*$/m, "resume_style: LapisCV").replace(/^resume_density:.*$/m, "resume_density: standard"),
+    );
   }
 });
 
@@ -188,7 +205,7 @@ test("only the theme save button submits a draft form in Obsidian", async () => 
 });
 
 test("paper editing selects the second matching line and preserves links, embeds and protected notes", async () => {
-  const { plugin, viewFactory } = await loadPlugin();
+  const { plugin, viewFactory, notices } = await loadPlugin();
   const view = viewFactory({ app: plugin.app });
   const editor = view.editor;
   const file = { path: "Draft.md" };
@@ -211,9 +228,16 @@ test("paper editing selects the second matching line and preserves links, embeds
   }
   target.closest = () => null;
   view.selected.protected = true;
+  view.selected.protectionReason = "master";
   await editor.focusSourceFromPreview(event, true);
   assert.equal(opened, 0);
+  assert.equal(notices.at(-1), plugin.t("masterHelp"));
+  view.selected.protectionReason = "frozen";
+  await editor.focusSourceFromPreview(event, true);
+  assert.equal(opened, 0);
+  assert.equal(notices.at(-1), plugin.t("frozenHelp"));
   view.selected.protected = false;
+  view.selected.protectionReason = null;
   await editor.focusSourceFromPreview(event, true);
   assert.deepEqual(range, [body.lastIndexOf("- Shared"), body.length]);
   assert.equal(opened, 1);
@@ -244,7 +268,7 @@ test("saved metadata keeps the layout identity and clamps geometry", async () =>
   const { plugin } = await loadPlugin();
   const layout = plugin.layouts.noteLayout(plugin.catalog.resume(file));
   assert.equal(meta.stored, true);
-  assert.equal(layout.template, "黑白 ATS");
+  assert.equal(layout.template, "monochrome");
   assert.equal(layout.density, "compact");
   assert.equal(layout.top, 30);
   assert.equal(layout.left, 5);
@@ -454,16 +478,99 @@ test("all trial layouts undo locally and interleaved source changes undo in orde
   assert.equal(panel.layoutUndo.get(file).length, 0);
 });
 
-test("both date layouts are built in and Minimal Blue remains available on existing notes", async () => {
+test("both date layouts are built in and legacy Chinese or English theme names resolve cleanly", async () => {
   const { plugin } = await loadPlugin({ data: { settings: { defaultTemplate: "简洁蓝" } } });
   const visible = plugin.themes.visibleTemplates();
-  assert.deepEqual(Array.from(visible, theme => theme.id), ["LapisCV", "时间轴", "现代无衬线", "日期靠右", "黑白 ATS"]);
-  const rightAligned = visible.find(theme => theme.id === "日期靠右");
+  assert.deepEqual(Array.from(visible, theme => theme.id), ["LapisCV", "light-timeline", "modern-sans", "right-aligned-dates", "monochrome"]);
+  const rightAligned = visible.find(theme => theme.id === "right-aligned-dates");
   assert.equal(rightAligned.builtIn, true);
   assert.equal(plugin.themes.themeName(rightAligned), "Right-aligned dates");
   assert.equal(plugin.themes.visibleTemplates("简洁蓝").length, visible.length + 1);
-  assert.equal(plugin.themes.templateId("简洁蓝"), "简洁蓝");
-  assert.equal(plugin.layouts.noteLayout({ classes: [], sections: {} }).template, "简洁蓝");
+  assert.equal(plugin.themes.visibleTemplates("minimal-blue").length, visible.length + 1);
+  for (const [alias, id] of [
+    ["简洁蓝", "minimal-blue"],
+    ["Minimal Blue", "minimal-blue"],
+    ["时间轴", "light-timeline"],
+    ["Light timeline", "light-timeline"],
+    ["现代无衬线", "modern-sans"],
+    ["Modern Sans", "modern-sans"],
+    ["日期靠右", "right-aligned-dates"],
+    ["Right-aligned dates", "right-aligned-dates"],
+    ["黑白 ATS", "monochrome"],
+    ["Monochrome (ATS-friendly)", "monochrome"],
+    ["Classic Serif", "LapisCV"],
+  ]) {
+    assert.equal(plugin.themes.templateId(alias), id);
+  }
+  assert.equal(plugin.layouts.noteLayout({ classes: [], sections: {} }).template, "minimal-blue");
+});
+
+test("built-in aliases preserve custom CSS names and new samples keep string-valued custom IDs", async () => {
+  const css = "h2 { color: red; }";
+  const { plugin, writes } = await loadPlugin({
+    data: { settings: { defaultTemplate: "1e3" } },
+    templates: { "modern-sans": css, "Timeline": css, "1e3": css },
+  });
+  const { themes } = plugin;
+  assert.equal(themes.templateId("modern-sans"), "modern-sans");
+  assert.equal(themes.templates.get("modern-sans").css, css);
+  assert.equal(themes.templateId("Modern Sans"), "builtin/modern-sans");
+  assert.equal(themes.themeName(themes.templates.get("builtin/modern-sans")), "Modern Sans");
+  assert.equal(themes.templateId("timeline"), "Timeline");
+  plugin.presentation.scheduleReadingStyles = () => {};
+  const existing = themes.templates.get("modern-sans");
+  assert.equal(await themes.saveTemplate(existing.label, "", existing), existing.id);
+  assert.equal(themes.templates.get("modern-sans").css, "");
+  await assert.rejects(themes.saveTemplate("Modern Sans", ""), /theme name/i);
+  assert.equal(themes.templateId("时间轴"), "light-timeline");
+  await plugin.files.createExampleResume();
+  assert.match(writes[0].contents, /^resume_style: "1e3"$/m);
+});
+
+test("opening the workbench with only regular notes stays on the empty state instead of forcing the picker", async () => {
+  const regular = note("Daily/2026-11-29.md", {}, "# Notes\n");
+  regular.stat = { mtime: 1 };
+  const { plugin, viewFactory, workspace } = await loadPlugin({ notes: new Map([[regular.path, regular]]) });
+  let pickerOpened = 0;
+  let leaf;
+  workspace.getActiveViewOfType = () => null;
+  workspace.getLeaf = () => {
+    const view = viewFactory({ app: plugin.app });
+    view.openPicker = () => { pickerOpened++; };
+    leaf = {
+      view,
+      async setViewState() {},
+    };
+    return leaf;
+  };
+  workspace.revealLeaf = async () => {};
+  workspace.setActiveLeaf = () => {};
+  const opened = await plugin.open();
+  assert.equal(opened, leaf.view);
+  assert.equal(pickerOpened, 0);
+});
+
+test("multi-page status tooltips format singular, plural and mixed page breaks naturally", async () => {
+  for (const [language, cases] of [
+    ["en", [
+      [[2, 1, 0], "2 estimated pages · 1 manual page break."],
+      [[3, 2, 0], "3 estimated pages · 2 manual page breaks."],
+      [[2, 0, 1], "2 estimated pages · 1 automatic page break."],
+      [[3, 0, 2], "3 estimated pages · 2 automatic page breaks."],
+      [[3, 1, 1], "3 estimated pages · Page breaks: 1 manual, 1 automatic."],
+    ]],
+    ["zh", [
+      [[2, 1, 0], "预计 2 页，含 1 处手动分页。"],
+      [[2, 0, 1], "预计 2 页，含 1 处自动分页。"],
+      [[3, 1, 1], "预计 3 页，含 1 处手动分页、1 处自动分页。"],
+    ]],
+  ]) {
+    const { plugin, viewFactory } = await loadPlugin({ language });
+    const view = viewFactory({ app: plugin.app });
+    for (const [args, expected] of cases) {
+      assert.equal(view.preview.pageGuideDetail(...args), expected);
+    }
+  }
 });
 
 test("density, reset and failed fitting preserve recoverable legacy appearance values", async () => {

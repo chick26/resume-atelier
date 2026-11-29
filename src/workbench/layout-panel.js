@@ -4,6 +4,7 @@ const {
 } = require("../layout/geometry");
 const { appearanceFor, withoutGapOverrides } = require("../layout/appearance");
 const { ruleFor } = require("../resume/section-layout");
+const { LEGACY_BLUE_TEMPLATE } = require("../themes/built-ins");
 const { iconButton } = require("./dom");
 const { mountAppearanceControls } = require("./appearance-controls");
 
@@ -331,7 +332,11 @@ class LayoutPanel {
   update() {
     if (!this.view.selected || !this.current) return;
     const layout = this.current;
-    if ((layout.template === "简洁蓝") !== !!this.templateSelect.querySelector('option[value="简洁蓝"]')) this.refreshTemplateOptions();
+    const legacyTemplate = this.view.plugin.themes.builtInTemplateId(LEGACY_BLUE_TEMPLATE);
+    const legacyOption = this.templateSelect.querySelector(`option[value="${legacyTemplate}"]`);
+    if ((layout.template === legacyTemplate) !== !!legacyOption && this.view.plugin.themes.templates.get(legacyTemplate)?.builtIn) {
+      this.refreshTemplateOptions();
+    }
     this.templateSelect.value = layout.template;
     for (const [value, button] of this.paperButtons) button.setAttribute("aria-pressed", String(value === layout.paper));
     for (const [density, button] of this.densityButtons) button.setAttribute("aria-pressed", String(density === layout.density));

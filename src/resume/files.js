@@ -1,6 +1,6 @@
 const { normalizePath, stringifyYaml } = require("obsidian");
 const { RESUME_CLASS } = require("../identity");
-const { geometryForSave, layoutMetadata, noteLayoutKey } = require("../layout/geometry");
+const { BASE_TEMPLATE, geometryForSave, layoutMetadata, noteLayoutKey } = require("../layout/geometry");
 const { DRAFT_FOLDER } = require("../settings/store");
 const { sourceText, sourceParts, editableBody, withEditedBody } = require("./markdown");
 const { rebaseAvatar } = require("./avatar");
@@ -14,13 +14,14 @@ function vaultFolder(value, t) {
 
 
 class ResumeFiles {
-  constructor(app, catalog, state, t, exampleMarkdown, onLayoutChange) {
+  constructor(app, catalog, state, t, exampleMarkdown, onLayoutChange, themes) {
     this.app = app;
     this.catalog = catalog;
     this.state = state;
     this.t = t;
     this.exampleMarkdown = exampleMarkdown;
     this.onLayoutChange = onLayoutChange;
+    this.themes = themes;
   }
 
   async draftPath(file, name) {
@@ -39,15 +40,27 @@ class ResumeFiles {
     return vault.getAvailablePath(`${folder}/${name}`, "md");
   }
 
+  exampleContents() {
+    const { prefix, body } = sourceParts(this.exampleMarkdown);
+    if (!prefix) return this.exampleMarkdown;
+    const template = this.themes.templateId(this.state.settings.defaultTemplate) ?? BASE_TEMPLATE;
+    const density = this.state.settings.defaultDensity;
+    const yamlTemplate = this.themes.templates.get(template)?.builtIn ? template : JSON.stringify(template);
+    return prefix
+      .replace(/^resume_style:.*$/m, () => `resume_style: ${yamlTemplate}`)
+      .replace(/^resume_density:.*$/m, () => `resume_density: ${density}`) + body;
+  }
+
   async createExampleResume(folder) {
     const { vault } = this.app;
     const title = this.t("sampleResume");
     const name = folder && !folder.isRoot() ? `${folder.path}/${title}` : title;
     const nextPath = () => folder ? vault.getAvailablePath(name, "md") : this.draftPath(null, title);
+    const contents = this.exampleContents();
     let path = await nextPath();
     for (;;) {
       try {
-        return await vault.create(path, this.exampleMarkdown);
+        return await vault.create(path, contents);
       } catch (error) {
         if (!vault.getAbstractFileByPath(path)) throw error;
         const available = await nextPath();

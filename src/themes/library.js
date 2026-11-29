@@ -1,9 +1,17 @@
 const { Notice } = require("obsidian");
 const { BASE_TEMPLATE } = require("../layout/geometry");
-const { BUILT_IN_TEMPLATE_CSS, BUILT_IN_TEMPLATES, THEME_LABELS, BUILT_IN_THEME_MESSAGES } = require("./built-ins");
+const {
+  BUILT_IN_TEMPLATE_CSS,
+  BUILT_IN_TEMPLATES,
+  BUILT_IN_ALIAS_MAP,
+  LEGACY_BLUE_TEMPLATE,
+  THEME_LABELS,
+  BUILT_IN_THEME_MESSAGES,
+} = require("./built-ins");
 const { scopedCss } = require("./scoped-css");
 
 const TEMPLATE_NAME = /^[\p{L}\p{N}][\p{L}\p{N} _-]{0,47}$/u;
+const BUILT_IN_PREFIX = "builtin/";
 
 class ThemeLibrary {
   constructor(app, pluginId, catalog, t, onChange) {
@@ -12,28 +20,39 @@ class ThemeLibrary {
     this.t = t;
     this.onChange = onChange;
     this.templateFolder = [app.vault.configDir, "plugins", pluginId, "templates"].join("/");
-    this.templates = new Map(Object.entries(BUILT_IN_TEMPLATE_CSS).map(([id, css]) => [id, this.themeRecord(id, css)]));
+    this.templates = new Map(Object.entries(BUILT_IN_TEMPLATE_CSS).map(([id, css]) => [id, this.themeRecord(id, css, id)]));
   }
 
-  themeRecord(id, raw) {
+  themeRecord(id, raw, builtInId) {
     const metadata = raw.match(/^\/\* Resume Atelier theme: (.+?) \*\/\r?\n/u);
-    const builtIn = BUILT_IN_TEMPLATES.includes(id);
-    const customLabel = !builtIn && TEMPLATE_NAME.test(metadata?.[1] ?? "") ? metadata[1] : id;
+    const customLabel = !builtInId && TEMPLATE_NAME.test(metadata?.[1] ?? "") ? metadata[1] : id;
     return {
       id,
-      label: THEME_LABELS[id] ?? customLabel,
+      label: (builtInId && THEME_LABELS[builtInId]) || customLabel,
       css: metadata ? raw.slice(metadata[0].length) : raw,
       raw,
-      builtIn,
+      builtIn: !!builtInId,
+      builtInId,
     };
   }
 
+  builtInTemplateId(id) {
+    const qualified = BUILT_IN_PREFIX + id;
+    return this.templates.has(qualified) ? qualified : id;
+  }
+
   visibleTemplates(current) {
-    return [...this.templates.values()].filter(theme => theme.id !== "简洁蓝" || theme.id === current);
+    const active = this.templateId(current);
+    return [...this.templates.values()].filter(theme => theme.builtInId !== LEGACY_BLUE_TEMPLATE || theme.id === active);
   }
 
   themeName(theme) {
-    return theme.builtIn ? this.t(BUILT_IN_THEME_MESSAGES[theme.id]) : theme.label;
+    return theme.builtIn ? this.t(BUILT_IN_THEME_MESSAGES[theme.builtInId]) : theme.label;
+  }
+
+  isReservedName(name) {
+    const lower = typeof name === "string" ? name.toLowerCase() : "";
+    return lower === "紧凑" || BUILT_IN_ALIAS_MAP.has(lower);
   }
 
   async loadTemplates() {
@@ -46,7 +65,7 @@ class ThemeLibrary {
         if (!leaf.endsWith(".css")) continue;
         const id = leaf.slice(0, -4);
         if (TEMPLATE_NAME.test(id) && id !== BASE_TEMPLATE && id !== "紧凑") {
-          this.templates.set(id, this.themeRecord(id, await adapter.read(path)));
+          this.registerCustomTheme(this.themeRecord(id, await adapter.read(path)));
         }
       }
     } catch (error) {
@@ -55,10 +74,28 @@ class ThemeLibrary {
     }
   }
 
+  registerCustomTheme(theme) {
+    const builtIn = this.templates.get(theme.id);
+    if (builtIn?.builtIn) {
+      // A vault may already have a custom CSS file with a newly assigned built-in ID.
+      const qualified = BUILT_IN_PREFIX + theme.id;
+      this.templates.set(qualified, { ...builtIn, id: qualified });
+    }
+    this.templates.set(theme.id, theme);
+  }
+
   templateId(name) {
     if (typeof name !== "string" || !name) return undefined;
     if (this.templates.has(name)) return name;
-    return [...this.templates.values()].find(theme => theme.label.toLowerCase() === name.toLowerCase())?.id;
+    if (name.startsWith(BUILT_IN_PREFIX)) {
+      const id = name.slice(BUILT_IN_PREFIX.length);
+      return BUILT_IN_TEMPLATES.includes(id) ? this.builtInTemplateId(id) : undefined;
+    }
+    const lower = name.toLowerCase();
+    const custom = [...this.templates.values()].find(theme => !theme.builtIn && theme.label.toLowerCase() === lower);
+    if (custom) return custom.id;
+    const builtIn = BUILT_IN_ALIAS_MAP.get(lower);
+    return builtIn && this.builtInTemplateId(builtIn);
   }
 
   templateUsers(id) {
@@ -68,7 +105,7 @@ class ThemeLibrary {
   }
 
   async saveTemplate(label, css, original) {
-    if (!TEMPLATE_NAME.test(label) || [...BUILT_IN_TEMPLATES, "紧凑"].some(name => name.toLowerCase() === label.toLowerCase())) {
+    if (!TEMPLATE_NAME.test(label) || (this.isReservedName(label) && label !== original?.label)) {
       throw new Error(this.t("invalidThemeName"));
     }
     if (css.trim() && !scopedCss(css, ".resume-template-preview", document)) {
@@ -76,7 +113,8 @@ class ThemeLibrary {
     }
     const id = original?.id ?? label;
     if ([...this.templates.values()].some(theme =>
-      theme.id !== id && [theme.label, theme.id].some(name => name.toLowerCase() === label.toLowerCase()))) {
+      theme.id !== id && (!theme.builtIn || label !== original?.label)
+        && [theme.label, theme.id].some(name => name.toLowerCase() === label.toLowerCase()))) {
       throw new Error(this.t("duplicateTheme"));
     }
     const adapter = this.app.vault.adapter;
@@ -120,11 +158,14 @@ class ThemeLibrary {
     const adapter = this.app.vault.adapter;
     const theme = this.themeRecord(id, await adapter.read(deletedPath));
     const path = `${this.templateFolder}/${id}.css`;
-    if (this.templateId(theme.id) || this.templateId(theme.label) || await adapter.exists(path)) {
+    if (theme.id === BASE_TEMPLATE || theme.id === "紧凑" || [...this.templates.values()].some(existing =>
+      !existing.builtIn && [existing.id, existing.label].some(name =>
+        [theme.id, theme.label].some(restored => name.toLowerCase() === restored.toLowerCase())),
+    ) || await adapter.exists(path)) {
       throw new Error(this.t("duplicateTheme"));
     }
     await adapter.rename(deletedPath, path);
-    this.templates.set(theme.id, theme);
+    this.registerCustomTheme(theme);
     if (this.deletedTemplate?.deletedPath === deletedPath) this.deletedTemplate = null;
     this.onChange();
     return theme.id;

@@ -31,7 +31,7 @@ class ResumeLayoutPlugin extends Plugin {
     const refresh = () => this.presentation.scheduleReadingStyles();
     this.themes = new ThemeLibrary(this.app, this.manifest.id, this.catalog, this.t, refresh);
     this.layouts = new ResumeLayouts(this.state, this.themes);
-    this.files = new ResumeFiles(this.app, this.catalog, this.state, this.t, EXAMPLES[language], refresh);
+    this.files = new ResumeFiles(this.app, this.catalog, this.state, this.t, EXAMPLES[language], refresh, this.themes);
     this.styles = new ResumeStyleSheets();
     this.presentation = new ResumePresentation(this.app, this.catalog, this.layouts, this.themes, this.styles, this.t);
     await this.themes.loadTemplates();
@@ -107,7 +107,6 @@ class ResumeLayoutPlugin extends Plugin {
     if (workspace.activeLeaf !== leaf) workspace.setActiveLeaf(leaf, { focus: true });
     if (file && leaf.view.file !== file) await leaf.view.bindFile(file);
     else if (file && path) await leaf.view.show(file);
-    if (!leaf.view.file && !allowPreview && vault.getMarkdownFiles().length) leaf.view.openPicker();
     return leaf.view;
   }
 

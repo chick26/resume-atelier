@@ -186,7 +186,11 @@ class SourceEditor {
     this.sourcePane.hidden = !editing;
     this.view.body.toggleClass("is-source-editing", editing);
     this.view.editButton.setText(editing ? this.t("doneEditing") : this.view.selected?.protected ? this.t("copyAndEdit") : this.t("editSource"));
-    this.view.editButton.title = editing ? this.t("doneEditingHelp") : this.t("editSourceHelp");
+    this.view.editButton.title = editing
+      ? this.t("doneEditingHelp")
+      : this.view.selected?.protected
+        ? this.t("copyAndEditHelp")
+        : this.t("editSourceHelp");
     this.view.inspectorButton.hidden = editing || !this.view.selected;
     this.view.toggleInspector(!!this.view.inspectorCollapsed);
   }
@@ -400,7 +404,8 @@ class SourceEditor {
       if (!open) return;
       event.preventDefault();
       if (selected.protected) {
-        new Notice(this.t("protectedHelp"));
+        const help = { master: "masterHelp", frozen: "frozenHelp" }[selected.protectionReason] ?? "protectedHelp";
+        new Notice(this.t(help));
         return;
       }
       await this.openEditor();

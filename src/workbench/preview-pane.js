@@ -200,12 +200,18 @@ class PreviewPane {
     if (automatic && manual) label = this.t("mixedPages", { pages });
     else if (automatic) label = this.t("overflowPages", { pages, excess: Math.max(0, Math.ceil(used - printable)) });
     else if (manual) label = this.t("estimatedPages", { pages });
-    const detail = pages > 1 ? this.t("pageGuideDetail", { pages, manual, automatic })
+    const detail = pages > 1 ? this.pageGuideDetail(pages, manual, automatic)
       : this.t("onePageDetail", { usage, remaining: Math.max(0, Math.floor(printable - used)) });
     this.pageStatus.toggleClass("is-overflowing", automatic > 0);
     this.fill.style.setProperty("--page-usage", `${Math.min(100, used / printable * 100)}%`);
     this.setPageMeasurement(label, detail);
     this.view.layout.syncFitButton(automatic > 0, manual);
+  }
+
+  pageGuideDetail(pages, manual, automatic) {
+    if (manual && automatic) return this.t("pageGuideMixed", { pages, manual, automatic });
+    if (manual) return this.t(manual === 1 ? "pageGuideManualOne" : "pageGuideManualMany", { pages, manual });
+    return this.t(automatic === 1 ? "pageGuideAutoOne" : "pageGuideAutoMany", { pages, automatic });
   }
 
   showPageGuides(starts, zoom) {

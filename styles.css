@@ -1022,9 +1022,15 @@ body.theme-light .lapis-cv:where(.resume-layout-styled) {
   font-weight: 400;
 }
 
-.lapis-cv.resume-layout-styled :is(h1, h3, h4, h5, h6, blockquote, p, li p) {
+.lapis-cv.resume-layout-styled :is(h3, h4, h5, h6, p),
+.lapis-cv.resume-layout-styled li p {
   margin-top: 0;
   margin-bottom: 0;
+}
+
+/* Keep the date and title together at preview and print page boundaries. */
+.lapis-cv.resume-layout-styled .resume-entry-heading.has-entry-date {
+  break-inside: avoid;
 }
 
 /* Contact row beneath name */

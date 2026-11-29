@@ -1,15 +1,27 @@
 const { BASE_TEMPLATE } = require("../layout/geometry");
-const TIMELINE_TEMPLATE = "时间轴";
+const TIMELINE_TEMPLATE = "light-timeline";
+const LEGACY_BLUE_TEMPLATE = "minimal-blue";
 
-const THEME_LABELS = { [BASE_TEMPLATE]: "经典衬线", "黑白 ATS": "黑白简约（ATS 友好）" };
+const THEME_LABELS = { [BASE_TEMPLATE]: "经典衬线", monochrome: "黑白简约（ATS 友好）" };
 const BUILT_IN_THEME_MESSAGES = {
   [BASE_TEMPLATE]: "themeClassic",
-  "简洁蓝": "themeBlue",
-  "现代无衬线": "themeSans",
-  "日期靠右": "themeRightAlignedDates",
-  "黑白 ATS": "themeAts",
+  [LEGACY_BLUE_TEMPLATE]: "themeBlue",
+  "modern-sans": "themeSans",
+  "right-aligned-dates": "themeRightAlignedDates",
+  monochrome: "themeAts",
   [TIMELINE_TEMPLATE]: "themeTimeline",
 };
+const BUILT_IN_THEME_ALIASES = {
+  [BASE_TEMPLATE]: [BASE_TEMPLATE, "classic-serif", "Classic Serif", "经典衬线"],
+  [TIMELINE_TEMPLATE]: [TIMELINE_TEMPLATE, "timeline", "Light timeline", "时间轴", "轻量时间轴"],
+  [LEGACY_BLUE_TEMPLATE]: [LEGACY_BLUE_TEMPLATE, "Minimal Blue", "简洁蓝"],
+  "modern-sans": ["modern-sans", "Modern Sans", "现代无衬线"],
+  "right-aligned-dates": ["right-aligned-dates", "Right-aligned dates", "日期靠右"],
+  monochrome: ["monochrome", "ats", "Monochrome", "Monochrome (ATS-friendly)", "黑白 ATS", "黑白简约（ATS 友好）"],
+};
+const BUILT_IN_ALIAS_MAP = new Map(
+  Object.entries(BUILT_IN_THEME_ALIASES).flatMap(([id, names]) => names.map(name => [name.toLowerCase(), id])),
+);
 
 const MODERN_TYPOGRAPHY_CSS = `:scope {
   --title-font: var(--resume-sans-font);
@@ -92,7 +104,7 @@ div:has(> h3.resume-entry-heading.has-entry-date) + div:has(> p) + div > :is(ul,
   margin-inline-start: var(--timeline-inset);
 }
 `,
-  "简洁蓝": `:scope {
+  [LEGACY_BLUE_TEMPLATE]: `:scope {
   --color-accent: #254f78;
   --h2-color: var(--color-accent);
   --border-color: #a8bed2;
@@ -107,15 +119,15 @@ h2 {
   border-bottom-width: 1pt;
 }
 `,
-  "现代无衬线": MODERN_CSS,
-  "日期靠右": `${MODERN_TYPOGRAPHY_CSS}
+  "modern-sans": MODERN_CSS,
+  "right-aligned-dates": `${MODERN_TYPOGRAPHY_CSS}
 :scope { --resume-date-offset: auto; }
 
 h3.resume-entry-heading > .entry-date {
   text-align: end;
 }
 `,
-  "黑白 ATS": `:scope {
+  monochrome: `:scope {
   --title-font: var(--resume-sans-font);
   --text-font: var(--resume-sans-font);
   --color-accent: #202020;
@@ -134,4 +146,11 @@ span[alt="icon"] {
 };
 const BUILT_IN_TEMPLATES = Object.keys(BUILT_IN_TEMPLATE_CSS);
 
-module.exports = { BUILT_IN_TEMPLATE_CSS, BUILT_IN_TEMPLATES, THEME_LABELS, BUILT_IN_THEME_MESSAGES };
+module.exports = {
+  BUILT_IN_TEMPLATE_CSS,
+  BUILT_IN_TEMPLATES,
+  BUILT_IN_ALIAS_MAP,
+  LEGACY_BLUE_TEMPLATE,
+  THEME_LABELS,
+  BUILT_IN_THEME_MESSAGES,
+};
