@@ -31,7 +31,7 @@ function frontMatterInfo(markdown) {
   return { exists: !!prefix, contentStart: prefix?.length ?? 0 };
 }
 
-async function loadPlugin({ language = "en", data, notes = new Map(), templates = {} } = {}) {
+async function loadPlugin({ language = "en", data, notes = new Map(), templates = {}, plugins } = {}) {
   const notices = [];
   const sandbox = {
     module: {},
@@ -52,6 +52,7 @@ async function loadPlugin({ language = "en", data, notes = new Map(), templates 
   const writes = [];
   const persisted = [];
   const listeners = new Map();
+  const cleanups = [];
   const workspace = {
     on(name, callback) { listeners.set(name, callback); },
     onLayoutReady() {},
@@ -95,7 +96,7 @@ async function loadPlugin({ language = "en", data, notes = new Map(), templates 
   let ribbon;
   Object.assign(plugin, {
     manifest,
-    app: { workspace, metadataCache, vault, fileManager: {
+    app: { workspace, metadataCache, vault, plugins, fileManager: {
       async processFrontMatter(file, update) { update(file.properties); },
     } },
     loadData: async () => data,
@@ -107,11 +108,12 @@ async function loadPlugin({ language = "en", data, notes = new Map(), templates 
     addCommand(value) { command = value; },
     addRibbonIcon(icon, title, callback) { ribbon = { icon, title, callback }; },
     addSettingTab() {},
+    register(cleanup) { cleanups.push(cleanup); },
     registerEvent() {},
     registerMarkdownPostProcessor() {},
   });
   await plugin.onload();
-  return { plugin, viewFactory, command, ribbon, listeners, writes, persisted, notices, workspace, vault };
+  return { plugin, viewFactory, command, ribbon, listeners, cleanups, writes, persisted, notices, workspace, vault };
 }
 
 function note(filePath, properties, contents = "") {
@@ -180,6 +182,61 @@ test("ribbon and folder menu create and open a localized sample in the chosen fo
       sample.replace(/^resume_style:.*$/m, "resume_style: LapisCV").replace(/^resume_density:.*$/m, "resume_density: standard"),
     );
   }
+});
+
+test("Notebook Navigator menus follow plugin reloads and act on the right-clicked file or folder", async () => {
+  const draft = note("Career/Draft.md", { type: "resume-draft" });
+  const application = note("Career/Application.md", { type: "application", resume: "[[Career/Draft]]" });
+  const regular = note("Career/Notes.md", {});
+  const notes = new Map([draft, application, regular].map(file => [file.path, file]));
+  let changed;
+  const plugins = { plugins: {}, on(name, fn) { assert.equal(name, "changed"); changed = fn; } };
+  const { plugin, cleanups } = await loadPlugin({ notes, plugins });
+  const opened = [];
+  plugin.open = async path => opened.push(path);
+  const files = new Set(), folders = new Set();
+  function enableNavigator() {
+    const menus = {
+      registerFileMenu(fn) { files.add(fn); return () => files.delete(fn); },
+      registerFolderMenu(fn) { folders.add(fn); return () => folders.delete(fn); },
+    };
+    plugins.plugins["notebook-navigator"] = { api: { menus } };
+    changed();
+    changed();
+    assert.equal(files.size, 1);
+    assert.equal(folders.size, 1);
+  }
+  enableNavigator();
+  for (const [file, mode, action, target] of [
+    [draft, "single", "layoutThisResume", draft],
+    [application, "single", "layoutLinkedResume", draft],
+    [regular, "single", "previewAsResume", regular],
+    [draft, "multiple"], [{ path: "Photo.png", extension: "png" }, "single"],
+  ]) {
+    const titles = [];
+    const addItem = fn => fn({
+      setTitle(title) { titles.push(title); return this; }, setIcon() { return this; },
+      onClick(click) { click(); },
+    });
+    for (const fn of files) fn({ file, selection: { mode }, addItem });
+    assert.deepEqual(titles, action ? [plugin.t(action)] : []);
+    assert.deepEqual(opened.splice(0), target ? [target.path] : []);
+  }
+  let click;
+  for (const fn of folders) fn({ folder: new TFolder("Career"), addItem: add => add({
+    setTitle(title) { assert.equal(title, plugin.t("newResumeMenu")); return this; },
+    setIcon() { return this; }, onClick(callback) { click = callback; },
+  }) });
+  await click();
+  assert.deepEqual(opened, ["Career/Sample Resume.md"]);
+  delete plugins.plugins["notebook-navigator"];
+  changed();
+  assert.equal(files.size, 0);
+  assert.equal(folders.size, 0);
+  enableNavigator();
+  for (const cleanup of cleanups) cleanup();
+  assert.equal(files.size, 0);
+  assert.equal(folders.size, 0);
 });
 
 test("only the theme save button submits a draft form in Obsidian", async () => {

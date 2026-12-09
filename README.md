@@ -37,7 +37,7 @@ Requires Obsidian desktop **1.7.2** or later. The interface automatically follow
 ### 1. Create or open a resume
 
 - Click the **Resume Atelier** icon in the left ribbon (or run `Resume Atelier: Open workbench` from the command palette), then choose **Create sample resume** or **Choose an existing note**.
-- You can also right-click any folder and choose **New resume**, or right-click an existing Markdown note and choose **Preview as a resume** / **Open in Resume Atelier**.
+- In the file explorer or Notebook Navigator, right-click a resume and choose **Open in Resume Atelier**. For other Markdown notes, choose **Preview as a resume**. Right-click a folder to create a **New resume**.
 - **Regular notes stay untouched by default.** Opening an ordinary Markdown note starts in **Preview only** mode; click **Use resume layout** at the bottom of the right panel when you want to save layout properties and edit it in the workbench.
 
 ### 2. Edit text & adjust layout
@@ -123,7 +123,7 @@ Resume Atelier formats standard Markdown headings and lists automatically:
 #### 1. 新建或打开一份简历
 
 - 点击左侧栏的简历图标（悬停显示「打开简历工坊」），或在命令面板运行 `Resume Atelier: 打开工作台`，选择「新建示例简历」或「选择已有笔记」。
-- 也可以在文件树右键任意文件夹选「新建简历」，或右键已有 Markdown 笔记选「以简历样式预览」/「用简历工坊排版」。
+- 在文件列表或 Notebook Navigator 中，右键简历选「用简历工坊排版」，右键普通 Markdown 笔记选「以简历样式预览」。右键文件夹可选「新建简历」。
 - **不会乱改普通笔记：** 打开普通 Markdown 笔记时默认进入「试排预览」，原文件不会被改动；确认要把它设为简历时，点击右侧底部的「应用简历排版」才会保存版式并开启编辑。
 
 #### 2. 改内容、换主题、调栏目

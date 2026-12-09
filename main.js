@@ -4544,18 +4544,8 @@ var ResumeLayoutPlugin = class extends Plugin {
     this.addSettingTab(new ResumeLayoutSettingTab(this.app, this));
     this.addCommand({ id: "open", name: this.t("openCommand"), callback: () => void this.open() });
     this.addRibbonIcon("file-text", this.t("openAtelier"), () => void this.open());
-    this.registerEvent(this.app.workspace.on("file-menu", (menu, file) => {
-      if (file instanceof TFolder) {
-        menu.addItem((item) => item.setTitle(this.t("newResumeMenu")).setIcon("file-plus").onClick(() => runWithNotice(async () => {
-          const note = await this.files.createExampleResume(file);
-          await this.open(note.path);
-        })));
-        return;
-      }
-      const target = this.catalog.resumeForNote(file);
-      if (!target && file?.extension !== "md") return;
-      menu.addItem((item) => item.setTitle(target ? target.file === file ? this.t("layoutThisResume") : this.t("layoutLinkedResume") : this.t("previewAsResume")).setIcon("file-text").onClick(() => void this.open((target?.file ?? file).path)));
-    }));
+    this.registerEvent(this.app.workspace.on("file-menu", (menu, file) => this.addFileMenuItem(menu, file)));
+    this.registerNotebookNavigatorMenus();
     this.registerEvent(this.app.vault.on("rename", (file, oldPath) => this.state.moveLayouts(file.path, oldPath)));
     this.registerEvent(this.app.vault.on("delete", (file) => this.state.removeLayouts(file.path)));
     this.app.workspace.onLayoutReady(refresh);
@@ -4568,6 +4558,42 @@ var ResumeLayoutPlugin = class extends Plugin {
   onunload() {
     this.presentation?.dispose();
     this.styles?.dispose();
+  }
+  addFileMenuItem(menu, file) {
+    if (file instanceof TFolder) {
+      menu.addItem((item) => item.setTitle(this.t("newResumeMenu")).setIcon("file-plus").onClick(() => runWithNotice(async () => {
+        const note = await this.files.createExampleResume(file);
+        await this.open(note.path);
+      })));
+      return;
+    }
+    if (file?.extension !== "md") return;
+    const target = this.catalog.resumeForNote(file)?.file;
+    const title = target === file ? "layoutThisResume" : target ? "layoutLinkedResume" : "previewAsResume";
+    menu.addItem((item) => item.setTitle(this.t(title)).setIcon("file-text").onClick(() => void this.open((target ?? file).path)));
+  }
+  registerNotebookNavigatorMenus() {
+    const plugins = this.app.plugins;
+    let activeMenus;
+    let disposeFileMenu, disposeFolderMenu;
+    const disconnect = () => {
+      disposeFileMenu?.();
+      disposeFolderMenu?.();
+      disposeFileMenu = disposeFolderMenu = void 0;
+    };
+    const connect = () => {
+      const menus = plugins?.plugins["notebook-navigator"]?.api?.menus;
+      if (menus === activeMenus) return;
+      disconnect();
+      activeMenus = menus;
+      disposeFileMenu = menus?.registerFileMenu?.((context) => {
+        if (context.selection.mode === "single") this.addFileMenuItem(context, context.file);
+      });
+      disposeFolderMenu = menus?.registerFolderMenu?.((context) => this.addFileMenuItem(context, context.folder));
+    };
+    if (plugins?.on) this.registerEvent(plugins.on("changed", connect));
+    this.register(disconnect);
+    connect();
   }
   async open(path, allowPreview = false) {
     const { workspace, vault } = this.app;
