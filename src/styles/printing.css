@@ -9,14 +9,6 @@
     --text-strong: #111827;
   }
 
-  /* Hide only the outer Master Resume wrapper heading & info callout on print,
-     never the embedded resume's own h1 or contact blockquote */
-  .lapis-cv:where(.resume-layout-styled).lapis-cv-master > .markdown-preview-sizer > :is(h1, .el-h1, .el-callout, .callout[data-callout="info"], .el-blockquote:has(.callout)),
-  .lapis-cv:where(.resume-layout-styled).lapis-cv-master > :is(h1, .callout[data-callout="info"]),
-  .lapis-cv:where(.resume-layout-styled).lapis-cv-master .callout[data-callout="info"] {
-    display: none !important;
-  }
-
   .lapis-cv:where(.resume-layout-styled).lapis-cv-master .markdown-embed :is(h1, .el-h1, blockquote, .el-blockquote) {
     display: block !important;
   }

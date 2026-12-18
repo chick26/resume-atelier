@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Master resume headers</title>
+<link rel="stylesheet" href="../styles.css">
+<body>
+<script>
+  // Open in Chromium or run with --headless --dump-dom. Check actual layout boxes.
+  const embed = '<div class="internal-embed markdown-embed"><div><h1>Embedded name</h1><blockquote>Contact</blockquote></div></div>';
+  const info = '<div class="callout" data-callout="info">Instructions</div>';
+  const cases = [
+    ["direct", ["<h1>Name</h1>", "<blockquote>Contact</blockquote>"], ["Name", "Contact"]],
+    ["wrapper", ["<h1>Wrapper</h1>", info, embed], ["Embedded name", "Contact"]],
+    ["embedded project", ["<h1>Name</h1>", "<h2>Projects</h2>", embed], ["Name", "Embedded name", "Contact"]],
+  ];
+  const failures = [];
+  for (const [label, blocks, expected] of cases) {
+    for (const layout of ["preview", "print", "sizer"]) {
+      const root = document.createElement("div");
+      root.className = "resume-layout-surface resume-layout-styled lapis-cv lapis-cv-master";
+      const content = layout === "sizer" ? root.appendChild(document.createElement("div")) : root;
+      if (layout === "sizer") content.className = "markdown-preview-sizer";
+      for (const block of blocks) {
+        const parent = layout === "preview" ? content : content.appendChild(document.createElement("div"));
+        parent.insertAdjacentHTML("beforeend", block);
+      }
+      document.body.append(root);
+      const visible = [...root.querySelectorAll("h1, blockquote, .callout")]
+        .filter(node => node.offsetHeight).map(node => node.textContent);
+      if (visible.join("|") !== expected.join("|")) failures.push(`${label} / ${layout} showed ${visible.join(", ")}`);
+      root.remove();
+    }
+  }
+  document.body.textContent = failures.length ? "FAIL " + failures.join(" • ") : "PASS";
+</script>

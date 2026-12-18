@@ -703,22 +703,6 @@ body.theme-dark .resume-atelier { --studio-warning: #f2a8a2; }
 
 .resume-atelier :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 2px; }
 
-.resume-layout-surface.lapis-cv-master > :is(
-  h1, div:has(> h1), .callout[data-callout="info"], div:has(> .callout[data-callout="info"])
-) {
-  display: none !important;
-}
-
-.resume-layout-surface.lapis-cv-master .markdown-embed :is(
-  .markdown-embed-content, .markdown-preview-view, .markdown-preview-sizer
-) {
-  margin: 0 !important;
-  padding: 0 !important;
-  max-width: none !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-
 @container (max-width: 730px) {
   .resume-atelier .resume-layout-body { --studio-inspector: 216px; }
   .resume-atelier .resume-layout-header {
@@ -1194,10 +1178,31 @@ body.theme-light .lapis-cv:where(.resume-layout-styled).lapis-cv-zh {
 }
 
 /* ==========================================================================
- * Master Resume Wrapper (`cssclasses: [..., lapis-cv-master]`)
- * - Renders embedded original resume (`![[profile/...]]`) seamlessly on screen
- * - Automatically hides wrapper heading & info callout during PDF export
+ * Master resumes can hold the resume itself or wrap an embedded source.
  * ========================================================================== */
+/* Hide only wrapper metadata when the embedded note supplies the name.
+   A master with its own sections can also embed notes inside those sections.
+   Native print can add a sizer and one div per Markdown block. */
+:is(
+  .resume-layout-surface.lapis-cv-master,
+  .resume-layout-surface.lapis-cv-master > .markdown-preview-sizer
+):has(.markdown-embed h1):not(:has(> h2, > div > h2)) > :is(
+  h1, .callout[data-callout="info"],
+  div:not(.markdown-preview-sizer, .markdown-embed):has(> h1, > .callout[data-callout="info"])
+) {
+  display: none !important;
+}
+
+.resume-layout-surface.lapis-cv-master .markdown-embed :is(
+  .markdown-embed-content, .markdown-preview-view, .markdown-preview-sizer
+) {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
 .lapis-cv:where(.resume-layout-styled).lapis-cv-master .callout[data-callout="info"] {
   margin: 0 0 4mm 0 !important;
   padding: 2.2mm 3.2mm !important;
@@ -1342,14 +1347,6 @@ body.theme-light .lapis-cv:where(.resume-layout-styled).lapis-cv-zh {
     --code-background: transparent !important;
     --text-normal: #262e3a;
     --text-strong: #111827;
-  }
-
-  /* Hide only the outer Master Resume wrapper heading & info callout on print,
-     never the embedded resume's own h1 or contact blockquote */
-  .lapis-cv:where(.resume-layout-styled).lapis-cv-master > .markdown-preview-sizer > :is(h1, .el-h1, .el-callout, .callout[data-callout="info"], .el-blockquote:has(.callout)),
-  .lapis-cv:where(.resume-layout-styled).lapis-cv-master > :is(h1, .callout[data-callout="info"]),
-  .lapis-cv:where(.resume-layout-styled).lapis-cv-master .callout[data-callout="info"] {
-    display: none !important;
   }
 
   .lapis-cv:where(.resume-layout-styled).lapis-cv-master .markdown-embed :is(h1, .el-h1, blockquote, .el-blockquote) {
