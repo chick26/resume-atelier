@@ -1,5 +1,5 @@
 const { normalizePath, stringifyYaml } = require("obsidian");
-const { RESUME_CLASS } = require("../identity");
+const { RESUME_CLASS, NOTE_LAYOUT_PROPERTY } = require("../identity");
 const { BASE_TEMPLATE, geometryForSave, layoutMetadata, noteLayoutKey } = require("../layout/geometry");
 const { DRAFT_FOLDER } = require("../settings/store");
 const { sourceText, sourceParts, editableBody, withEditedBody } = require("./markdown");
@@ -91,16 +91,31 @@ class ResumeFiles {
     return this.app.vault.create(path, `---\n${stringifyYaml(properties).trimEnd()}\n---\n${body}`);
   }
 
-  async writeNoteLayout(file, expected, layout) {
-    const resume = this.catalog.resume(file, true);
-    if (!resume || this.catalog.isProtected(resume) || this.app.vault.getAbstractFileByPath(file.path) !== file) {
-      throw new Error(this.t("editableLayoutRequired"));
-    }
-    this.assertEditorInSync(file, await this.app.vault.read(file));
-    await this.app.fileManager.processFrontMatter(file, properties => {
-      if (this.catalog.isProtected(this.catalog.resume(file, true, properties))) {
+  async updateLayoutProperties(file, update) {
+    const assertEditable = properties => {
+      const resume = this.catalog.resume(file, true, properties);
+      if (!resume || this.app.vault.getAbstractFileByPath(file.path) !== file || this.catalog.isProtected(resume)) {
         throw new Error(this.t("editableLayoutRequired"));
       }
+    };
+    assertEditable();
+    this.assertEditorInSync(file, await this.app.vault.read(file));
+    await this.app.fileManager.processFrontMatter(file, properties => {
+      // The note can be replaced or protected while waiting for the vault.
+      assertEditable(properties);
+      update(properties);
+    });
+  }
+
+  async setNoteLayoutEnabled(file, enabled) {
+    await this.updateLayoutProperties(file, properties => {
+      properties[NOTE_LAYOUT_PROPERTY] = enabled;
+    });
+    this.onLayoutChange();
+  }
+
+  async writeNoteLayout(file, expected, layout) {
+    await this.updateLayoutProperties(file, properties => {
       if (noteLayoutKey(layoutMetadata(properties)) !== expected) {
         throw new Error(this.t("noteLayoutChanged"));
       }

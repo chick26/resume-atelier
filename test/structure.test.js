@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { pageBreakCounts } = require("../src/layout/pagination");
+const { pageBreakCounts, measurePageStarts } = require("../src/layout/pagination");
 
 test("page warnings distinguish single, explicit, automatic and mixed boundaries", () => {
   for (const [flags, manual, automatic] of [
@@ -9,6 +9,41 @@ test("page warnings distinguish single, explicit, automatic and mixed boundaries
 });
 const { splitSectionBody, sectionRuleIssues } = require("../src/resume/structure");
 const { changeSectionRule, ruleFor } = require("../src/resume/section-layout");
+
+test("column measurements retain the original rule and its embedding without changing offsets", () => {
+  const rect = left => ({ left, top: 40, width: 100 });
+  const rules = [false, true].map((embedded, index) => ({
+    nodeName: "HR", closest: selector => selector === ".internal-embed" && embedded,
+    getBoundingClientRect: () => ({ bottom: 70 + index * 40 }),
+  }));
+  const copy = {
+    children: rules.map((_, i) => ({ nodeName: "HR", getClientRects: () => [rect(i * 100)] })),
+    getClientRects: () => [rect(0), rect(100), rect(200)], querySelectorAll: () => [],
+  };
+  let removed = false;
+  const doc = {
+    defaultView: { NodeFilter: {} }, createRange: () => ({}),
+    createElement: () => ({
+      style: {}, setAttribute() {}, append() {}, getBoundingClientRect: () => rect(0), remove() { removed = true; },
+    }),
+    createTreeWalker(root) {
+      const nodes = root.children.values();
+      return { nextNode() { return this.currentNode = nodes.next().value; } };
+    },
+  };
+  copy.ownerDocument = doc;
+  const root = {
+    ownerDocument: doc, children: rules, querySelectorAll: () => [], cloneNode: () => copy,
+    closest: () => ({ append() {} }), getBoundingClientRect: () => ({ top: 10 }),
+  };
+  const starts = measurePageStarts(root, { paper: "A4", left: 10, right: 10, top: 10, bottom: 10 }, 0.5);
+  assert.deepEqual(starts, [
+    { offset: 0, manual: false },
+    { offset: 120, manual: true, hrElement: rules[0], embedded: false },
+    { offset: 200, manual: true, hrElement: rules[1], embedded: true },
+  ]);
+  assert.ok(removed);
+});
 
 test("section and entry ranges follow Markdown headings and skip raw HTML, fences, quotes and comments", () => {
   const body = ["# Name", "> ## Contact", "## Work", "### First | Now", "- details", "",

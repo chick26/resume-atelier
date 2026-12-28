@@ -13,6 +13,7 @@
   --studio-hover: var(--co-hover, var(--background-modifier-hover));
   --studio-warning: #a73a35;
   --studio-inspector: 276px;
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -29,7 +30,7 @@ body.theme-dark .resume-atelier { --studio-warning: #f2a8a2; }
 
 .resume-atelier .resume-layout-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
   min-height: 50px;
   align-items: center;
   gap: 8px 14px;

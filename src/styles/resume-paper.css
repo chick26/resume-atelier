@@ -146,20 +146,3 @@ body.theme-light .lapis-cv:where(.resume-layout-styled) {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-
-@media screen {
-  .markdown-preview-view.resume-layout-reading.lapis-cv:where(.resume-layout-styled) {
-    padding: 16px 18px 20px;
-  }
-
-  .markdown-preview-view.resume-layout-reading.lapis-cv:where(.resume-layout-styled) > .markdown-preview-sizer {
-    min-height: var(--resume-paper-height, 297mm) !important;
-    padding: var(--file-margins) !important;
-  }
-
-  .markdown-preview-view.resume-layout-reading.lapis-cv:where(.resume-layout-styled) > .markdown-preview-sizer > div {
-    width: 100%;
-    max-width: 100%;
-    margin-inline: 0 !important;
-  }
-}

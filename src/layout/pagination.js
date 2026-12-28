@@ -45,6 +45,8 @@ function measurePageStarts(root, layout, zoom) {
         const next = rect && pages[columnOf(rect) + 1];
         if (next) {
           next.manual = true;
+          next.hrElement = original;
+          next.embedded = !!original.closest(".internal-embed");
           next.offset = Math.max(0, (original.getBoundingClientRect().bottom - top) / zoom);
         }
         continue;

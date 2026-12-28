@@ -7,12 +7,23 @@
     gap: 6px 8px;
   }
   .resume-atelier .resume-layout-identity { flex: 1 1 140px; }
+  .resume-atelier .resume-layout-header-center { gap: 6px; }
   .resume-atelier .resume-layout-actions { margin-inline-start: auto; }
   .resume-atelier :is(.resume-layout-stage, .resume-layout-inspector) { padding: 11px; }
+  .resume-atelier .is-showing-source .resume-layout-panels { margin: 11px 11px 0; }
+  .resume-atelier .resume-layout-section-page { padding: 5px; }
+  .resume-atelier .resume-layout-section-row { gap: 2px; padding-inline: 3px; }
+  .resume-atelier .resume-layout-section-row button:not(.resume-layout-section-label) { width: 21px; }
+  .resume-atelier .resume-layout-section-row .resume-layout-section-label { padding-inline: 2px; }
 }
 
 @container (max-width: 490px) {
+  .resume-atelier .resume-layout-identity { flex-basis: 90px; gap: 4px; }
+  .resume-atelier button.resume-layout-picker { padding-inline: 3px; gap: 3px; }
+  .resume-atelier .resume-layout-actions { gap: 4px; }
+  .resume-atelier .resume-layout-actions button:not(.resume-layout-icon-button) { padding-inline: 7px; font-size: 12px; }
   .resume-atelier .resume-layout-header-center { order: 1; flex: 1 1 100%; }
+  .resume-atelier .resume-layout-zoom { min-width: 0; }
   .resume-atelier .resume-layout-body {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) minmax(92px, 41%);
@@ -21,5 +32,4 @@
   .resume-atelier .resume-layout-body.is-source-editing {
     grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr);
   }
-  .resume-atelier .resume-layout-source { border-inline-start: 0; border-top: 1px solid var(--studio-border); }
 }

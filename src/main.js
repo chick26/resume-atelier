@@ -1,5 +1,5 @@
 const { MarkdownView, Notice, Plugin, TFolder } = require("obsidian");
-const { VIEW_TYPE } = require("./identity");
+const { VIEW_TYPE, NOTE_LAYOUT_PROPERTY } = require("./identity");
 const { obsidianLanguage, createTranslator } = require("./localization");
 const { SettingsStore } = require("./settings/store");
 const { ResumeLayoutSettingTab } = require("./settings/tab");
@@ -37,8 +37,22 @@ class ResumeLayoutPlugin extends Plugin {
     await this.themes.loadTemplates();
 
     this.registerView(VIEW_TYPE, leaf => new ResumeLayoutView(leaf, this));
+    // Older Obsidian versions infer the checkbox from the YAML boolean.
+    this.registerPropertyType?.(NOTE_LAYOUT_PROPERTY, "checkbox");
+    this.registerEditorExtension(this.presentation.live.extension);
     this.addSettingTab(new ResumeLayoutSettingTab(this.app, this));
     this.addCommand({ id: "open", name: this.t("openCommand"), callback: () => void this.open() });
+    this.addCommand({
+      id: "toggle-note-layout",
+      name: this.t("toggleNoteLayoutCommand"),
+      checkCallback: checking => {
+        const file = this.app.workspace.getActiveViewOfType(MarkdownView)?.file;
+        const note = this.catalog.resume(file, true);
+        if (!note || (!note.recognized && note.noteLayoutEnabled !== true) || this.catalog.isProtected(note)) return false;
+        if (!checking) void runWithNotice(() => this.setNoteLayoutEnabled(file, !note.noteLayoutActive));
+        return true;
+      },
+    });
     this.addRibbonIcon("file-text", this.t("openAtelier"), () => void this.open());
     this.registerEvent(this.app.workspace.on("file-menu", (menu, file) => this.addFileMenuItem(menu, file)));
     this.registerNotebookNavigatorMenus();
@@ -73,6 +87,11 @@ class ResumeLayoutPlugin extends Plugin {
       .onClick(() => void this.open((target ?? file).path)));
   }
 
+  async setNoteLayoutEnabled(file, enabled) {
+    await this.files.setNoteLayoutEnabled(file, enabled);
+    new Notice(this.t(enabled ? "noteLayoutEnabled" : "noteLayoutDisabled"));
+  }
+
   registerNotebookNavigatorMenus() {
     const plugins = this.app.plugins;
     let activeMenus;
@@ -99,7 +118,7 @@ class ResumeLayoutPlugin extends Plugin {
 
   async open(path, allowPreview = false) {
     const { workspace, vault } = this.app;
-    let file;
+    let file, activeNote;
     if (path) {
       file = vault.getAbstractFileByPath(path);
       if (file?.extension !== "md") {
@@ -107,7 +126,10 @@ class ResumeLayoutPlugin extends Plugin {
         return;
       }
     } else {
-      file = this.catalog.resumeForNote(workspace.getActiveViewOfType(MarkdownView)?.file)?.file;
+      // Capture the active note before revealing the workbench changes focus.
+      const current = workspace.getActiveViewOfType(MarkdownView)?.file;
+      if (current?.extension === "md" && vault.getAbstractFileByPath(current.path) === current) activeNote = current;
+      file = this.catalog.resumeForNote(activeNote)?.file;
       const recent = this.state.lastPath && vault.getAbstractFileByPath(this.state.lastPath);
       if (!file && recent?.extension === "md") file = recent;
       if (!file) {
@@ -133,6 +155,7 @@ class ResumeLayoutPlugin extends Plugin {
     if (workspace.activeLeaf !== leaf) workspace.setActiveLeaf(leaf, { focus: true });
     if (file && leaf.view.file !== file) await leaf.view.bindFile(file);
     else if (file && path) await leaf.view.show(file);
+    else if (!file && !leaf.view.file) leaf.view.setSuggestedNote(activeNote);
     return leaf.view;
   }
 

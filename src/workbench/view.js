@@ -1,4 +1,4 @@
-const { FileView, Notice, setIcon } = require("obsidian");
+const { FileView, MarkdownView, Notice, setIcon } = require("obsidian");
 const { VIEW_TYPE } = require("../identity");
 const { sourceParts, withEditedBody } = require("../resume/markdown");
 const { LayoutPanel } = require("./layout-panel");
@@ -78,19 +78,8 @@ class ResumeLayoutView extends FileView {
     this.preview.mount(body);
     this.layout.mountMarginHandles();
 
-    const inspector = this.inspector = body.createDiv({ cls: "resume-layout-inspector" });
-    this.editor.mount(body);
-    const tabs = this.tabs = inspector.createDiv({ cls: "resume-layout-panels" });
-    this.layoutTab = tabs.createEl("button", { text: this.t("layoutTab") });
-    this.layoutTab.addEventListener("click", () => this.setPanel("layout"));
-    this.contentTab = tabs.createEl("button", { text: this.t("sections") });
-    this.contentTab.addEventListener("click", () => this.setPanel("content"));
-    const layout = this.layoutElement = inspector.createDiv();
-    this.contentPanel = inspector.createDiv({ cls: "resume-layout-content" });
-    this.cssPanel = inspector.createDiv({ cls: "resume-layout-css-panel" });
-    this.setPanel(this.panelMode);
-
-    this.layout.mount(layout);
+    this.mountInspector(body);
+    this.layout.mount(this.layoutElement);
     this.preview.observe();
     this.registerEvent(this.app.metadataCache.on("changed", (file, contents) => {
       const bound = this.file;
@@ -105,9 +94,29 @@ class ResumeLayoutView extends FileView {
     await this.show(this.file);
   }
 
+  mountInspector(body) {
+    const inspector = this.inspector = body.createDiv({ cls: "resume-layout-inspector" });
+    const tabs = this.tabs = inspector.createDiv({ cls: "resume-layout-panels" });
+    this.layoutTab = tabs.createEl("button");
+    this.layoutTab.addEventListener("click", () => {
+      if (!this.editor.edit) return this.setPanel("layout");
+      this.editor.showSource();
+      this.editor.sourceField.focus({ preventScroll: true });
+    });
+    this.contentTab = tabs.createEl("button", { text: this.t("sections") });
+    this.contentTab.addEventListener("click", () => this.setPanel("content"));
+    this.editor.mount(inspector);
+    this.layoutElement = inspector.createDiv();
+    this.contentPanel = inspector.createDiv({ cls: "resume-layout-content" });
+    this.cssPanel = inspector.createDiv({ cls: "resume-layout-css-panel" });
+    this.setPanel(this.panelMode);
+  }
+
   async onClose() {
+    this.sections.clearPages();
     await this.layout.waitForLayoutSave();
     await this.editor.endSourceEdit(true);
+    await this.plugin.state.flushRecentFile();
     this.editor.cancelCursorFollow();
     this.preview.dispose();
     await super.onClose();
@@ -124,6 +133,7 @@ class ResumeLayoutView extends FileView {
   }
 
   async onUnloadFile() {
+    this.sections.clearPages();
     await this.layout.waitForLayoutSave();
     if (await this.editor.endSourceEdit(true)) await this.show(null);
   }
@@ -165,7 +175,14 @@ class ResumeLayoutView extends FileView {
     const content = empty.createDiv({ cls: "resume-layout-empty-content" });
     content.createEl("p", { text: this.t("emptyWorkbench") });
     const actions = content.createDiv({ cls: "resume-layout-empty-actions" });
-    const example = actions.createEl("button", { text: this.t("createExample"), cls: "mod-cta" });
+    this.emptyPreviewButton = actions.createEl("button", { cls: "mod-cta" });
+    this.emptyPreviewButton.addEventListener("click", async () => {
+      const file = this.suggestedNote;
+      if (!file || this.file) return;
+      if (!this.isAvailableNote(file)) return this.setSuggestedNote(null);
+      await this.bindFile(file);
+    });
+    const example = this.emptyExampleButton = actions.createEl("button", { text: this.t("createExample"), cls: "mod-cta" });
     this.emptyPickerButton = actions.createEl("button", { text: this.t("chooseExisting") });
     this.emptyPickerButton.addEventListener("click", () => this.openPicker());
     example.addEventListener("click", async () => {
@@ -180,21 +197,44 @@ class ResumeLayoutView extends FileView {
         example.disabled = false;
       }
     });
-    const refresh = file => {
-      if (file.extension === "md" && !empty.hidden) this.updateEmptyChoices();
-    };
-    for (const event of ["create", "delete"]) this.registerEvent(this.app.vault.on(event, refresh));
+    this.registerEvent(this.app.workspace.on("active-leaf-change", leaf => {
+      if (!this.file && leaf?.view instanceof MarkdownView) this.setSuggestedNote(leaf.view.file);
+    }));
+    for (const event of ["create", "delete", "rename"]) {
+      this.registerEvent(this.app.vault.on(event, file => {
+        if (file === this.suggestedNote || (!empty.hidden && file.extension === "md")) {
+          this.setSuggestedNote(event === "delete" && file === this.suggestedNote ? null : this.suggestedNote);
+        }
+      }));
+    }
+  }
+
+  isAvailableNote(file) {
+    return file?.extension === "md" && this.app.vault.getAbstractFileByPath(file.path) === file;
+  }
+
+  setSuggestedNote(file) {
+    this.suggestedNote = this.isAvailableNote(file) ? file : null;
+    if (this.emptyState && !this.emptyState.hidden) this.updateEmptyChoices();
   }
 
   updateEmptyChoices() {
+    const note = this.suggestedNote;
+    this.emptyPreviewButton.hidden = !note;
+    this.emptyPreviewButton.setText(note ? this.t("previewActiveNote", { name: note.basename }) : "");
+    this.emptyExampleButton.toggleClass("mod-cta", !note);
+    this.emptyPickerButton.setText(this.t(note ? "chooseOtherNote" : "chooseExisting"));
     const hasNotes = this.app.vault.getMarkdownFiles().length > 0;
     this.emptyPickerButton.disabled = !hasNotes;
     this.emptyPickerButton.title = hasNotes ? "" : this.t("noMarkdownNotes");
   }
 
   toggleInspector(collapsed = !this.inspectorCollapsed) {
+    const wasHidden = this.inspector.hidden;
     this.inspectorCollapsed = collapsed;
-    this.inspector.hidden = collapsed || !this.selected || !!this.editor.edit;
+    this.inspector.hidden = !this.selected || (collapsed && !this.editor.edit);
+    if (this.inspector.hidden) this.sections.clearPages();
+    else if (wasHidden && this.panelMode === "content") this.sections.render();
     this.body.toggleClass("is-inspector-hidden", this.inspector.hidden);
     const label = collapsed ? this.t("showPanel") : this.t("hidePanel");
     this.inspectorButton.setAttribute("aria-label", label);
@@ -209,7 +249,7 @@ class ResumeLayoutView extends FileView {
     const text = count ? this.t("sectionsTabHidden", { count }) : this.t("sections");
     if (this.contentTab && this.contentTab.textContent !== text) this.contentTab.setText(text);
     if (!this.hiddenBadge) return;
-    this.hiddenBadge.hidden = !this.selected || !count || (!this.inspectorCollapsed && !this.editor.edit && this.panelMode !== "css");
+    this.hiddenBadge.hidden = !this.selected || !count || (!this.inspector.hidden && this.panelMode !== "css");
     if (count) this.hiddenBadge.setText(this.t("hiddenExportHint", { count }));
   }
 
@@ -218,18 +258,27 @@ class ResumeLayoutView extends FileView {
       this.themeEditor.draft.requestClose(() => this.setPanel(mode));
       return;
     }
+    this.contentTab.disabled = !!this.editor.edit?.conflicted;
+    if (this.contentTab.disabled) mode = "source";
     this.panelMode = mode;
     const content = mode === "content";
     const css = mode === "css";
     this.tabs.hidden = css;
+    this.layoutTab.setText(this.t(this.editor.edit ? "sourceTab" : "layoutTab"));
     this.layoutTab.setAttribute("aria-pressed", String(!content));
     this.contentTab.setAttribute("aria-pressed", String(content));
-    this.layoutElement.hidden = content || css;
+    this.inspector.toggleClass("is-showing-source", mode === "source");
+    this.editor.sourcePane.hidden = mode !== "source";
+    this.layoutElement.hidden = mode !== "layout";
     this.contentPanel.hidden = !content;
     this.cssPanel.hidden = !css;
     this.updateExportButton();
     this.updateHiddenSections(this.hiddenCount ?? 0);
     if (content) this.sections.render();
+    else {
+      this.sections.clearPages();
+      this.contentPanel.empty();
+    }
   }
 
   updateFileTitle() {
@@ -240,7 +289,7 @@ class ResumeLayoutView extends FileView {
       master: [this.t("masterBadge"), this.t("masterHelp")],
       frozen: [this.t("frozenBadge"), this.t("frozenHelp")],
       protected: [this.t("protectedBadge"), this.t("protectedHelp")],
-      preview: [this.t("previewBadge"), this.t("previewHelp")],
+      preview: [this.t("previewBadge"), this.t(resume?.noteLayoutEnabled === false ? "previewLayoutOff" : "previewHelp")],
     };
     const badge = badges[resume?.protectionReason ?? (resume && !resume.recognized ? "preview" : "")];
     this.filePath.setText(badge?.[0] ?? "");
@@ -253,6 +302,7 @@ class ResumeLayoutView extends FileView {
 
   async show(file) {
     if (!this.preview.paper) return;
+    if (file !== this.selected?.file) this.sections.clearPages();
     const version = this.preview.beginRender();
     const prior = this.selected;
     let resume = this.plugin.catalog.resume(file, true);

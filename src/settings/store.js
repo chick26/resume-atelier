@@ -21,13 +21,17 @@ class SettingsStore {
     if (!Array.isArray(this.settings.protectedFolders)) this.settings.protectedFolders = [];
     this.layouts = new Map(Object.entries(data?.layouts ?? {}));
     this.lastPath = data?.lastPath;
+    this.persistedPath = this.lastPath;
     this.saveQueue = Promise.resolve();
   }
 
   rememberFile(path) {
-    if (this.lastPath === path) return;
     this.lastPath = path;
-    this.saveSettings();
+  }
+
+  async flushRecentFile() {
+    await this.saveQueue;
+    if (this.lastPath !== this.persistedPath) await this.saveSettings();
   }
 
   saveLocalLayout(path, layout) {
@@ -36,11 +40,11 @@ class SettingsStore {
   }
 
   saveSettings() {
-    this.saveQueue = this.saveQueue.then(() => this.saveData({
-      settings: this.settings,
-      layouts: Object.fromEntries(this.layouts),
-      lastPath: this.lastPath,
-    })).catch((error) => {
+    this.saveQueue = this.saveQueue.then(async () => {
+      const lastPath = this.lastPath;
+      await this.saveData({ settings: this.settings, layouts: Object.fromEntries(this.layouts), lastPath });
+      this.persistedPath = lastPath;
+    }).catch((error) => {
       new Notice(this.t("settingsSaveFailed"));
       console.error("Resume Atelier resume layout settings failed to save", error);
     });

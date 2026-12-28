@@ -2,6 +2,7 @@ const { Notice, setIcon } = require("obsidian");
 const { editableBody, sourceParts, splitSectionBody } = require("../resume/markdown");
 const { sectionRuleIssues } = require("../resume/structure");
 const { changeSectionRule, ruleFor } = require("../resume/section-layout");
+const { PageOrganizer } = require("./page-organizer");
 const { runWithNotice } = require("./dom");
 
 class SectionsPanel {
@@ -10,25 +11,41 @@ class SectionsPanel {
     this.t = view.t;
   }
 
+  clearPages() {
+    this.organizer?.stopDrag?.();
+    this.organizer = null;
+  }
+
   render() {
+    const previous = this.organizer;
+    this.clearPages();
     const panel = this.view.contentPanel;
-    if (!panel || this.view.panelMode !== "content") return;
+    if (!panel || this.view.panelMode !== "content" || this.view.inspector?.hidden) return;
     panel.empty();
     const resume = this.view.selected;
     if (!resume || this.view.sourceMarkdown === null || this.view.sourceMarkdown === undefined) return;
 
     const source = this.view.sourceMarkdown;
-    const editable = resume.recognized && !resume.protected;
-    const sections = splitSectionBody(sourceParts(source).body).sections;
+    const { editor, preview } = this.view;
+    const { edit } = editor;
+    if (edit && edit.file !== resume.file) return;
+    const editable = resume.recognized && !resume.protected && !this.view.themeEditor.draft
+      && (!edit || !edit.conflicted && !editor.sourceField.readOnly);
+    const body = edit?.text ?? editableBody(source);
+    const sections = splitSectionBody(body).sections;
     const issues = sectionRuleIssues(sections, this.view.layout.current.sections);
     const actions = panel.createDiv({ cls: "resume-layout-content-actions" });
-    if (editable) this.renderSectionActions(actions, resume, source, sections);
-    if (this.view.layout.layoutUndo.get(resume.file)?.length) {
+    if (editable && edit) {
+      actions.createEl("button", {
+        text: this.t("insertBreakAtCursor"), attr: { type: "button", title: this.t("insertBreakCursorHelp") },
+      }).addEventListener("click", () => runWithNotice(() => editor.insertPageBreak(edit)));
+    } else if (editable) this.renderSectionActions(actions, resume, source, sections);
+    if (!edit && this.view.layout.layoutUndo.get(resume.file)?.length) {
       actions.createEl("button", { text: this.t("undoLast") })
         .addEventListener("click", () => void this.view.layout.undoLayoutChange());
     }
     for (const title of issues.duplicate) panel.createDiv({ cls: "resume-layout-hint", text: this.t("duplicateSectionRule", { title }) });
-    for (const title of issues.missing) {
+    for (const title of edit ? [] : issues.missing) {
       const row = panel.createDiv({ cls: "resume-layout-rule-warning" });
       row.createSpan({ text: this.t("missingSectionRule", { title }) });
       row.createEl("button", { text: this.t("clearRule") }).addEventListener("click", () => {
@@ -40,16 +57,25 @@ class SectionsPanel {
         this.render();
       });
     }
-    const list = panel.createDiv({ cls: "resume-layout-section-list" });
-    sections.forEach(({ title }, index) =>
-      this.renderSection(list, title, index, sections.length, source, editable, !!title && !issues.duplicate.includes(title)));
-    if (editable && sections.length > 1) this.enableSectionDrag(list, resume.file, source);
-    if (sections.length) {
-      panel.createDiv({
-        cls: "resume-layout-hint",
-        text: this.t(editable ? "sectionsHelpEditable" : "sectionsHelpReadOnly"),
+    const model = preview.pageBreaksModel;
+    if (sections.length || model?.trailing || model?.starts.some(item => item.manual)) {
+      const organizer = this.organizer = new PageOrganizer(this.view, body);
+      organizer.mount(panel, {
+        pending: previous?.pending && previous.file === resume.file && previous.edit === edit
+          && previous.plan.body === body && previous.plan.rules === organizer.plan.rules,
+        tools: (row, { title, index }) => {
+          if (!edit && title && !issues.duplicate.includes(title)) this.renderTools(row, title, index);
+        },
       });
-    } else {
+      let help;
+      if (resume.protected) help = "pageBreakReadOnlyHelp";
+      else if (!resume.recognized) help = "pageBreakPreviewHelp";
+      else if (!organizer.aligned) help = "sectionPageMismatch";
+      else if (organizer.canAdd) help = "sectionsHelpPages";
+      else if (sections.length && organizer.plan.pages.length > 1) help = "sectionsHelpEditable";
+      else if (!edit && sections.length) help = "singleSectionHelp";
+      if (help) panel.createDiv({ cls: "resume-layout-hint", text: this.t(help) });
+    } else if (!edit) {
       panel.createDiv({
         cls: "resume-layout-modal-hint",
         text: editable ? this.t("createSectionsHelp") : this.t("emptySections"),
@@ -114,40 +140,15 @@ class SectionsPanel {
     this.previewHeadings()[index]?.scrollIntoView({ block: "center", behavior: reducedMotion ? "instant" : "smooth" });
   }
 
-  renderSection(container, title, index, count, source, editable, unique) {
-    title ||= this.t("untitledSection");
-    const row = container.createDiv({ cls: "resume-layout-section-row" });
-    if (editable && count > 1) {
-      row.classList.add("is-sortable");
-      const grip = row.createSpan({ cls: "resume-layout-section-grip", attr: { "aria-hidden": "true" } });
-      setIcon(grip, "grip-vertical");
+  renderTools(row, title, index) {
+    const rule = ruleFor(this.view.layout.current.sections, title);
+    const flow = this.view.preview.sectionLayout;
+    if (flow?.sections[index]?.lists.length || rule.display === "tags") {
+      const tags = rule.display === "tags";
+      this.ruleButton(row, title, tags ? "sectionAsList" : "sectionAsTags", "tags", "display", tags ? undefined : "tags");
     }
-    const jump = row.createEl("button", {
-      text: title, cls: "resume-layout-section-label",
-      attr: { title: this.t("findSectionOnPage", { title }) },
-    });
-    jump.addEventListener("click", () => this.jumpToSection(index));
-    if (unique) {
-      const layout = this.view.layout.current;
-      const rule = ruleFor(layout.sections, title);
-      const flow = this.view.preview.sectionLayout;
-      if (flow?.sections[index]?.lists.length || rule.display === "tags") {
-        const tags = rule.display === "tags";
-        this.ruleButton(row, title, tags ? "sectionAsList" : "sectionAsTags", "tags", "display", tags ? undefined : "tags");
-      }
-      const hidden = rule.hidden === true;
-      jump.disabled = hidden;
-      row.classList.toggle("is-muted-section", hidden);
-      this.ruleButton(row, title, hidden ? "showSection" : "hideSection", hidden ? "eye-off" : "eye", "hidden", hidden ? undefined : true);
-    }
-    if (!editable) return;
-    for (const [delta, message, icon] of [[-1, "moveSectionUp", "arrow-up"], [1, "moveSectionDown", "arrow-down"]]) {
-      if (index + delta < 0 || index + delta >= count) continue;
-      const label = this.t(message, { title });
-      const button = row.createEl("button", { attr: { "aria-label": label, title: label } });
-      setIcon(button, icon);
-      button.addEventListener("click", () => void runWithNotice(() => this.moveSection(index, index + delta, source)));
-    }
+    const hidden = rule.hidden === true;
+    this.ruleButton(row, title, hidden ? "showSection" : "hideSection", hidden ? "eye-off" : "eye", "hidden", hidden ? undefined : true);
   }
 
   ruleButton(row, title, message, icon, key, value) {
@@ -162,59 +163,6 @@ class SectionsPanel {
     });
   }
 
-  enableSectionDrag(list, file, source) {
-    const rows = Array.from(list.children);
-    let gesture;
-    let indicator;
-    const findRow = element => {
-      const row = element?.closest(".resume-layout-section-row");
-      return row?.parentElement === list ? row : null;
-    };
-    const atPointer = event => {
-      const row = findRow(list.ownerDocument.elementFromPoint(event.clientX, event.clientY));
-      if (!row) return null;
-      const { top, height } = row.getBoundingClientRect();
-      return { row, after: event.clientY >= top + height / 2 };
-    };
-    const markTarget = target => {
-      indicator?.row.classList.remove("is-drop-before", "is-drop-after");
-      indicator = target;
-      indicator?.row.classList.add(indicator.after ? "is-drop-after" : "is-drop-before");
-    };
-    const clear = () => {
-      gesture?.row.classList.remove("is-dragging");
-      gesture = null;
-      markTarget(null);
-    };
-    list.addEventListener("pointerdown", event => {
-      const row = findRow(event.target);
-      if (!row || event.button !== 0 || event.target.closest("button")) return;
-      clear();
-      event.preventDefault();
-      gesture = { row, pointerId: event.pointerId, from: rows.indexOf(row) };
-      list.setPointerCapture(event.pointerId);
-      row.classList.add("is-dragging");
-    });
-    list.addEventListener("pointermove", event => {
-      if (gesture?.pointerId !== event.pointerId) return;
-      const target = atPointer(event);
-      markTarget(target?.row === gesture.row ? null : target);
-    });
-    list.addEventListener("pointerup", event => {
-      if (gesture?.pointerId !== event.pointerId) return;
-      const { from } = gesture;
-      const target = atPointer(event);
-      clear();
-      if (!target) return;
-      const insertion = rows.indexOf(target.row) + Number(target.after);
-      const to = insertion - Number(from < insertion);
-      if (to >= 0 && to !== from && this.view.selected?.file === file) {
-        void runWithNotice(() => this.moveSection(from, to, source));
-      }
-    });
-    list.addEventListener("pointercancel", clear);
-  }
-
   addSection(title, source) {
     return this.changeContent(source, body => {
       if (!title || /[\r\n]/.test(title)) throw new Error(this.t("sectionNameRequired"));
@@ -225,20 +173,6 @@ class SectionsPanel {
       const separator = body.endsWith(newline.repeat(2)) || !body ? "" : body.endsWith(newline) ? newline : newline.repeat(2);
       return body + separator + `## ${title}` + newline;
     }, this.t("sectionAdded"));
-  }
-
-  async moveSection(from, to, source) {
-    if (from === to) return;
-    await this.changeContent(source, body => {
-      const { intro, sections } = splitSectionBody(body);
-      if (!sections[from] || !sections[to]) throw new Error(this.t("sectionsChanged"));
-      sections.splice(to, 0, sections.splice(from, 1)[0]);
-      const newline = body.includes("\r\n") ? "\r\n" : "\n";
-      return intro + sections.map(({ markdown }, index) => {
-        if (index === sections.length - 1 || markdown.endsWith(newline.repeat(2))) return markdown;
-        return markdown + (markdown.endsWith(newline) ? newline : newline.repeat(2));
-      }).join("");
-    }, this.t("sectionsReordered"));
   }
 
   async changeContent(source, transform, message) {

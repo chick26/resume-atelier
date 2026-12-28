@@ -4,9 +4,24 @@ function sectionTitle(text) {
   return text.replace(/[ \t]+#+$/, "").replace(/<[^>]+>|&#(?:x[\da-f]+|\d+);/gi, "").trim();
 }
 
-// Zero-based body lines. The end of a section or entry is exclusive.
-function splitSectionBody(body) {
-  const headings = [];
+// A multiline comment can start after visible prose. Escaped markers and
+// inline code are literal text, so they must not swallow subsequent headings.
+function openInlineComment(line) {
+  if (!line.includes("<!--")) return -1;
+  let ticks = 0;
+  let start = -1;
+  for (const token of line.matchAll(/\\.|`+|<!--|-->/g)) {
+    const mark = token[0];
+    if (start >= 0) {
+      if (mark === "-->") start = -1;
+    } else if (mark[0] === "`") {
+      ticks = ticks === mark.length ? 0 : ticks || mark.length;
+    } else if (!ticks && mark === "<!--") start = token.index;
+  }
+  return start;
+}
+
+function scanBody(body, visit, skipped) {
   let fence = "";
   let inComment = false;
   let offset = 0;
@@ -15,22 +30,41 @@ function splitSectionBody(body) {
     const marker = line.match(MARKDOWN_FENCE);
     if (fence) {
       if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = "";
+      skipped?.(lineNumber, "fence", !fence);
     } else if (inComment || /^\s*<!--/.test(line)) {
-      inComment = !line.includes("-->");
+      const close = line.indexOf("-->");
+      inComment = close < 0 || openInlineComment(line.slice(close + 3)) >= 0;
+      skipped?.(lineNumber, "comment", !inComment);
     } else if (marker) {
       fence = marker[1];
+      skipped?.(lineNumber, "fence", false);
     } else {
-      const heading = line.match(/^ {0,3}(#{2,3})[ \t]+(.+?)[ \t]*(?:\r?\n)?$/);
-      if (heading?.[1] === "##") {
-        const title = sectionTitle(heading[2]);
-        headings.push({ title, offset, startLine: lineNumber, entries: [] });
-      } else if (headings.length && heading) {
-        headings.at(-1).entries.push(lineNumber);
+      const comment = openInlineComment(line);
+      const visible = comment < 0 ? line : line.slice(0, comment);
+      const heading = visible.match(/^ {0,3}(#{2,3})[ \t]+(.+?)[ \t]*(?:\r?\n)?$/);
+      visit(line.replace(/\r?\n$/, ""), offset, lineNumber, heading);
+      if (comment >= 0) {
+        inComment = true;
+        skipped?.(lineNumber, "comment", false, visible);
       }
     }
     offset += line.length;
     lineNumber++;
   }
+  return lineNumber;
+}
+
+// Zero-based body lines. The end of a section or entry is exclusive.
+function splitSectionBody(body) {
+  const headings = [];
+  const lineNumber = scanBody(body, (_, offset, index, heading) => {
+    if (heading?.[1] === "##") {
+      const title = sectionTitle(heading[2]);
+      headings.push({ title, offset, startLine: index, entries: [] });
+    } else if (headings.length && heading) {
+      headings.at(-1).entries.push(index);
+    }
+  });
   return {
     intro: body.slice(0, headings[0]?.offset ?? body.length),
     sections: headings.map((heading, index) => {
@@ -54,4 +88,4 @@ function sectionRuleIssues(sections, rules) {
   };
 }
 
-module.exports = { MARKDOWN_FENCE, splitSectionBody, sectionTitle, sectionRuleIssues };
+module.exports = { MARKDOWN_FENCE, scanBody, splitSectionBody, sectionTitle, sectionRuleIssues };

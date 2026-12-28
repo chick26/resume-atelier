@@ -22,8 +22,12 @@
 }
 
 .resume-atelier .resume-layout-panels button {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   min-height: 26px;
+  height: auto;
+  padding: 4px 7px;
+  white-space: normal;
   color: var(--studio-muted);
   background: transparent;
 }
@@ -147,15 +151,107 @@
 .resume-atelier .resume-layout-hidden-count { color: var(--studio-warning); }
 .resume-atelier .resume-portrait-block img { cursor: pointer; }
 
-.resume-atelier .resume-layout-section-list { display: grid; gap: 6px; }
+.resume-atelier .resume-layout-section-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.resume-atelier .resume-layout-section-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--studio-border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--studio-inset) 70%, transparent);
+}
+
+.resume-atelier .resume-layout-section-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 22px;
+  padding-inline-start: 3px;
+}
+
+.resume-atelier .resume-layout-section-page-header strong { font-size: 13px; font-weight: 600; }
+.resume-atelier .resume-layout-section-page-header button {
+  min-height: 22px;
+  height: auto;
+  padding: 2px 5px;
+  background: transparent;
+  color: var(--studio-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: normal;
+}
+
+.resume-atelier .resume-layout-section-page-header .resume-layout-page-number {
+  flex-shrink: 0;
+  max-width: 55%;
+  padding-inline: 0;
+  color: var(--studio-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.resume-atelier .resume-layout-page-number:hover { text-decoration: underline; }
+.resume-atelier .resume-layout-inline-break {
+  padding-block: 5px;
+  border-top: 1px dashed var(--studio-border);
+}
+.resume-atelier .resume-layout-inline-break .resume-layout-hint { padding-inline: 3px; }
+
+.resume-atelier .resume-layout-page-drop-hint {
+  padding: 6px 2px 10px;
+  text-align: center;
+  color: var(--studio-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+}
+
+.resume-atelier button.resume-layout-add-page,
+.resume-atelier .resume-layout-section-page.is-new-page {
+  border: 1px dashed var(--studio-accent);
+  border-radius: 9px;
+  color: var(--studio-accent);
+  background: color-mix(in srgb, var(--studio-accent) 5%, transparent);
+}
+
+.resume-atelier button.resume-layout-add-page { min-height: 38px; gap: 5px; font-weight: 500; }
+.resume-atelier button.resume-layout-add-page span { display: inline-flex; order: -1; }
+.resume-atelier button.resume-layout-add-page svg { width: 15px; height: 15px; }
+.resume-atelier .resume-layout-section-list .is-drop-page {
+  border-color: var(--studio-accent);
+  background: color-mix(in srgb, var(--studio-accent) 14%, var(--studio-panel));
+  box-shadow: 0 0 0 1px var(--studio-accent);
+}
+
+.resume-atelier .resume-layout-drag-title {
+  position: absolute;
+  inset-inline-start: 12px;
+  z-index: 2;
+  max-width: calc(100% - 24px);
+  padding: 5px 10px;
+  pointer-events: none;
+  border-radius: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--co-cta-bg, var(--interactive-accent));
+  color: var(--co-cta-ink, var(--text-on-accent));
+  box-shadow: var(--shadow-s);
+}
 
 .resume-atelier .resume-layout-section-row {
   position: relative;
   display: flex;
   min-height: 34px;
   align-items: center;
-  gap: 6px;
-  padding: 3px 5px;
+  gap: 3px;
+  padding: 3px 4px;
+  background: var(--studio-panel);
   border: 1px solid var(--studio-border);
   border-radius: var(--co-radius, 6px);
 }
@@ -172,6 +268,11 @@
 .resume-atelier .resume-layout-section-row.is-drop-before::before { top: -4px; }
 .resume-atelier .resume-layout-section-row.is-drop-after::before { bottom: -4px; }
 .resume-atelier .resume-layout-section-row.is-sortable { cursor: grab; touch-action: none; user-select: none; }
+.resume-atelier .is-sortable .resume-layout-section-label { cursor: grab; }
+.resume-atelier .is-adding-page .is-sortable .resume-layout-section-label { cursor: pointer; }
+.resume-atelier .is-adding-page .resume-layout-section-label:disabled { color: var(--studio-muted); }
+.resume-atelier .is-adding-page .resume-layout-hint { flex: 0 1 auto; max-width: 48%; }
+.resume-atelier .is-adding-page + .resume-layout-hint { display: none; }
 .resume-atelier .resume-layout-section-row.is-dragging { cursor: grabbing; opacity: 0.5; }
 
 .resume-atelier .resume-layout-section-row .resume-layout-section-label {
@@ -188,7 +289,8 @@
 }
 
 .resume-atelier .resume-layout-section-grip { display: inline-flex; color: var(--studio-muted); }
-.resume-atelier .resume-layout-section-row button:not(.resume-layout-section-label) { width: 26px; height: 26px; padding: 0; }
+.resume-atelier .resume-layout-section-row svg { width: 14px; height: 14px; }
+.resume-atelier .resume-layout-section-row button:not(.resume-layout-section-label) { width: 23px; height: 25px; padding: 0; }
 
 .resume-layout-modal-hint,
 .resume-atelier .resume-layout-hint {
@@ -242,6 +344,23 @@
 .resume-atelier .is-muted-section { background: var(--background-secondary); }
 .resume-atelier .resume-layout-rule-warning { display: flex; align-items: center; gap: .5em; }
 
-.resume-atelier .resume-layout-save { display: grid; gap: 6px; justify-items: start; }
+.resume-atelier .resume-layout-save {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  /* Obsidian's floating status bar can cover the last action in a split pane. */
+  padding-block-end: var(--size-4-6, 24px);
+}
+.resume-atelier .resume-layout-note-toggle {
+  margin-block: 6px 0;
+  color: var(--text-normal);
+  line-height: 1.4;
+  cursor: var(--cursor);
+}
+.resume-atelier .resume-layout-note-toggle input { flex-shrink: 0; margin: 0; }
+.resume-atelier .resume-layout-note-toggle-hint {
+  margin-block: -2px 4px;
+  padding-inline-start: calc(var(--checkbox-size, 16px) + 7px);
+}
 
 .resume-atelier :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 2px; }

@@ -59,12 +59,45 @@ class LayoutPanel {
     guide.createSpan({ text: this.t("showMarginGuides") });
     this.resetButton = fineTune.createEl("button", { cls: "resume-layout-reset", text: this.t("resetFineTuning") });
     this.resetButton.addEventListener("click", () => this.resetLayout());
+    this.mountLayoutActions(layout);
+  }
+
+  mountLayoutActions(layout) {
     this.layoutActions = layout.createDiv({ cls: "resume-layout-save" });
-    this.applyTemplateButton = this.layoutActions.createEl("button", { text: this.t("applyLayout") });
+    this.applyTemplateButton = this.layoutActions.createEl("button", { cls: "mod-cta", text: this.t("applyLayout") });
     this.applyTemplateButton.addEventListener("click", () => void this.saveNoteLayout());
     this.layoutHint = this.layoutActions.createDiv({ cls: "resume-layout-hint", attr: { role: "status" } });
+    this.noteLayoutToggleRow = this.layoutActions.createEl("label", { cls: "resume-layout-toggle resume-layout-note-toggle" });
+    this.noteLayoutToggle = this.noteLayoutToggleRow.createEl("input", { type: "checkbox" });
+    this.noteLayoutToggleRow.createSpan({ text: this.t("showNoteLayout") });
+    this.noteLayoutToggleHint = this.layoutActions.createDiv({
+      cls: "resume-layout-hint resume-layout-note-toggle-hint", text: this.t("showNoteLayoutHelp"),
+    });
+    this.noteLayoutToggle.addEventListener("change", () => this.toggleNoteLayout());
     this.undoLayoutButton = this.layoutActions.createEl("button", { text: this.t("undo"), attr: { "aria-label": this.t("undoLayout") } });
     this.undoLayoutButton.addEventListener("click", () => this.undoLayoutChange());
+  }
+
+  async toggleNoteLayout() {
+    const resume = this.view.selected;
+    if (!resume || resume.protected || this.noteLayoutToggleRow.hidden || this.togglingNoteLayout) return;
+    const next = this.noteLayoutToggle.checked;
+    this.togglingNoteLayout = true;
+    this.noteLayoutToggle.disabled = true;
+    try {
+      await this.view.plugin.setNoteLayoutEnabled(resume.file, next);
+      if (this.view.selected?.file === resume.file) {
+        this.view.selected = { ...this.view.selected, noteLayoutEnabled: next, noteLayoutActive: next };
+        if (!this.view.selected.recognized) this.view.updateFileTitle();
+      }
+    } catch (error) {
+      new Notice(error.message);
+    } finally {
+      // On failure, restore the selected note's actual state. It may have
+      // changed while the property write was in flight.
+      this.togglingNoteLayout = false;
+      this.updateLayoutActions();
+    }
   }
 
   setAppearance(values, save = true) {
@@ -180,17 +213,24 @@ class LayoutPanel {
     try {
       await this.view.plugin.files.writeNoteLayout(resume.file, noteLayoutKey(resume), layout);
       if (this.view.selected?.file === resume.file) {
-        this.view.selected = { ...this.view.selected, ...properties, stored: true, recognized: true };
+        const noteLayoutActive = this.view.selected.noteLayoutEnabled !== false;
+        this.view.selected = { ...this.view.selected, ...properties, stored: true, recognized: true, noteLayoutActive };
         this.savedLayout = layout;
         this.layoutFeedback = this.t("saved");
         this.rememberDraft();
+        if (!resume.recognized) {
+          this.view.updateFileTitle();
+          this.view.editor.syncSourceControls();
+          this.view.sections.render();
+        }
         this.updateLayoutActions();
       }
       if (showNotice) new Notice(this.t("layoutSaved"));
       return true;
     } catch (error) {
-      this.layoutFeedback = error.message || this.t("layoutSaveFailed");
-      if (showNotice) new Notice(this.layoutFeedback);
+      const message = error.message || this.t("layoutSaveFailed");
+      if (this.view.selected?.file === resume.file) this.layoutFeedback = message;
+      if (showNotice || !resume.recognized) new Notice(message);
       return false;
     } finally {
       this.layoutWrite = null;
@@ -317,14 +357,18 @@ class LayoutPanel {
 
   updateLayoutActions() {
     if (!this.layoutActions || !this.view.selected) return;
-    const { protected: readOnly, recognized, file } = this.view.selected;
+    const { protected: readOnly, recognized, file, noteLayoutActive, noteLayoutEnabled } = this.view.selected;
     this.applyTemplateButton.hidden = readOnly || recognized;
-    this.applyTemplateButton.disabled = this.applyingLayout;
+    this.applyTemplateButton.disabled = !!this.applyingLayout;
+    const showToggle = !readOnly && (recognized || noteLayoutEnabled === true);
+    this.noteLayoutToggleRow.hidden = this.noteLayoutToggleHint.hidden = !showToggle;
+    this.noteLayoutToggle.checked = !!noteLayoutActive;
+    this.noteLayoutToggle.disabled = !!this.togglingNoteLayout;
     this.undoLayoutButton.hidden = !this.layoutUndo.get(file)?.length;
     this.undoLayoutButton.disabled = !!this.undoingBody;
     const hint = readOnly ? this.t("localPreviewHelp")
       : this.applyingLayout || this.queuedLayout ? this.t("layoutSaving")
-      : !recognized ? this.t("previewOnly")
+      : !recognized ? this.t(noteLayoutEnabled === false ? "previewLayoutOff" : "previewOnly")
       : this.layoutFeedback || "";
     this.layoutHint.setText(hint);
   }
@@ -406,7 +450,7 @@ class LayoutPanel {
       new Notice(this.t("fitUndone"));
       return;
     }
-    if (!this.view.preview.pageMetrics().overflow || this.view.preview.visiblePageBreaks()) return;
+    if (!this.view.preview.pageMetrics().overflow || this.view.preview.visiblePageBreaks().length) return;
 
     const before = { ...this.current };
     const language = classes.includes("lapis-cv-zh") ? "zh" : "en";
@@ -505,7 +549,7 @@ class LayoutPanel {
       const index = history.indexOf(step);
       if (index >= 0) history.splice(index, 1);
       if (this.view.selected?.file === file) await this.view.show(file);
-      new Notice(this.t("sectionChangeUndone"));
+      new Notice(this.t("bodyChangeUndone"));
     } catch (error) {
       if (error.code === "CONFLICT") {
         const index = history.indexOf(step);

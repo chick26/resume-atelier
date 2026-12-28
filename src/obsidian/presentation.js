@@ -1,9 +1,10 @@
 const { MarkdownView } = require("obsidian");
-const { MARGINS, applyMargins, applyTypography } = require("../layout/geometry");
-const { editableBody } = require("../resume/markdown");
+const { applyMargins, applyTypography } = require("../layout/geometry");
 const { decorateResumeMarkup } = require("../resume/rendered-markup");
 const { SectionLayout } = require("../resume/section-layout");
-const { applyAppearance } = require("../layout/appearance");
+const { sectionTitle, sectionRuleIssues } = require("../resume/structure");
+const { noteStyle } = require("../resume/note-layout");
+const { livePreview } = require("./live-preview");
 
 class ResumePresentation {
   constructor(app, catalog, layouts, themes, styles, t) {
@@ -13,26 +14,41 @@ class ResumePresentation {
     this.themes = themes;
     this.styles = styles;
     this.t = t;
-    this.readingClasses = new WeakMap();
+    this.live = livePreview(file => this.styleFor(file));
+    this.readingStyles = new WeakMap();
+    this.undoMarkup = new WeakMap();
+    this.listLines = new WeakMap();
   }
 
-  postProcess(element, { sourcePath }) {
+  styleFor(file) {
+    const resume = this.catalog.resume(file, true);
+    if (!resume?.noteLayoutActive) return;
+    const layout = this.layouts.noteLayout(resume);
+    return noteStyle(layout, this.themes.templates.get(layout.template)?.builtInId);
+  }
+
+  postProcess(element, context) {
     const root = element.closest(".print > .markdown-preview-view");
-    const file = this.app.vault.getAbstractFileByPath(sourcePath);
+    const file = this.app.vault.getAbstractFileByPath(context.sourcePath);
     if (root) {
       if (!element.closest(".internal-embed")) this.styleNativePrint(root, file);
       if (root.dataset.resumeAtelierPrint) decorateResumeMarkup(element);
-    } else {
-      const resume = this.catalog.resume(file);
-      if (resume) decorateResumeMarkup(element);
+    } else if (this.catalog.resume(file, true)?.noteLayoutActive || element.closest("[data-resume-note] .markdown-embed")) {
+      // Reading view renders one block at a time, sometimes before attachment.
+      // Cache the source position so scrolling a section heading out of view
+      // does not remove its tags. Never reparent Obsidian's virtual blocks.
+      const lists = element.matches("ul") ? [element] : element.querySelectorAll("ul");
+      if (lists.length) {
+        const info = context.getSectionInfo(element);
+        if (info) for (const list of lists) this.listLines.set(list, { file, line: info.lineStart });
+      }
+      this.scheduleReadingStyles();
     }
   }
 
   dispose() {
     if (this.readingRefresh !== undefined) window.cancelAnimationFrame(this.readingRefresh);
-    this.forEachReadingView((root, file) => {
-      if (this.readingClasses.has(root)) this.clearReadingStyle(root, this.catalog.resume(file, true)?.declaredClasses);
-    });
+    this.forEachReadingView(root => this.clearReadingStyle(root));
   }
 
   async openNativeExport(file, studioLeaf, layout) {
@@ -97,7 +113,8 @@ class ResumePresentation {
     if (this.readingRefresh !== undefined) return;
     this.readingRefresh = window.requestAnimationFrame(() => {
       this.readingRefresh = undefined;
-      this.forEachReadingView((root, file, view) => void this.styleReadingNote(root, file, view));
+      this.live.refresh();
+      this.forEachReadingView((root, file) => this.styleReadingNote(root, file));
     });
   }
 
@@ -106,54 +123,59 @@ class ResumePresentation {
       if (!(view instanceof MarkdownView)) continue;
       const preview = view.previewMode?.containerEl;
       const root = preview?.matches(".markdown-preview-view") ? preview : view.contentEl.querySelector(".markdown-reading-view > .markdown-preview-view");
-      if (root) callback(root, view.file, view);
-    }
-  }
-
-  async styleReadingNote(root, file, view) {
-    let resume = this.catalog.resume(file);
-    if (!resume) {
-      if (this.readingClasses.has(root)) this.clearReadingStyle(root, this.catalog.resume(file, true)?.declaredClasses);
-      return;
-    }
-    if (!resume.explicitLanguage) {
-      try {
-        const contents = await this.app.vault.cachedRead(file);
-        if (view.file !== file) return;
-        resume = this.catalog.resume(file);
-        if (!resume) return;
-        resume = this.catalog.resumeForContent(resume, editableBody(contents));
-      } catch (error) {
-        console.error("Could not read resume language", error);
+      if (root) callback(root, view.file);
+      // A master can consist entirely of a transclusion. In Live Preview the
+      // editor owns the style attributes, but we still need to undo its markup.
+      for (const embed of view.contentEl.querySelectorAll(".cm-editor .markdown-embed")) {
+        if (embed.closest(".cm-editor[data-resume-note]")) callback(embed, view.file);
+        else this.clearReadingStyle(embed);
       }
     }
-    const added = [...resume.classes.filter(cssClass => !resume.declaredClasses.includes(cssClass)),
-      "resume-layout-reading", "resume-layout-styled"];
-    for (const cssClass of this.readingClasses.get(root) ?? []) {
-      if (!resume.declaredClasses.includes(cssClass) && !added.includes(cssClass)) root.classList.remove(cssClass);
-    }
-    root.classList.add(...added);
-    this.readingClasses.set(root, added);
-    const layout = this.layouts.noteLayout(resume);
-    applyMargins(root, layout);
-    applyTypography(root, layout);
-    this.styles.apply(root, this.themes.templates.get(layout.template)?.css);
-    decorateResumeMarkup(root);
   }
 
-  clearReadingStyle(root, declaredClasses = []) {
-    for (const cssClass of this.readingClasses.get(root) ?? []) {
-      if (!declaredClasses.includes(cssClass)) root.classList.remove(cssClass);
+  styleReadingNote(root, file) {
+    const style = this.styleFor(file);
+    if (!style) return this.clearReadingStyle(root);
+    const attrs = root.matches(".markdown-embed") ? {} : style.attrs;
+    for (const [name, value] of Object.entries(attrs)) root.setAttribute(name, value);
+    this.readingStyles.set(root, attrs);
+    this.styleRenderedContent(root, file, style);
+  }
+
+  styleRenderedContent(root, file, style) {
+    decorateResumeMarkup(root, this.undoMarkup);
+    const sections = new Map();
+    let title;
+    for (const node of root.querySelectorAll("h2[data-heading], ul")) {
+      if (node.closest("blockquote, li")) continue;
+      if (node.matches("h2")) {
+        title = sectionTitle(node.dataset.heading);
+        continue;
+      }
+      const { file: source = file, line } = this.listLines.get(node) ?? {};
+      if (!sections.has(source)) {
+        const headings = (this.app.metadataCache.getFileCache(source)?.headings ?? [])
+          .filter(heading => heading.level === 2)
+          .map(heading => ({ title: sectionTitle(heading.heading), line: heading.position.start.line }));
+        sections.set(source, { headings, duplicate: sectionRuleIssues(headings, {}).duplicate });
+      }
+      const { headings, duplicate } = sections.get(source);
+      const section = line == null ? title : headings.filter(item => item.line < line).at(-1)?.title;
+      node.classList.toggle("resume-section-tags", style.tags.includes(section)
+        && !duplicate.includes(section) && !node.querySelector("ul,ol,.task-list-item"));
     }
-    this.readingClasses.delete(root);
-    applyAppearance(root);
-    delete root.dataset.resumeDensity;
-    for (const { key } of MARGINS) root.style.removeProperty(`--resume-margin-${key}`);
-    root.style.removeProperty("--resume-paper-width");
-    root.style.removeProperty("--resume-paper-height");
-    root.style.removeProperty("--text-size");
-    root.style.removeProperty("--line-height");
-    this.styles.apply(root);
+  }
+
+  clearReadingStyle(root) {
+    const previous = this.readingStyles.get(root);
+    if (!previous) return;
+    for (const name of Object.keys(previous)) root.removeAttribute(name);
+    for (const node of root.querySelectorAll("h3.resume-entry-heading, .resume-layout-icon")) {
+      this.undoMarkup.get(node)?.();
+      this.undoMarkup.delete(node);
+    }
+    for (const list of root.querySelectorAll(".resume-section-tags")) list.classList.remove("resume-section-tags");
+    this.readingStyles.delete(root);
   }
 
   styleNativePrint(root, file) {

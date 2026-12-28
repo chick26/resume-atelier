@@ -1,5 +1,5 @@
 // Recognize separators in top-level heading text, preserving Markdown inline constructs.
-function entryFields(label) {
+function entryParts(label) {
   let bracketDepth = 0;
   let destinationDepth = 0;
   let angle = false;
@@ -35,7 +35,14 @@ function entryFields(label) {
   const subtitle = dot < 0 ? "" : label.slice(dot + 1, end).trim();
   const right = pipe < 0 ? "" : label.slice(pipe + 1).trim();
   if (!title || (pipe >= 0 && !right)) return null;
+  return { title, subtitle, right, pipe };
+}
+
+function entryFields(label) {
+  const parts = entryParts(label);
+  if (!parts) return null;
+  const { title, subtitle, right } = parts;
   return { title, subtitle, right };
 }
 
-module.exports = { entryFields };
+module.exports = { entryFields, entryParts };

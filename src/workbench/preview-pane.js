@@ -3,6 +3,7 @@ const { paperSize, PX_PER_MM, ZOOM_OPTIONS, applyMargins, applyTypography } = re
 const { measurePageStarts, pageBreakCounts } = require("../layout/pagination");
 const { sourceParts, sourceText } = require("../resume/markdown");
 const { splitSectionBody } = require("../resume/structure");
+const { visibleSourcePageBreaks } = require("../resume/page-breaks");
 const { SectionLayout } = require("../resume/section-layout");
 const { decorateResumeMarkup, locatePreviewBlocks } = require("../resume/rendered-markup");
 
@@ -37,8 +38,10 @@ class PreviewPane {
     this.stage.addEventListener("click", event => {
       if (this.sectionLayout?.portrait?.contains(event.target)) {
         event.preventDefault();
-        if (this.view.editor.edit) this.view.editor.toolbar.openPhoto();
-        else {
+        if (this.view.editor.edit) {
+          this.view.editor.showSource();
+          this.view.editor.toolbar.openPhoto();
+        } else {
           this.view.toggleInspector(false);
           this.view.setPanel("layout");
           this.view.layout.fineTune.open = true;
@@ -80,6 +83,8 @@ class PreviewPane {
   }
 
   clearPreview() {
+    this.clearPageHighlight();
+    this.pageBreaksModel = null;
     this.guides?.replaceChildren();
     if (this.rendered) {
       this.observer?.unobserve(this.rendered);
@@ -133,7 +138,6 @@ class PreviewPane {
       this.view.sourceMarkdown = markdown;
       this.renderedBody = sourceText(body);
       this.view.layout.updateContextControls();
-      this.view.sections.render();
       this.observer.observe(next);
       this.stage.scrollTop = scrollTop;
       swapped = true;
@@ -169,8 +173,7 @@ class PreviewPane {
 
   setPageMeasurement(label, detail = "") {
     if (this.measurement.textContent !== label) this.measurement.setText(label);
-    if (this.pageStatus.title === detail) return;
-    this.pageStatus.title = detail;
+    this.pageStatus.title = detail || label;
     if (detail) this.measurement.setAttribute("aria-label", detail);
     else this.measurement.removeAttribute("aria-label");
   }
@@ -190,22 +193,74 @@ class PreviewPane {
     if (!this.rendered || this.renderedFile !== this.view.selected.file) return;
 
     const { used, printable, overflow } = this.pageMetrics();
-    const breaks = this.visiblePageBreaks();
-    const starts = overflow || breaks ? measurePageStarts(this.rendered, this.view.layout.current, Number(scale)) : [{ offset: 0, manual: false }];
+    const rules = this.visiblePageBreaks();
+    const starts = overflow || rules.length ? measurePageStarts(this.rendered, this.view.layout.current, Number(scale)) : [{ offset: 0, manual: false }];
     const pages = starts.length;
     this.showPageGuides(starts, Number(scale));
     const usage = Math.min(100, Math.round(100 * used / printable));
+    const remaining = Math.max(0, Math.floor(printable - used));
     const { manual, automatic } = pageBreakCounts(starts);
     let label = this.t("onePage", { usage });
     if (automatic && manual) label = this.t("mixedPages", { pages });
     else if (automatic) label = this.t("overflowPages", { pages, excess: Math.max(0, Math.ceil(used - printable)) });
     else if (manual) label = this.t("estimatedPages", { pages });
     const detail = pages > 1 ? this.pageGuideDetail(pages, manual, automatic)
-      : this.t("onePageDetail", { usage, remaining: Math.max(0, Math.floor(printable - used)) });
+      : this.t("onePageDetail", { usage, remaining });
     this.pageStatus.toggleClass("is-overflowing", automatic > 0);
     this.fill.style.setProperty("--page-usage", `${Math.min(100, used / printable * 100)}%`);
     this.setPageMeasurement(label, detail);
-    this.view.layout.syncFitButton(automatic > 0, manual);
+    this.view.layout.syncFitButton(automatic > 0, rules.length);
+    const previous = this.pageBreaksModel;
+    this.pageBreaksModel = this.pageBreakModel(starts, rules);
+    if (!previous || previous.starts.length !== starts.length || previous.external !== this.pageBreaksModel.external
+      || previous.trailing?.sourceBreak.line !== this.pageBreaksModel.trailing?.sourceBreak.line
+      || starts.some((item, i) => item.sourceBreak?.line !== previous.starts[i].sourceBreak?.line)) {
+      this.view.sections.render();
+    }
+  }
+
+  pageBreakModel(starts, rules) {
+    const body = this.renderedBody;
+    const sections = this.view.layout.current.sections;
+    const duplicates = this.sectionLayout?.duplicates;
+    const liveHrs = rules.filter(hr => !hr.closest(".internal-embed"));
+    const sourceBreaks = liveHrs.length ? visibleSourcePageBreaks(body, sections, duplicates) : [];
+    // An HTML rule or renderer extension can shift every subsequent index.
+    // Only bind a source range when the entire non-embedded sequence agrees.
+    const matches = new Map();
+    if (liveHrs.length === sourceBreaks.length) {
+      liveHrs.forEach((hr, index) => matches.set(hr, sourceBreaks[index]));
+    }
+    for (const item of starts) {
+      if (item.manual) item.sourceBreak = item.embedded ? null : matches.get(item.hrElement) ?? null;
+    }
+    // Chromium skips a final, completely empty column. Keep its rule manageable
+    // without adding an estimated page that won't be printed.
+    const last = liveHrs.at(-1);
+    const sourceBreak = matches.get(last);
+    const trailing = sourceBreak?.summary.kind === "trailing" && !starts.some(item => item.hrElement === last)
+      ? { manual: true, hrElement: last, sourceBreak } : null;
+    const external = liveHrs.length !== rules.length || matches.size !== rules.length;
+    return { file: this.renderedFile, body, starts, trailing, external };
+  }
+
+  scrollToPageBreak(index) {
+    const guide = index === null ? this.pageBreaksModel.trailing?.hrElement : this.guides.children[index];
+    if (!guide) return;
+    this.clearPageHighlight();
+    const stage = this.stage;
+    const top = stage.scrollTop + guide.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+    stage.scrollTo({ top: Math.max(0, top - stage.clientHeight / 3), behavior: "smooth" });
+    this.highlightedGuide = guide;
+    guide.classList.add("is-highlighted");
+    this.highlightTimer = stage.ownerDocument.defaultView.setTimeout(() => this.clearPageHighlight(), 1200);
+  }
+
+  clearPageHighlight() {
+    if (!this.highlightedGuide) return;
+    this.stage.ownerDocument.defaultView.clearTimeout(this.highlightTimer);
+    this.highlightedGuide.classList.remove("is-highlighted");
+    this.highlightedGuide = null;
   }
 
   pageGuideDetail(pages, manual, automatic) {
@@ -222,7 +277,15 @@ class PreviewPane {
     const inset = (this.rendered.getBoundingClientRect().top - this.paper.getBoundingClientRect().top) / zoom;
     starts.forEach((start, index) => {
       const guide = this.guides.children[index] ?? this.guides.createDiv({ cls: "resume-layout-page-guide" });
-      guide.style.top = index ? `${Math.max(0, inset + start.offset - 2)}px` : "0";
+      // The screen has room for a page gutter in the margins of a standard
+      // Markdown rule. Leave tightly spaced custom rules and embeds alone.
+      const rule = start.manual && !start.embedded && start.hrElement;
+      const style = rule && rule.ownerDocument.defaultView.getComputedStyle(rule);
+      const gap = !!style && Math.min(parseFloat(style.marginTop), parseFloat(style.marginBottom)) >= 16;
+      const top = gap ? (rule.getBoundingClientRect().top - this.paper.getBoundingClientRect().top) / zoom
+        : inset + start.offset - 2;
+      guide.toggleClass("is-sheet-gap", gap);
+      guide.style.top = index ? `${Math.max(0, top)}px` : "0";
       guide.dataset.break = index ? (start.manual ? "manual" : "automatic") : "first";
       guide.title = this.t(index ? (start.manual ? "manualGuide" : "automaticGuide") : "previewLabel");
       const page = `${index + 1}/${starts.length}`;
@@ -240,7 +303,7 @@ class PreviewPane {
   }
 
   visiblePageBreaks() {
-    return [...this.rendered.querySelectorAll("hr")].filter(rule => rule.getClientRects().length > 0).length;
+    return [...this.rendered.querySelectorAll("hr")].filter(rule => rule.getClientRects().length > 0);
   }
 }
 

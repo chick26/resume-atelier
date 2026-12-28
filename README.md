@@ -9,7 +9,7 @@ Write and design resumes in Obsidian using plain Markdown, with a live A4 / US L
 ## Highlights
 
 - **Plain Markdown, no lock-in.** Your resume stays a normal Markdown note. Theme, spacing, paper size, and section rules are stored in note properties, keeping your text clean and portable.
-- **Live page preview & side-by-side editing.** See A4 or US Letter page boundaries as you write. Double-click text on the page to jump straight to that line, or click **Edit text** to write beside the preview.
+- **Live page preview & side-by-side editing.** See A4 or US Letter page boundaries as you write. On a saved resume, double-click page text to jump straight to that line or click **Edit text** to write beside the preview.
 - **Tailor one draft for different roles.** Switch between 5 built-in themes (or add custom CSS themes that only affect the resume page), drag to reorder sections, display a skill list as tags, or temporarily hide sections without deleting them.
 - **Native Obsidian PDF export.** Exports selectable text and clickable links through Obsidian’s built-in PDF dialog, with paper size, 100% scale, and zero extra margins pre-filled for you.
 
@@ -34,23 +34,24 @@ Requires Obsidian desktop **1.7.2** or later. The interface automatically follow
 
 ## Quick start
 
-### 1. Create or open a resume
+### 1. Start with a sample or your own Markdown
 
-- Click the **Resume Atelier** icon in the left ribbon (or run `Resume Atelier: Open workbench` from the command palette), then choose **Create sample resume** or **Choose an existing note**.
-- In the file explorer or Notebook Navigator, right-click a resume and choose **Open in Resume Atelier**. For other Markdown notes, choose **Preview as a resume**. Right-click a folder to create a **New resume**.
-- **Regular notes stay untouched by default.** Opening an ordinary Markdown note starts in **Preview only** mode; click **Use resume layout** at the bottom of the right panel when you want to save layout properties and edit it in the workbench.
+- **Start from scratch.** Right-click a folder in the file explorer or Notebook Navigator and choose **New resume**. Replace the sample text with your own. You can also open Resume Atelier from the left ribbon or run **Open workbench** from the command palette. The empty workbench offers **Create sample resume** and a note picker. If you were writing a note, you can preview it directly.
+- **Try your own note.** Right-click a Markdown file and choose **Preview in Resume Atelier…**. Try a theme, drag the margins, or export a PDF. Your original note stays unchanged during preview. Double-clicking text in preview shows how to start editing.
+- **Keep the layout.** Choose **Save as resume** under **Layout** to save the page settings in the same note. **Save and edit** also opens the text editor beside the page. To return to a saved resume, right-click it and choose **Open in Resume Atelier**.
 
-### 2. Edit text & adjust layout
+### 2. Write in the note or the workbench
 
-- **Edit directly:** Double-click text on the page or click **Edit text** to edit Markdown beside the preview. Supports `⌘B` / `Ctrl+B` for bold, `Enter` to continue lists, and `Tab` / `Shift+Tab` to indent.
-- **Layout:** Choose a theme (**Classic Serif**, **Light timeline**, **Modern Sans**, **Right-aligned dates**, or **Monochrome (ATS-friendly)**), spacing (**Relaxed / Standard / Compact**), and paper size (**A4 / US Letter**). Open **Customize** to pick an accent color, add a photo, adjust margins (or drag them directly on the page), and fine-tune font size or line height.
-- **Sections:** Drag to reorder sections, click the tag icon to show a bullet list as tags, or click the eye icon to temporarily hide a section. Hidden section counts stay visible in the top bar so you will not forget before exporting.
-- **Fit to one page:** When your resume slightly overflows onto a second page, a **Fit to one page** button appears in the top bar (and can be undone in one click).
+- **In Obsidian**, Live Preview and Reading view show section dividers, date placement and skill tags using your theme’s colors and text size. Click an entry or tag in Live Preview to edit its Markdown. Sections hidden on paper stay visible in the note.
+- **In the workbench**, double-click text in a saved resume or click **Edit text**. Use `⌘B` / `Ctrl+B` for bold, `Enter` to continue lists and `Tab` / `Shift+Tab` to indent. On protected resumes, **Copy and edit** creates an editable draft.
+- **Adjust the page.** Choose a theme, spacing and paper size. Open **Customize** to add a photo or adjust color, margins and typography. Use **Sections & pages** to reorder sections, turn skill lists into tags or hide a section from the PDF. If the page overflows slightly, try **Fit to one page**.
+- **Move a section to page 2.** In **Sections & pages**, click **Add page** and drag **Projects** into the new page, or just click its name. You can also drop it directly on **Add page**. Only that section and its contents move. Drag it back to remove the empty page, or use **Undo last action** to restore the original order. Changes save automatically.
 
-### 3. Export to PDF
+### 3. Export and choose how the note looks
 
-- Click **Export PDF** in the top right. Resume Atelier opens Obsidian’s native PDF dialog with your chosen paper size, portrait orientation, 100% scale, no filename title, and no extra margins pre-filled—just confirm and save.
-- *Tip:* If you ever export from the original note’s own `•••` menu instead of the workbench, choose the same paper size, portrait, 100% scale, turn off filename title, and set margins to **None**.
+- Click **Export PDF** to use the current workbench preview. Check the page size, portrait orientation, 100% scale, no filename title and no extra margins in the native export dialog. When exporting from the note’s own `•••` menu, use a saved resume and choose the same settings.
+- Uncheck **Show resume layout in note** at the bottom of **Layout** to restore the note’s usual appearance. The page and PDF keep their formatting. You can also run **Toggle resume layout in note** from the note’s command palette.
+- Existing resumes show their layout by default. Saving respects any previous choice to turn it off. After the first toggle, you can also use the matching checkbox in the note’s properties. If you hide properties, the workbench and command still work.
 
 ## Markdown format
 
@@ -76,7 +77,7 @@ Resume Atelier formats standard Markdown headings and lists automatically:
 
 - **Entry headings (`###`):** Keep spaces around `·` and `|` (`### Role · Company | Dates`) so themes can separate the role, organization, and dates.
 - **Profile photo:** Click **Customize → Add photo** (or **Photo** in the editor toolbar) to insert an image from your vault, then click the photo on the page to change its ratio and corners.
-- **Manual page break:** Put `---` on its own line with blank lines above and below.
+- **Page breaks.** The top bar shows page usage and the estimated page count. Manage breaks in **Sections & pages** on the right. Click the page number next to a manual break to locate it, or choose **Merge with previous** to remove it. To keep sections in order, click **Edit text**, place the cursor at the start of a heading or paragraph, then choose **Sections & pages → Break at cursor**. Use Ctrl+Z (⌘Z on Mac) in **Text** to undo. Moving a section also changes its Markdown order. Each new page break is a separate `---` line with a blank line on either side.
 - **Full examples:** [English · US Letter timeline](examples/sample-resume.en.md) · [中文 · A4 单栏](examples/sample-resume.zh.md)
 
 ## Advanced options
@@ -95,7 +96,7 @@ Resume Atelier formats standard Markdown headings and lists automatically:
 ### 核心功能
 
 - **纯 Markdown 正文，无格式锁定。** 简历始终是普通 Markdown 笔记，主题、纸张、页边距和栏目设置保存在笔记属性中，随时可迁移、可备份。
-- **实时纸面预览 + 双击直达源码。** 边写边看 A4 / US Letter 实际分页效果；双击纸面上的正文可跳到对应源码行，或点「编辑内容」并排编辑。
+- **实时纸面预览与并排编辑。** 边写边看 A4 / US Letter 分页效果。已保存的简历可双击纸面正文跳到对应源码行，或点「编辑内容」并排编辑。
 - **一份经历，快速适配不同岗位。** 内置 5 套主题（也支持仅作用于纸面的自定义 CSS 主题），可拖动调整栏目顺序、把技能列表显示为标签，或临时隐藏用不到的栏目。
 - **Obsidian 原生 PDF 导出。** 导出的 PDF 文字可复制、链接可点击；从工作台点导出会自动填好纸张、100% 缩放和无附加边距。
 
@@ -120,23 +121,24 @@ Resume Atelier formats standard Markdown headings and lists automatically:
 
 ### 三步上手
 
-#### 1. 新建或打开一份简历
+#### 1. 从示例开始，或试排已有笔记
 
-- 点击左侧栏的简历图标（悬停显示「打开简历工坊」），或在命令面板运行 `Resume Atelier: 打开工作台`，选择「新建示例简历」或「选择已有笔记」。
-- 在文件列表或 Notebook Navigator 中，右键简历选「用简历工坊排版」，右键普通 Markdown 笔记选「以简历样式预览」。右键文件夹可选「新建简历」。
-- **不会乱改普通笔记：** 打开普通 Markdown 笔记时默认进入「试排预览」，原文件不会被改动；确认要把它设为简历时，点击右侧底部的「应用简历排版」才会保存版式并开启编辑。
+- **从零新建。** 在文件列表或 Notebook Navigator 里右键文件夹，选择「新建简历」，把示例文字替换成自己的内容。也可以点击左侧栏的「打开简历工坊」图标，或从命令面板运行「打开工作台」。空白工作台可以新建示例简历、选择已有笔记，也会提供刚才正在写的笔记供你预览。
+- **试排自己的 Markdown。** 右键文件，选择「用简历工坊预览…」。可以切主题、拖动页边距、直接导出 PDF，原笔记保持不变。双击预览文字会提示如何开始编辑。
+- **保留这份版式。** 点「版式」底部的「保存为简历」，版式会保存在同一份笔记里。想马上改正文，可以直接点右上角的「保存并编辑」。以后右键这份简历，选「用简历工坊打开」即可。
 
-#### 2. 改内容、换主题、调栏目
+#### 2. 在原笔记写作，在工坊调整纸面
 
-- **改内容：** 双击纸面文字或点右上角「编辑内容」，即可在纸面旁直接改 Markdown。支持 `⌘B` / `Ctrl+B` 加粗、`Enter` 续写列表、`Tab` / `Shift+Tab` 调缩进。
-- **调版式：** 在「版式」里切换 5 套内置主题（经典衬线、轻量时间轴、现代无衬线、日期靠右、黑白简约 ATS）、排版密度（舒适 / 标准 / 紧凑）和纸张（A4 / US Letter）。展开「微调」可换强调色、添加头像、调字号行距，也可以直接在纸面四边拖动页边距。
-- **管栏目：** 在「栏目」里拖动排序、点标签图标把技能列表变成标签、点眼睛图标临时隐藏栏目。即使收起面板，顶栏也会提醒已隐藏几栏，方便导出前核对。
-- **一页略超时：** 顶栏会自动出现「收紧至一页」按钮，一键微调收进单页，不满意可随时「撤销收紧」。
+- **原笔记。** 实时阅览和阅读视图沿用 Obsidian 的配色与正文字号，显示栏目分隔线、日期位置和设好的技能标签。在实时阅览中点击经历标题或技能标签即可编辑原文。纸面隐藏的栏目在笔记里仍然可见。
+- **正文编辑。** 打开已保存的简历，双击纸面文字或点「编辑内容」，即可在纸面旁并排编辑。支持 `⌘B` / `Ctrl+B` 加粗、`Enter` 续写列表、`Tab` / `Shift+Tab` 调整缩进。只读简历可点「创建副本并编辑」。
+- **纸面版式。** 在「版式」里选主题、密度和纸张，展开「微调」可加头像、换强调色、调字号和页边距。在「栏目与分页」里可以拖动排序、把列表显示为标签或暂时隐藏栏目。内容略超一页时可以点「收紧至一页」。
+- **只把一个栏目移到第 2 页。** 在「栏目与分页」点「新增一页」，把「项目经历」拖到第 2 页，或直接点它的名字。也可以一步拖到「新增一页」上。只有这个栏目和它的正文会移动，原本排在后面的「教育经历」留在第 1 页。拖回最后一个栏目，空页会自动消失。修改会自动保存，点「撤销上一步」可恢复原来的顺序和分页。
 
-#### 3. 导出 PDF
+#### 3. 导出 PDF，按需关闭原笔记排版
 
-- 点击右上角「导出 PDF」，工作台会自动填好纸张、纵向、100% 缩放、关闭文件名标题和无附加页边距，直接点导出保存即可。
-- *说明：* 如果你从原笔记右上角 `•••` 菜单手动导出，才需要自行勾选上述 5 项参数。
+- 点右上角「导出 PDF」，按当前工作台预览导出。原生对话框会预填纸张、纵向、100% 缩放、关闭文件名标题和无附加页边距。从原笔记的 `•••` 菜单导出时，请先保存为简历，再选用相同参数。
+- 在「版式」底部取消勾选「在原笔记中显示简历排版」，原笔记就会恢复普通样式，纸面和 PDF 保持不变。也可以在简历笔记里运行命令「切换原笔记中的简历排版」。
+- 旧简历默认显示排版，之前明确关闭的偏好会保留。首次切换后，也可以在笔记属性里直接勾选或取消。即使隐藏了笔记属性，仍然可以用工坊或命令切换。
 
 ### Markdown 写作格式
 
@@ -162,7 +164,7 @@ Resume Atelier formats standard Markdown headings and lists automatically:
 
 - **经历标题（`###`）：** `·` 和半角 `|` 前后请各留一个空格（如 `### 职位 · 公司 | 时间`；全角 `｜` 可不留空格），这样各套主题才能自动把职位、公司和日期分开排版。
 - **个人头像：** 在「微调 → 添加头像」或编辑栏点「头像」选择库内图片，点击纸面照片即可调整比例和圆角。
-- **手动分页：** 单独一行写 `---`（前后各留一个空行）。
+- **管理分页。** 顶栏显示页数和纸面用量。分页操作都在右侧「栏目与分页」里。点手动分页的页码可以定位，点「并入上一页」可以取消。想让某个栏目和后面的内容一起另起一页，在「编辑内容」的「正文」里把光标放到标题行开头，再点「栏目与分页」→「在光标处分页」。段落开头也可以这样操作。在「正文」里按 Ctrl+Z（Mac 上按 ⌘Z）撤销。拖动栏目会同步调整 Markdown 正文顺序，手动分页写作单独一行 `---`，前后各留一个空行。
 - **完整示例：** [中文 · A4 单栏](examples/sample-resume.zh.md) · [English · US Letter 时间轴](examples/sample-resume.en.md)
 
 ### 进阶设置

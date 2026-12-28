@@ -1,0 +1,184 @@
+/* Regular Obsidian notes, independent of the workbench and print sheets. */
+@media screen {
+  /* Keep the checkbox name distinct from resume_layout in the property list. */
+  .markdown-source-view .metadata-property[data-property-key="resume_layout_enabled"] > .metadata-property-key,
+  .markdown-reading-view .metadata-property[data-property-key="resume_layout_enabled"] > .metadata-property-key {
+    min-width: max(var(--metadata-label-width, 0px), min(13em, 75%));
+  }
+
+  [data-resume-note] {
+    --h1-size: 1.55em;
+    --h2-size: 1.18em;
+    --h3-size: 1.04em;
+    --heading-spacing: 1.25em;
+    --p-spacing: 0.8em;
+    --resume-photo-width: 5.25em;
+    --resume-photo-ratio: 1;
+    --resume-photo-radius: 50%;
+  }
+
+  [data-resume-note] :is(h2, .cm-line.HyperMD-header-2) {
+    clear: inline-end;
+    padding-block-end: 0.22em;
+    border-block-end: 1px solid var(--background-modifier-border);
+  }
+
+  [data-resume-note] h2 {
+    margin-block: 1.25em 0.55em;
+  }
+
+  [data-resume-note] .resume-layout-icon {
+    font-family: "Resume Atelier Resume Icons";
+  }
+
+  [data-resume-note] .resume-entry-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1em 0.85em;
+    line-height: 1.45;
+  }
+
+  [data-resume-note] h3.resume-entry-heading {
+    margin-block: 1em 0.45em;
+  }
+
+  [data-resume-note] span.resume-entry-heading {
+    display: inline-flex;
+    width: 100%;
+    vertical-align: top;
+    font-size: var(--h3-size);
+    font-weight: var(--h3-weight);
+  }
+
+  [data-resume-note] .resume-entry-heading .cm-header-3 {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  [data-resume-note] .resume-note-separator {
+    display: none;
+  }
+
+  [data-resume-note] .resume-entry-heading :is(.entry-main, .entry-date) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  [data-resume-note] .resume-entry-heading :is(.entry-sub, .entry-date) {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  [data-resume-note] .resume-entry-heading .entry-date {
+    font-size: 0.88em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-resume-note="right-aligned-dates"] .entry-date {
+    margin-inline-start: auto;
+    text-align: end;
+  }
+
+  :is([data-resume-note="light-timeline"], [data-resume-note="modern-sans"]) .resume-entry-heading.has-entry-date {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  [data-resume-note="light-timeline"] .resume-entry-heading.has-entry-date {
+    position: relative;
+    padding-inline-start: 1.1em;
+    box-sizing: border-box;
+  }
+
+  [data-resume-note="light-timeline"] .resume-entry-heading .entry-date {
+    order: -1;
+    font-weight: 500;
+  }
+
+  [data-resume-note="light-timeline"] .resume-entry-heading.has-entry-date::before,
+  [data-resume-note="light-timeline"] .resume-entry-heading.has-entry-date::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+
+  [data-resume-note="light-timeline"] .resume-entry-heading.has-entry-date::before {
+    inset-inline-start: 0.09em;
+    inset-block-start: 0.42em;
+    width: 0.46em;
+    height: 0.46em;
+    border-radius: 50%;
+    background: var(--text-accent);
+  }
+
+  [data-resume-note="light-timeline"] .resume-entry-heading.has-entry-date::after {
+    inset-inline-start: 0.32em;
+    inset-block: 1.08em 0.15em;
+    border-inline-start: 1px solid var(--background-modifier-border);
+  }
+
+  [data-resume-note] ul.resume-section-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45em;
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  [data-resume-note] .resume-section-tags :is(.list-bullet, .list-collapse-indicator) {
+    display: none;
+  }
+
+  [data-resume-note] :is(ul.resume-section-tags > li, .resume-note-tag) {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    padding: 0.18em 0.72em;
+    border-radius: 1em;
+    background: var(--background-secondary);
+    color: var(--text-normal);
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+
+  [data-resume-note] ul.resume-section-tags > li,
+  [data-resume-note] .resume-section-tags > li > p {
+    margin: 0;
+  }
+
+  [data-resume-note] .cm-line.resume-note-tags {
+    text-indent: 0;
+    padding-inline-start: 0;
+  }
+
+  [data-resume-note] .resume-note-tag {
+    margin-block-start: 0;
+    margin-block-end: 0.3em;
+    margin-inline-end: 0.5em;
+  }
+
+  [data-resume-avatar="square"] { --resume-photo-radius: 0; }
+  [data-resume-avatar="rounded"] { --resume-photo-radius: var(--radius-m); }
+  [data-resume-ratio="3:4"] { --resume-photo-ratio: 3 / 4; }
+  [data-resume-ratio="4:5"] { --resume-photo-ratio: 4 / 5; }
+
+  [data-resume-note] :is(img[alt="avatar"], .image-embed[alt="avatar"] img, img.avatar) {
+    width: var(--resume-photo-width);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: var(--resume-photo-ratio);
+    object-fit: cover;
+    border-radius: var(--resume-photo-radius);
+  }
+
+  [data-resume-note] :is(.image-embed[alt="avatar"], p > img[alt="avatar"], p > img.avatar) {
+    float: inline-end;
+    width: var(--resume-photo-width);
+    max-width: 26%;
+    margin-inline-start: 1em;
+  }
+}

@@ -13,14 +13,15 @@ function headingSuffix(parent, separator, expected, className) {
       const suffix = doc.createElement("span");
       suffix.className = className;
       suffix.append(range.extractContents());
+      const delimiter = node.data[i];
       node.deleteData(i, 1);
-      return suffix;
+      return { element: suffix, separator: delimiter };
     }
   }
   return null;
 }
 
-function decorateEntryHeadings(root) {
+function decorateEntryHeadings(root, undo) {
   const selector = "h3[data-heading]:not(.resume-entry-heading)";
   const headings = root.matches(selector) ? [root] : root.querySelectorAll(selector);
   for (const heading of headings) {
@@ -32,18 +33,27 @@ function decorateEntryHeadings(root) {
     const main = heading.ownerDocument.createElement("span");
     main.className = "entry-main";
     for (const child of [...heading.childNodes]) main.append(child);
-    if (subtitle) main.append(" · ", subtitle);
+    if (subtitle) main.append(undo ? subtitle.separator : " · ", subtitle.element);
     heading.append(main);
     if (date) {
-      heading.append(date);
+      heading.append(date.element);
       heading.classList.add("has-entry-date");
     }
     heading.classList.add("resume-entry-heading");
+    // A property change can leave the same rendered block on screen. Unwrap
+    // our spans in place so Obsidian keeps the original links and controls.
+    undo?.set(heading, () => {
+      if (subtitle) subtitle.element.replaceWith(...subtitle.element.childNodes);
+      main.replaceWith(...main.childNodes);
+      if (date) date.element.replaceWith(date.separator, ...date.element.childNodes);
+      heading.classList.remove("resume-entry-heading", "has-entry-date");
+      heading.normalize();
+    });
   }
 }
 
-function decorateResumeMarkup(root) {
-  decorateEntryHeadings(root);
+function decorateResumeMarkup(root, undo) {
+  decorateEntryHeadings(root, undo);
   const doc = root.ownerDocument;
   const blocks = [...root.querySelectorAll("h2, blockquote")];
   if (root.matches("h2, blockquote")) blocks.unshift(root);
@@ -56,6 +66,12 @@ function decorateResumeMarkup(root) {
     for (const node of icons) {
       const parent = node.parentElement;
       if (parent.tagName === "SPAN" && /^[\s\uE000-\uF8FF]+$/u.test(parent.textContent)) {
+        const hidden = parent.getAttribute("aria-hidden");
+        undo?.set(parent, () => {
+          parent.classList.remove("resume-layout-icon");
+          if (hidden === null) parent.removeAttribute("aria-hidden");
+          else parent.setAttribute("aria-hidden", hidden);
+        });
         parent.classList.add("resume-layout-icon");
         parent.setAttribute("aria-hidden", "true");
         continue;
@@ -68,6 +84,7 @@ function decorateResumeMarkup(root) {
           icon.className = "resume-layout-icon";
           icon.setAttribute("aria-hidden", "true");
           icon.textContent = part;
+          undo?.set(icon, () => icon.replaceWith(...icon.childNodes));
           fragment.append(icon);
         } else {
           fragment.append(part);

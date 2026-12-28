@@ -1,5 +1,6 @@
 const { Notice, Scope } = require("obsidian");
 const { editableBody, withEditedBody } = require("../resume/markdown");
+const { insertCursorPageBreakPatch } = require("../resume/page-breaks");
 const { changeSourceIndent, continueSourceList, toggleSourceBold, replaceSourceSelection } = require("../editor/formatting");
 const { copySourceText, runWithNotice } = require("./dom");
 const { SourceRecoveryModal, PhotoPicker } = require("./modals");
@@ -106,11 +107,10 @@ class SourceEditor {
   async openEditor() {
     const resume = this.view.selected;
     if (!resume || this.view.editButton.disabled) return;
-    if (!resume.recognized && !resume.protected) {
-      this.view.toggleInspector(false);
-      this.view.setPanel("layout");
-      this.view.layout.applyTemplateButton.focus();
-      new Notice(this.t("applyBeforeEdit"));
+    if (this.view.themeEditor.draft) {
+      this.view.themeEditor.draft.requestClose(() => {
+        if (this.view.selected?.file === resume.file) void this.openEditor();
+      });
       return;
     }
     this.view.editButton.disabled = true;
@@ -120,18 +120,23 @@ class SourceEditor {
           if (await this.endSourceEdit()) await this.view.show(this.view.file);
           return;
         }
+        if (!resume.recognized && !resume.protected) {
+          const saved = await this.view.layout.saveNoteLayout(false);
+          if (!saved || this.view.selected?.file !== resume.file || this.view.selected.protected) return;
+        }
         const file = resume.protected ? await this.view.plugin.files.copyForEditing(resume, { ...this.view.layout.current }) : resume.file;
         if (this.view.selected?.file !== resume.file) return;
         if (resume.protected) await this.view.bindFile(file);
         if (this.view.file !== file) return;
 
         const saved = await this.app.vault.read(file);
-        if (this.view.file !== file) return;
+        if (this.view.file !== file || this.view.selected?.file !== file || this.view.selected.protected) return;
         const text = editableBody(saved);
-        this.edit = { file, saved, text };
+        this.edit = { file, saved, text, previousPanel: this.view.panelMode };
         this.sourceField.value = text;
         this.setSourceStatus("saved");
         this.syncSourceControls();
+        this.showSource();
         this.sourceField.focus();
         const offset = Math.max(0, text.search(/\S/));
         this.sourceField.setSelectionRange(offset, offset);
@@ -140,6 +145,57 @@ class SourceEditor {
     } finally {
       this.view.editButton.disabled = false;
     }
+  }
+
+  showSource() {
+    if (this.edit && this.view.panelMode !== "source") this.view.setPanel("source");
+  }
+
+  insertPageBreak(edit) {
+    const field = this.sourceField;
+    if (this.edit !== edit || edit.conflicted || field.readOnly) return;
+    const offset = field.selectionDirection === "backward" ? field.selectionStart : field.selectionEnd;
+    const patch = insertCursorPageBreakPatch(edit.text, offset);
+    if (patch.blocked) {
+      this.showSource();
+      field.focus({ preventScroll: true });
+    }
+    return this.applyBodyPatch(patch, "pageBreakInserted", edit.text);
+  }
+
+  async applyBodyPatch(patch, noticeKey, expectedBody) {
+    const { selected: resume, sourceMarkdown, plugin, themeEditor } = this.view;
+    const { edit, sourceField: field } = this;
+    if (!resume?.recognized || resume.protected || themeEditor.draft || edit?.conflicted) return false;
+    const { file } = resume;
+    if (edit ? edit.file !== file || field.readOnly : sourceMarkdown == null) return false;
+    const current = plugin.catalog.resume(file);
+    if (!current || plugin.catalog.isProtected(current)) return false;
+    const before = edit ? edit.text : editableBody(sourceMarkdown);
+    if ((expectedBody !== undefined && before !== expectedBody) || (edit && field.value !== before)) {
+      new Notice(this.t("fileUpdated"));
+      return false;
+    }
+    if (patch.blocked) {
+      const key = { atStart: "pageBreakBlockedStart", duplicate: "pageBreakBlockedDuplicate", unclosed: "pageBreakBlockedUnclosed" };
+      new Notice(this.t(key[patch.blocked] ?? "fileUpdated"));
+      return false;
+    }
+    const { start, end, text, selectionStart, selectionEnd, direction } = patch;
+    if (before.slice(start, end) === text) return false;
+    if (edit) {
+      // Chromium only adds insertText to the native undo stack in the focused field.
+      this.showSource();
+      field.focus({ preventScroll: true });
+      replaceSourceSelection(field, start, end, text, selectionStart, selectionEnd, direction);
+    } else {
+      const after = before.slice(0, start) + text + before.slice(end);
+      await plugin.files.writeSourceBody(file, before, after);
+      this.view.layout.recordChange(file, { kind: "body", before, after });
+      if (this.view.selected?.file === file) await this.view.show(file);
+      if (noticeKey) new Notice(this.t(noticeKey));
+    }
+    return true;
   }
 
   changePhoto(pick) {
@@ -151,26 +207,21 @@ class SourceEditor {
     const original = edit ? field.value : editableBody(sourceMarkdown);
     const selection = edit && [field.selectionStart, field.selectionEnd, field.selectionDirection];
     const apply = async image => {
-      if (this.view.selected?.file !== file || this.edit !== edit || this.view.plugin.catalog.isProtected(resume)) return;
-      if (edit && (field.readOnly || edit.conflicted || field.value !== original)) return;
+      if (this.view.selected?.file !== file || this.edit !== edit) return;
       const patch = avatarEdit(original, file.path, image?.path);
       if (!patch) return;
       const { start, end, text } = patch;
       if (edit) {
         const offset = pos => pos < start ? pos : Math.max(start + text.length, pos + text.length - (end - start));
         const nextSelection = [offset(selection[0]), offset(selection[1]), selection[2]];
-        field.focus({ preventScroll: true });
-        replaceSourceSelection(field, start, end, text, ...nextSelection);
+        const [selectionStart, selectionEnd, direction] = nextSelection;
+        if (!await this.applyBodyPatch({ ...patch, selectionStart, selectionEnd, direction }, null, original)) return;
         edit.lastPhotoChange = {
           before: { text: original, selection },
           after: { text: field.value, selection: nextSelection },
         };
       } else {
-        const after = original.slice(0, start) + text + original.slice(end);
-        if (after === original) return;
-        await this.view.plugin.files.writeSourceBody(file, original, after);
-        this.view.layout.recordChange(file, { kind: "body", before: original, after });
-        if (this.view.selected?.file === file) await this.view.show(file);
+        await this.applyBodyPatch(patch, null, original);
       }
     };
     const returnFocus = () => {
@@ -183,19 +234,17 @@ class SourceEditor {
   syncSourceControls() {
     const editing = !!this.edit;
     this.toolbar.syncAvailability();
-    this.sourcePane.hidden = !editing;
     this.view.body.toggleClass("is-source-editing", editing);
-    this.view.editButton.setText(editing ? this.t("doneEditing") : this.view.selected?.protected ? this.t("copyAndEdit") : this.t("editSource"));
-    this.view.editButton.title = editing
-      ? this.t("doneEditingHelp")
-      : this.view.selected?.protected
-        ? this.t("copyAndEditHelp")
-        : this.t("editSourceHelp");
+    const action = editing ? "doneEditing" : this.view.selected?.protected ? "copyAndEdit"
+      : this.view.selected?.recognized ? "editSource" : "saveAndEdit";
+    this.view.editButton.setText(this.t(action));
+    this.view.editButton.title = this.t(action + "Help");
     this.view.inspectorButton.hidden = editing || !this.view.selected;
     this.view.toggleInspector(!!this.view.inspectorCollapsed);
   }
 
   setSourceStatus(status, state = "", detail) {
+    if (this.edit && (state || this.view.contentTab?.disabled)) this.view.setPanel("source");
     const label = this.t(state === "conflict" ? "sourceSaveConflict" : status);
     const message = detail || (state === "conflict" ? this.t(status) : label);
     this.sourceStatus.setText(label);
@@ -361,6 +410,7 @@ class SourceEditor {
     this.highlightedBlock?.classList.remove("resume-layout-current-block");
     this.highlightedBlock = null;
     this.syncSourceControls();
+    this.view.setPanel(this.view.panelMode === "content" ? "content" : edit.previousPanel ?? "layout");
   }
 
   queueCursorFollow() {
@@ -408,6 +458,13 @@ class SourceEditor {
         new Notice(this.t(help));
         return;
       }
+      if (!selected.recognized) {
+        this.view.toggleInspector(false);
+        this.view.setPanel("layout");
+        this.view.layout.applyTemplateButton.focus();
+        new Notice(this.t("previewDoubleClickHint"));
+        return;
+      }
       await this.openEditor();
     }
     const edit = this.edit;
@@ -415,13 +472,19 @@ class SourceEditor {
     event.preventDefault();
     const lines = body.split("\n");
     const start = lines.slice(0, line).reduce((length, text) => length + text.length + 1, 0);
-    const field = this.sourceField;
-    field.focus({ preventScroll: true });
-    field.setSelectionRange(start, start + lines[line].length);
-    this.scrollSourceTo(start);
+    this.locateSourceRange(start, start + lines[line].length);
     this.highlightedBlock?.classList.remove("resume-layout-current-block");
     this.highlightedBlock = this.previewBlocks?.find(block => block.line === location.line)?.element;
     this.highlightedBlock?.classList.add("resume-layout-current-block");
+  }
+
+  locateSourceRange(start, end) {
+    this.showSource();
+    const field = this.sourceField;
+    field.focus({ preventScroll: true });
+    field.setSelectionRange(start, end);
+    this.scrollSourceTo(start);
+    this.cancelCursorFollow();
   }
 
   scrollSourceTo(offset) {

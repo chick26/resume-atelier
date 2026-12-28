@@ -33,7 +33,8 @@ var require_identity = __commonJS({
   "src/identity.js"(exports2, module2) {
     var VIEW_TYPE2 = "resume-atelier";
     var RESUME_CLASS = "resume-atelier-note";
-    module2.exports = { VIEW_TYPE: VIEW_TYPE2, RESUME_CLASS };
+    var NOTE_LAYOUT_PROPERTY2 = "resume_layout_enabled";
+    module2.exports = { VIEW_TYPE: VIEW_TYPE2, RESUME_CLASS, NOTE_LAYOUT_PROPERTY: NOTE_LAYOUT_PROPERTY2 };
   }
 });
 
@@ -54,7 +55,7 @@ var require_localization = __commonJS({
       green: ["\u58A8\u7EFF", "Forest"],
       ink: ["\u58A8\u9ED1", "Charcoal"],
       copyBuiltIn: ["\u4ECE\u5185\u7F6E\u4E3B\u9898\u590D\u5236\u81EA\u5B9A\u4E49\u2026", "Customize a built-in theme\u2026"],
-      sectionsTabHidden: ["\u680F\u76EE \xB7 \u9690\u85CF {count}", "Sections \xB7 {count} hidden"],
+      sectionsTabHidden: ["\u680F\u76EE\u4E0E\u5206\u9875 \xB7 \u5DF2\u9690\u85CF {count}", "Sections & pages \xB7 {count} hidden"],
       hiddenExportHint: ["\u5DF2\u9690\u85CF {count} \u680F", "{count} hidden"],
       mixedPages: ["\u9884\u8BA1 {pages} \u9875 \xB7 \u542B\u81EA\u52A8\u5206\u9875", "{pages} pages \xB7 auto break"],
       manualPageTag: ["{page} \xB7 \u624B\u52A8\u5206\u9875", "{page} \xB7 Manual"],
@@ -65,14 +66,17 @@ var require_localization = __commonJS({
       fitUndone: ["\u5DF2\u8FD8\u539F\u6536\u7D27\u524D\u7684\u7248\u5F0F", "Fit undone"],
       clearRule: ["\u6E05\u9664", "Clear"],
       undoSourceStale: ["\u6B63\u6587\u5DF2\u5728\u5916\u90E8\u6539\u52A8\uFF0C\u4E3A\u907F\u514D\u8986\u76D6\u6700\u65B0\u5185\u5BB9\uFF0C\u5DF2\u8DF3\u8FC7\u8FD9\u6B21\u64A4\u9500\u3002", "The text changed outside the workbench, so this undo step was skipped."],
-      applyBeforeEdit: ["\u70B9\u53F3\u4FA7\u5E95\u90E8\u7684\u300C\u5E94\u7528\u7B80\u5386\u6392\u7248\u300D\uFF0C\u5373\u53EF\u4FDD\u5B58\u7248\u5F0F\u5E76\u76F4\u63A5\u7F16\u8F91\u6B64\u7B14\u8BB0\u3002", "Click \u201CUse resume layout\u201D in the panel to save layout settings and edit this note."],
+      previewDoubleClickHint: ["\u5F53\u524D\u4E3A\u9884\u89C8\u6A21\u5F0F\uFF0C\u539F\u7B14\u8BB0\u672A\u6539\u52A8\u3002\u70B9\u300C\u4FDD\u5B58\u5E76\u7F16\u8F91\u300D\u6216\u300C\u4FDD\u5B58\u4E3A\u7B80\u5386\u300D\u540E\u5373\u53EF\u76F4\u63A5\u7F16\u8F91\u3002", "Preview only\u2014your note is untouched. Click \u201CSave and edit\u201D or \u201CSave as resume\u201D to edit here."],
       pluginName: ["\u7B80\u5386\u5DE5\u574A", "Resume Atelier"],
       openCommand: ["\u6253\u5F00\u5DE5\u4F5C\u53F0", "Open workbench"],
+      toggleNoteLayoutCommand: ["\u5207\u6362\u539F\u7B14\u8BB0\u4E2D\u7684\u7B80\u5386\u6392\u7248", "Toggle resume layout in note"],
       openAtelier: ["\u6253\u5F00\u7B80\u5386\u5DE5\u574A", "Open Resume Atelier"],
       newResumeMenu: ["\u65B0\u5EFA\u7B80\u5386", "New resume"],
-      layoutThisResume: ["\u7528\u7B80\u5386\u5DE5\u574A\u6392\u7248", "Open in Resume Atelier"],
+      layoutThisResume: ["\u7528\u7B80\u5386\u5DE5\u574A\u6253\u5F00", "Open in Resume Atelier"],
       layoutLinkedResume: ["\u5728\u7B80\u5386\u5DE5\u574A\u6253\u5F00\u5173\u8054\u7B80\u5386", "Open linked resume in Resume Atelier"],
-      previewAsResume: ["\u4EE5\u7B80\u5386\u6837\u5F0F\u9884\u89C8", "Preview as a resume"],
+      previewAsResume: ["\u7528\u7B80\u5386\u5DE5\u574A\u9884\u89C8\u2026", "Preview in Resume Atelier\u2026"],
+      noteLayoutEnabled: ["\u5DF2\u5F00\u542F\u539F\u7B14\u8BB0\u4E2D\u7684\u7B80\u5386\u6392\u7248\u3002", "Resume layout enabled in the note."],
+      noteLayoutDisabled: ["\u5DF2\u5173\u95ED\u539F\u7B14\u8BB0\u4E2D\u7684\u7B80\u5386\u6392\u7248\uFF0C\u7EB8\u9762\u7248\u5F0F\u4E0E PDF \u5BFC\u51FA\u4E0D\u53D7\u5F71\u54CD\u3002", "Resume layout hidden in the note. Your page layout and PDF export are preserved."],
       workbench: ["\u6392\u7248\u5DE5\u4F5C\u53F0", "Resume workbench"],
       workbenchHelp: ["\u9884\u89C8\u7B80\u5386\u3001\u8C03\u6574\u680F\u76EE\u987A\u5E8F\u6216\u5BFC\u51FA PDF\u3002", "Preview your resume, reorder sections, or export a PDF."],
       openWorkbench: ["\u6253\u5F00\u5DE5\u4F5C\u53F0", "Open workbench"],
@@ -97,8 +101,6 @@ var require_localization = __commonJS({
       customFolder: ["\u6307\u5B9A\u76EE\u5F55", "Choose a folder"],
       draftFolderPath: ["\u8349\u7A3F\u76EE\u5F55\u8DEF\u5F84", "Draft folder path"],
       vaultFolderRequired: ["\u8BF7\u8F93\u5165\u5E93\u5185\u7684\u76EE\u5F55\u8DEF\u5F84\u3002", "Enter a path inside the vault."],
-      autoSaveLayout: ["\u81EA\u52A8\u4FDD\u5B58\u53EF\u7F16\u8F91\u7B80\u5386\u7684\u7248\u5F0F\u6539\u52A8", "Auto-save resume layouts"],
-      autoSaveLayoutHelp: ["\u5F00\u542F\u540E\uFF0C\u4E3B\u9898\u3001\u5BC6\u5EA6\u4E0E\u8FB9\u8DDD\u8C03\u6574\u81EA\u52A8\u5199\u56DE\u7B14\u8BB0\u5C5E\u6027\u5E76\u652F\u6301\u64A4\u9500\uFF1B\u666E\u901A\u975E\u7B80\u5386\u7B14\u8BB0\u4ECD\u4EC5\u4F5C\u9884\u89C8\u3002", "Saves theme, spacing, and margins to editable resume properties and supports undo. Other notes open in preview."],
       advanced: ["\u9AD8\u7EA7\u9009\u9879", "Advanced"],
       extraProtectedFolders: ["\u53EA\u8BFB\u4FDD\u62A4\u76EE\u5F55", "Read-only folders"],
       extraProtectedFoldersHelp: ["\u6BCF\u884C\u586B\u4E00\u4E2A\u5E93\u5185\u76EE\u5F55\u8DEF\u5F84\u3002\u8FD9\u4E9B\u76EE\u5F55\u91CC\u7684\u7B80\u5386\u4F1A\u4EE5\u53EA\u8BFB\u6A21\u5F0F\u6253\u5F00\uFF0C\u907F\u514D\u8BEF\u6539\u539F\u4EF6\uFF1B\u9700\u8981\u4FEE\u6539\u65F6\u53EF\u4E00\u952E\u521B\u5EFA\u526F\u672C\u3002", "Enter one vault folder path per line. Resumes in these folders open read-only so originals stay untouched; click Copy and edit when you want to edit a copy."],
@@ -136,6 +138,8 @@ var require_localization = __commonJS({
       undoFit: ["\u64A4\u9500\u6536\u7D27", "Undo fit"],
       editSource: ["\u7F16\u8F91\u5185\u5BB9", "Edit text"],
       editSourceHelp: ["\u5728\u7EB8\u9762\u65C1\u76F4\u63A5\u7F16\u8F91\u7B80\u5386\u5185\u5BB9", "Edit resume text beside the page"],
+      saveAndEdit: ["\u4FDD\u5B58\u5E76\u7F16\u8F91", "Save and edit"],
+      saveAndEditHelp: ["\u4FDD\u5B58\u4E3A\u7B80\u5386\u5E76\u5F00\u59CB\u7F16\u8F91\u6B63\u6587", "Save as a resume to edit the text here"],
       doneEditing: ["\u5B8C\u6210\u7F16\u8F91", "Done editing"],
       doneEditingHelp: ["\u4FDD\u5B58\u5E76\u8FD4\u56DE\u6392\u7248", "Save and return to layout"],
       copyAndEdit: ["\u521B\u5EFA\u526F\u672C\u5E76\u7F16\u8F91", "Copy and edit"],
@@ -149,13 +153,28 @@ var require_localization = __commonJS({
       pageGuideAutoOne: ["\u9884\u8BA1 {pages} \u9875\uFF0C\u542B 1 \u5904\u81EA\u52A8\u5206\u9875\u3002", "{pages} estimated pages \xB7 1 automatic page break."],
       pageGuideAutoMany: ["\u9884\u8BA1 {pages} \u9875\uFF0C\u542B {automatic} \u5904\u81EA\u52A8\u5206\u9875\u3002", "{pages} estimated pages \xB7 {automatic} automatic page breaks."],
       pageGuideMixed: ["\u9884\u8BA1 {pages} \u9875\uFF0C\u542B {manual} \u5904\u624B\u52A8\u5206\u9875\u3001{automatic} \u5904\u81EA\u52A8\u5206\u9875\u3002", "{pages} estimated pages \xB7 Page breaks: {manual} manual, {automatic} automatic."],
+      sourceTab: ["\u6B63\u6587", "Text"],
+      insertBreakAtCursor: ["\u5728\u5149\u6807\u5904\u5206\u9875", "Break at cursor"],
+      insertBreakCursorHelp: ["\u81EA\u52A8\u5BF9\u9F50\u6BB5\u843D\u6216\u6807\u9898\u8FB9\u754C\uFF0C\u5199\u5165\u539F\u751F ---", "Snaps to a clean block boundary using ---"],
+      pageBreakStartsAt: ["\u4ECE\u300C{text}\u300D\u5F00\u59CB", "Starts at \u201C{text}\u201D"],
+      pageBreakTrailing: ["\u672B\u5C3E\u7A7A\u5206\u9875\uFF08\u5EFA\u8BAE\u53D6\u6D88\uFF09", "Trailing empty break (safe to remove)"],
+      pageBreakConsecutive: ["\u8FDE\u7EED\u7A7A\u5206\u9875\uFF08\u5EFA\u8BAE\u53D6\u6D88\uFF09", "Consecutive empty break (safe to remove)"],
+      pageBreakExternalHelp: ["\u6765\u81EA\u5D4C\u5165\u7B14\u8BB0\u6216\u81EA\u5B9A\u4E49 HTML\uFF0C\u8BF7\u5728\u539F\u6587\u4E2D\u4FEE\u6539\u3002", "Comes from an embedded note or custom HTML. Edit it in the source note."],
+      pageBreakReadOnlyHelp: ["\u53EA\u8BFB\u6587\u4EF6\u4E0D\u53EF\u4FEE\u6539\u5206\u9875\uFF0C\u70B9\u300C\u521B\u5EFA\u526F\u672C\u5E76\u7F16\u8F91\u300D\u540E\u53EF\u81EA\u7531\u8C03\u6574\u3002", "Read-only note. Click Copy and edit to manage page breaks."],
+      pageBreakPreviewHelp: ["\u9884\u89C8\u6A21\u5F0F\u4E0B\u4E0D\u6539\u52A8\u539F\u7B14\u8BB0\uFF0C\u70B9\u300C\u4FDD\u5B58\u4E3A\u7B80\u5386\u300D\u540E\u53EF\u63D2\u5165\u6216\u53D6\u6D88\u5206\u9875\u3002", "Preview only\u2014save as a resume before adding or removing page breaks."],
+      locateBreak: ["\u5B9A\u4F4D\u5206\u9875", "Locate page break"],
+      pageBreakInserted: ["\u5DF2\u63D2\u5165\u624B\u52A8\u5206\u9875", "Page break inserted"],
+      pageBreakRemoved: ["\u5DF2\u53D6\u6D88\u624B\u52A8\u5206\u9875", "Page break removed"],
+      pageBreakBlockedStart: ["\u4E0D\u80FD\u5728\u7B80\u5386\u6700\u5F00\u5934\u63D2\u5165\u5206\u9875\uFF0C\u8BF7\u5148\u5C06\u5149\u6807\u79FB\u5230\u6B63\u6587\u4E4B\u540E\u3002", "Place the cursor after the opening content before inserting a page break."],
+      pageBreakBlockedDuplicate: ["\u8BE5\u4F4D\u7F6E\u9644\u8FD1\u5DF2\u6709\u624B\u52A8\u5206\u9875\u3002", "There is already a manual page break here."],
+      pageBreakBlockedUnclosed: ["\u8BF7\u5148\u95ED\u5408\u4EE3\u7801\u5757\u6216 HTML \u6CE8\u91CA\uFF0C\u518D\u63D2\u5165\u5206\u9875\u3002", "Close the code block or HTML comment before inserting a page break."],
       manualGuide: ["\u624B\u52A8\u5206\u9875", "Manual page break"],
       automaticGuide: ["\u9884\u8BA1\u5206\u9875", "Estimated page break"],
       previewLabel: ["\u7B80\u5386\u7EB8\u9762\u9884\u89C8", "Resume page preview"],
       paperSize: ["\u7EB8\u5F20", "Paper size"],
       contentStale: ["\u5BF9\u5E94\u804C\u4F4D\u63CF\u8FF0\u6216\u7ECF\u5386\u5DF2\u66F4\u65B0\uFF0C\u5EFA\u8BAE\u5148\u6838\u5BF9\u5185\u5BB9", "The job description or work history has changed. Review your resume."],
       layoutTab: ["\u7248\u5F0F", "Layout"],
-      sections: ["\u680F\u76EE", "Sections"],
+      sections: ["\u680F\u76EE\u4E0E\u5206\u9875", "Sections & pages"],
       fineTune: ["\u5FAE\u8C03", "Customize"],
       margins: ["\u9875\u8FB9\u8DDD", "Margins"],
       linkVertical: ["\u4E0A\u4E0B\u8054\u52A8", "Link top & bottom"],
@@ -164,13 +183,16 @@ var require_localization = __commonJS({
       showMarginGuides: ["\u663E\u793A\u8FB9\u8DDD\u53C2\u8003\u7EBF", "Show margin guides"],
       resetFineTuning: ["\u91CD\u7F6E\u5FAE\u8C03", "Reset adjustments"],
       undoReset: ["\u64A4\u9500\u91CD\u7F6E", "Undo reset"],
-      applyLayout: ["\u5E94\u7528\u7B80\u5386\u6392\u7248", "Use resume layout"],
-      saveLayout: ["\u4FDD\u5B58\u7248\u5F0F\u5230\u7B14\u8BB0", "Save layout to note"],
+      applyLayout: ["\u4FDD\u5B58\u4E3A\u7B80\u5386", "Save as resume"],
+      showNoteLayout: ["\u5728\u539F\u7B14\u8BB0\u4E2D\u663E\u793A\u7B80\u5386\u6392\u7248", "Show resume layout in note"],
+      showNoteLayoutHelp: ["\u4EC5\u5F71\u54CD Obsidian \u7B14\u8BB0\u89C6\u56FE\uFF0C\u4E0D\u5F71\u54CD\u7EB8\u9762\u7248\u5F0F\u4E0E PDF", "Affects only the Obsidian note view, not the page layout or PDF."],
       undo: ["\u64A4\u9500", "Undo"],
       undoLayout: ["\u64A4\u9500\u4E0A\u4E00\u6B65", "Undo last action"],
       cannotOpenResume: ["\u65E0\u6CD5\u6253\u5F00\u8FD9\u4EFD\u7B80\u5386\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u3002", "Could not open this resume. Choose another note."],
       emptyWorkbench: ["\u9009\u4E00\u4EFD\u5DF2\u6709\u7B14\u8BB0\uFF0C\u6216\u65B0\u5EFA\u793A\u4F8B\u7B80\u5386\u5F00\u59CB\u6392\u7248\u3002", "Start with a sample resume or choose an existing Markdown note."],
       createExample: ["\u65B0\u5EFA\u793A\u4F8B\u7B80\u5386", "Create sample resume"],
+      previewActiveNote: ["\u9884\u89C8\u5F53\u524D\u7B14\u8BB0\u300C{name}\u300D", "Preview \u201C{name}\u201D"],
+      chooseOtherNote: ["\u9009\u62E9\u5176\u4ED6\u7B14\u8BB0", "Choose another note"],
       chooseExisting: ["\u9009\u62E9\u5DF2\u6709\u7B14\u8BB0", "Choose an existing note"],
       cannotCreateSample: ["\u65E0\u6CD5\u65B0\u5EFA\u793A\u4F8B\u7B80\u5386\uFF0C\u8BF7\u68C0\u67E5\u5F53\u524D\u5E93\u662F\u5426\u53EF\u5199\u3002", "Could not create a sample resume. Check that this vault is writable."],
       noMarkdownNotes: ["\u8FD9\u4E2A\u5E93\u91CC\u8FD8\u6CA1\u6709 Markdown \u7B14\u8BB0", "This vault has no Markdown notes yet"],
@@ -222,14 +244,14 @@ var require_localization = __commonJS({
       copySnippet: ["\u590D\u5236\u7247\u6BB5", "Copy snippet"],
       saveTheme: ["\u4FDD\u5B58\u4E3B\u9898", "Save theme"],
       themeSaved: ["\u4E3B\u9898\u5DF2\u4FDD\u5B58", "Theme saved"],
-      layoutSaved: ["\u7248\u5F0F\u5DF2\u4FDD\u5B58\u5230\u7B14\u8BB0", "Layout saved to note"],
+      layoutSaved: ["\u5DF2\u4FDD\u5B58\u4E3A\u7B80\u5386", "Saved as resume"],
       layoutSaveFailed: ["\u7248\u5F0F\u672A\u80FD\u5199\u5165\u7B14\u8BB0", "Could not save layout to the note"],
       createSectionsHelp: ["\u65B0\u589E\u680F\u76EE\uFF0C\u6216\u7528 Markdown \u4E8C\u7EA7\u6807\u9898\u7EC4\u7EC7\u6B63\u6587\u3002", "Add a section or organize the text with Markdown level-two headings."],
       emptySections: ["\u8FD9\u4EFD\u7B80\u5386\u6CA1\u6709\u680F\u76EE\u3002", "This resume has no sections."],
       cancelNewSection: ["\u53D6\u6D88\u65B0\u589E", "Cancel"],
       newSection: ["\u65B0\u589E\u680F\u76EE", "New section"],
       undoLast: ["\u64A4\u9500\u4E0A\u4E00\u6B65", "Undo last action"],
-      sectionChangeUndone: ["\u5DF2\u64A4\u9500\u680F\u76EE\u64CD\u4F5C", "Section change undone"],
+      bodyChangeUndone: ["\u5DF2\u64A4\u9500\u6B63\u6587\u66F4\u6539", "Text change undone"],
       sectionName: ["\u680F\u76EE\u540D\u79F0", "Section name"],
       addSection: ["\u6DFB\u52A0\u680F\u76EE", "Add section"],
       untitledSection: ["\u672A\u547D\u540D\u680F\u76EE", "Untitled section"],
@@ -241,8 +263,25 @@ var require_localization = __commonJS({
       themeTimeline: ["\u8F7B\u91CF\u65F6\u95F4\u8F74", "Light timeline"],
       sectionAsTags: ["\u5C06\u300C{title}\u300D\u5217\u8868\u663E\u793A\u4E3A\u6807\u7B7E", "Show \u201C{title}\u201D list as tags"],
       sectionAsList: ["\u5C06\u300C{title}\u300D\u6807\u7B7E\u6062\u590D\u4E3A\u5217\u8868", "Show \u201C{title}\u201D tags as a list"],
-      sectionsHelpEditable: ["\u62D6\u52A8\u53EF\u8C03\u6574\u987A\u5E8F\uFF1B\u70B9\u6807\u7B7E\u56FE\u6807\u53EF\u5C06\u5217\u8868\u663E\u793A\u4E3A\u6807\u7B7E\uFF0C\u70B9\u773C\u775B\u56FE\u6807\u53EF\u4E34\u65F6\u9690\u85CF\u680F\u76EE\u3002", "Drag to reorder sections. Use the tag icon to show a list as tags, or the eye icon to hide a section."],
-      sectionsHelpReadOnly: ["\u70B9\u6807\u7B7E\u56FE\u6807\u53EF\u5C06\u5217\u8868\u663E\u793A\u4E3A\u6807\u7B7E\uFF0C\u70B9\u773C\u775B\u56FE\u6807\u53EF\u4E34\u65F6\u9690\u85CF\u680F\u76EE\u3002", "Use the tag icon to show a list as tags, or the eye icon to hide a section."],
+      sectionPage: ["\u7B2C {page} \u9875", "Page {page}"],
+      sectionPageRange: ["\u7B2C {first}\u2013{last} \u9875", "Pages {first}\u2013{last}"],
+      newPage: ["\u65B0\u4E00\u9875", "New page"],
+      addPage: ["\u65B0\u589E\u4E00\u9875", "Add page"],
+      mergePage: ["\u5E76\u5165\u4E0A\u4E00\u9875", "Merge with previous"],
+      dropSectionHere: ["\u5C06\u680F\u76EE\u62D6\u5230\u8FD9\u91CC", "Drop a section here"],
+      trailingPage: ["\u6587\u672B\u7A7A\u9875", "Empty page at the end"],
+      fillTrailingPage: ["\u62D6\u5165\u680F\u76EE\u540E\u624D\u8BA1\u5165\u9875\u6570", "Drop a section here to include this page in the page count."],
+      newPageDropHint: ["\u62D6\u52A8\u680F\u76EE\u5230\u8FD9\u91CC\uFF0C\u6216\u70B9\u9009\u4E0A\u65B9\u680F\u76EE", "Drag a section here or click its name above."],
+      selectForNewPage: ["\u5C06\u300C{title}\u300D\u79FB\u5230\u65B0\u4E00\u9875", "Move \u201C{title}\u201D to a new page"],
+      moveToPage: ["\u5C06\u300C{title}\u300D\u79FB\u5230{page}", "Move \u201C{title}\u201D to {page}"],
+      sectionAlreadySeparate: ["\u8FD9\u4E2A\u680F\u76EE\u5DF2\u7ECF\u5355\u72EC\u5360\u4E00\u9875\uFF0C\u8BF7\u9009\u62E9\u5176\u4ED6\u680F\u76EE\u3002", "This section already has its own page. Choose another section."],
+      alreadyOnOwnPage: ["\u5DF2\u5355\u72EC\u6210\u9875", "On its own page"],
+      showBeforeMove: ["\u8BF7\u5148\u663E\u793A\u8FD9\u4E2A\u680F\u76EE\uFF0C\u518D\u628A\u5B83\u79FB\u5230\u65B0\u4E00\u9875\u3002", "Show this hidden section before moving it to a new page."],
+      sectionStructureChanged: ["\u79FB\u52A8\u4F1A\u6539\u53D8\u6B63\u6587\u7ED3\u6784\uFF0C\u8BF7\u68C0\u67E5\u4EE3\u7801\u5757\u3001\u6CE8\u91CA\u6216\u5206\u9694\u7EBF\u3002", "Moving this section would change the document structure. Check code blocks, comments and dividers."],
+      sectionPageMismatch: ["\u90E8\u5206\u5206\u9875\u65E0\u6CD5\u5BF9\u5E94\u5230\u539F\u6587\u3002\u8BF7\u5728\u539F\u6587\u4E2D\u8C03\u6574\u680F\u76EE\u6216\u5206\u9694\u7EBF\u3002", "Some page breaks could not be matched. Edit the sections or dividers in the note."],
+      sectionsHelpPages: ["\u53EF\u76F4\u63A5\u628A\u680F\u76EE\u62D6\u5230\u300C\u65B0\u589E\u4E00\u9875\u300D\u3002", "Drag a section directly onto Add page to move it to a new page."],
+      sectionsHelpEditable: ["\u62D6\u52A8\u680F\u76EE\u53EF\u8C03\u6574\u987A\u5E8F\u6216\u6362\u9875\u3002", "Drag sections to reorder them or move them between pages."],
+      singleSectionHelp: ["\u5728\u300C\u7F16\u8F91\u5185\u5BB9\u300D\u4E2D\u653E\u597D\u5149\u6807\uFF0C\u518D\u5230\u300C\u680F\u76EE\u4E0E\u5206\u9875\u300D\u9009\u62E9\u300C\u5728\u5149\u6807\u5904\u5206\u9875\u300D\u3002", "In Edit text, place the cursor, then choose Break at cursor in Sections & pages."],
       quickStyles: ["\u5FEB\u6377\u6837\u5F0F\u4E0E\u5934\u50CF", "Quick styles and photo"],
       accent: ["\u5F3A\u8C03\u8272", "Accent color"],
       sectionGap: ["\u680F\u76EE\u524D\u95F4\u8DDD", "Section spacing"],
@@ -262,7 +301,7 @@ var require_localization = __commonJS({
       missingSectionRule: ["\u6B63\u6587\u4E2D\u5DF2\u6CA1\u6709\u300C{title}\u300D\u680F\u76EE\u3002", "Section \u201C{title}\u201D is no longer in the note."],
       sectionAdded: ["\u5DF2\u65B0\u589E\u680F\u76EE", "Section added"],
       sectionsChanged: ["\u680F\u76EE\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u64CD\u4F5C\u3002", "The sections changed. Try again."],
-      sectionsReordered: ["\u5DF2\u8C03\u6574\u680F\u76EE\u987A\u5E8F", "Sections reordered"],
+      sectionMoved: ["\u5DF2\u79FB\u52A8\u680F\u76EE", "Section moved"],
       noteChanged: ["\u5F53\u524D\u7B14\u8BB0\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u64CD\u4F5C\u3002", "The note changed. Try again."],
       marginLinkUndone: ["\u5DF2\u53D6\u6D88\u8054\u52A8\u5E76\u8FD8\u539F", "Margins unlinked and restored"],
       top: ["\u4E0A", "Top"],
@@ -280,14 +319,14 @@ var require_localization = __commonJS({
       frozenHelp: ["\u8FD9\u4EFD\u7B80\u5386\u5DF2\u5173\u8054\u5230\u5DF2\u6838\u5BF9\u6216\u5DF2\u6295\u9012\u7684\u7533\u8BF7\u3002\u53EF\u4ECE\u526F\u672C\u5F00\u59CB\u7F16\u8F91\u3002", "This resume belongs to a reviewed or submitted application. Create a copy to edit."],
       protectedBadge: ["\u53EA\u8BFB\u8D44\u6599", "Read-only note"],
       protectedHelp: ["\u5F53\u524D\u7B14\u8BB0\u53D7\u4FDD\u62A4\u3002\u53EF\u8BD5\u6392\u6216\u521B\u5EFA\u7F16\u8F91\u526F\u672C\u3002", "This note is protected. Preview the layout or create an editable copy."],
-      previewBadge: ["\u8BD5\u6392\u9884\u89C8", "Preview only"],
-      previewHelp: ["\u5F53\u524D\u4EC5\u9884\u89C8\uFF0C\u4E0D\u4F1A\u6539\u52A8\u539F\u7B14\u8BB0\u3002\u70B9\u51FB\u53F3\u4FA7\u5E95\u90E8\u7684\u300C\u5E94\u7528\u7B80\u5386\u6392\u7248\u300D\u624D\u4F1A\u4FDD\u5B58\u7248\u5F0F\u5E76\u5F00\u542F\u7F16\u8F91\u3002", "Preview only\u2014your original note is untouched. Click \u201CUse resume layout\u201D in the panel to save layout settings and edit."],
+      previewBadge: ["\u9884\u89C8\u6A21\u5F0F", "Preview"],
+      previewHelp: ["\u5F53\u524D\u4EC5\u9884\u89C8\uFF0C\u539F\u7B14\u8BB0\u672A\u6539\u52A8\u3002\u70B9\u300C\u4FDD\u5B58\u4E3A\u7B80\u5386\u300D\u540E\u4F1A\u4FDD\u5B58\u7248\u5F0F\uFF0C\u5E76\u5728\u539F\u7B14\u8BB0\u4E2D\u81EA\u52A8\u663E\u793A\u7B80\u5386\u6392\u7248\u3002", "Preview only\u2014your note is untouched. Click \u201CSave as resume\u201D to save the layout and show resume layout in the note."],
       previewUnavailable: ["\u9884\u89C8\u6682\u672A\u66F4\u65B0", "Preview unavailable"],
       loading: ["\u8F7D\u5165\u4E2D\u2026", "Loading\u2026"],
       localPreviewHelp: ["\u6B64\u7B80\u5386\u4E3A\u53EA\u8BFB\uFF0C\u539F\u6587\u4EF6\u4E0D\u4F1A\u88AB\u4FEE\u6539\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u521B\u5EFA\u526F\u672C\u5E76\u7F16\u8F91\u300D\u53EF\u751F\u6210\u4E00\u4EFD\u65B0\u8349\u7A3F\u3002", "Read-only resume\u2014the original note stays untouched. Click \u201CCopy and edit\u201D to work on an editable draft."],
       layoutSaving: ["\u6B63\u5728\u4FDD\u5B58\u7248\u5F0F\u2026", "Saving layout\u2026"],
-      previewOnly: ["\u5F53\u524D\u4E3A\u8BD5\u6392\u9884\u89C8\uFF0C\u5C1A\u672A\u6539\u52A8\u539F\u7B14\u8BB0\u3002\u70B9\u4E0A\u65B9\u6309\u94AE\u5373\u53EF\u8BBE\u4E3A\u7B80\u5386\u5E76\u4FDD\u5B58\u7248\u5F0F\u3002", "Preview only\u2014your note is untouched. Click above to save layout settings and edit."],
-      layoutUnsaved: ["\u7248\u5F0F\u5C1A\u672A\u4FDD\u5B58", "Layout unsaved"],
+      previewOnly: ["\u5F53\u524D\u4EC5\u9884\u89C8\uFF0C\u539F\u7B14\u8BB0\u672A\u6539\u52A8\u3002\u4FDD\u5B58\u540E\u53EF\u76F4\u63A5\u7F16\u8F91\uFF0C\u5E76\u5728\u539F\u7B14\u8BB0\u4E2D\u81EA\u52A8\u663E\u793A\u7B80\u5386\u6392\u7248\u3002", "Preview only\u2014your note is untouched. Save as a resume to edit here and show resume layout in the note."],
+      previewLayoutOff: ["\u539F\u7B14\u8BB0\u7684\u7B80\u5386\u6392\u7248\u5DF2\u5173\u95ED\u3002\u4FDD\u5B58\u4E3A\u7B80\u5386\u540E\u53EF\u76F4\u63A5\u7F16\u8F91\uFF0C\u539F\u7B14\u8BB0\u4ECD\u4FDD\u7559\u666E\u901A\u6837\u5F0F\u3002", "Resume layout is off in this note. Save as a resume to edit here and keep the note\u2019s current appearance."],
       finishThemeBeforeExport: ["\u4FDD\u5B58\u6216\u53D6\u6D88\u4E3B\u9898\u7F16\u8F91\u540E\u5373\u53EF\u5BFC\u51FA", "Save or cancel theme edits to export"],
       layoutRestored: ["\u5DF2\u8FD8\u539F\u4E4B\u524D\u7684\u6392\u7248", "Previous layout restored"],
       layoutDefaultsRestored: ["\u5DF2\u6062\u590D\u9ED8\u8BA4\u6392\u7248", "Default layout restored"],
@@ -510,23 +549,26 @@ var require_store = __commonJS({
         if (!Array.isArray(this.settings.protectedFolders)) this.settings.protectedFolders = [];
         this.layouts = new Map(Object.entries(data?.layouts ?? {}));
         this.lastPath = data?.lastPath;
+        this.persistedPath = this.lastPath;
         this.saveQueue = Promise.resolve();
       }
       rememberFile(path) {
-        if (this.lastPath === path) return;
         this.lastPath = path;
-        this.saveSettings();
+      }
+      async flushRecentFile() {
+        await this.saveQueue;
+        if (this.lastPath !== this.persistedPath) await this.saveSettings();
       }
       saveLocalLayout(path, layout) {
         this.layouts.set(path, { ...layout, preview: true });
         this.saveSettings();
       }
       saveSettings() {
-        this.saveQueue = this.saveQueue.then(() => this.saveData({
-          settings: this.settings,
-          layouts: Object.fromEntries(this.layouts),
-          lastPath: this.lastPath
-        })).catch((error) => {
+        this.saveQueue = this.saveQueue.then(async () => {
+          const lastPath = this.lastPath;
+          await this.saveData({ settings: this.settings, layouts: Object.fromEntries(this.layouts), lastPath });
+          this.persistedPath = lastPath;
+        }).catch((error) => {
           new Notice2(this.t("settingsSaveFailed"));
           console.error("Resume Atelier resume layout settings failed to save", error);
         });
@@ -575,8 +617,21 @@ var require_structure = __commonJS({
     function sectionTitle(text) {
       return text.replace(/[ \t]+#+$/, "").replace(/<[^>]+>|&#(?:x[\da-f]+|\d+);/gi, "").trim();
     }
-    function splitSectionBody(body) {
-      const headings = [];
+    function openInlineComment(line) {
+      if (!line.includes("<!--")) return -1;
+      let ticks = 0;
+      let start = -1;
+      for (const token of line.matchAll(/\\.|`+|<!--|-->/g)) {
+        const mark = token[0];
+        if (start >= 0) {
+          if (mark === "-->") start = -1;
+        } else if (mark[0] === "`") {
+          ticks = ticks === mark.length ? 0 : ticks || mark.length;
+        } else if (!ticks && mark === "<!--") start = token.index;
+      }
+      return start;
+    }
+    function scanBody(body, visit, skipped) {
       let fence = "";
       let inComment = false;
       let offset = 0;
@@ -585,22 +640,39 @@ var require_structure = __commonJS({
         const marker = line.match(MARKDOWN_FENCE);
         if (fence) {
           if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = "";
+          skipped?.(lineNumber, "fence", !fence);
         } else if (inComment || /^\s*<!--/.test(line)) {
-          inComment = !line.includes("-->");
+          const close = line.indexOf("-->");
+          inComment = close < 0 || openInlineComment(line.slice(close + 3)) >= 0;
+          skipped?.(lineNumber, "comment", !inComment);
         } else if (marker) {
           fence = marker[1];
+          skipped?.(lineNumber, "fence", false);
         } else {
-          const heading = line.match(/^ {0,3}(#{2,3})[ \t]+(.+?)[ \t]*(?:\r?\n)?$/);
-          if (heading?.[1] === "##") {
-            const title = sectionTitle(heading[2]);
-            headings.push({ title, offset, startLine: lineNumber, entries: [] });
-          } else if (headings.length && heading) {
-            headings.at(-1).entries.push(lineNumber);
+          const comment = openInlineComment(line);
+          const visible = comment < 0 ? line : line.slice(0, comment);
+          const heading = visible.match(/^ {0,3}(#{2,3})[ \t]+(.+?)[ \t]*(?:\r?\n)?$/);
+          visit(line.replace(/\r?\n$/, ""), offset, lineNumber, heading);
+          if (comment >= 0) {
+            inComment = true;
+            skipped?.(lineNumber, "comment", false, visible);
           }
         }
         offset += line.length;
         lineNumber++;
       }
+      return lineNumber;
+    }
+    function splitSectionBody(body) {
+      const headings = [];
+      const lineNumber = scanBody(body, (_, offset, index, heading) => {
+        if (heading?.[1] === "##") {
+          const title = sectionTitle(heading[2]);
+          headings.push({ title, offset, startLine: index, entries: [] });
+        } else if (headings.length && heading) {
+          headings.at(-1).entries.push(index);
+        }
+      });
       return {
         intro: body.slice(0, headings[0]?.offset ?? body.length),
         sections: headings.map((heading, index) => {
@@ -624,7 +696,7 @@ var require_structure = __commonJS({
         missing: Object.keys(rules).filter((title) => !counts.has(title))
       };
     }
-    module2.exports = { MARKDOWN_FENCE, splitSectionBody, sectionTitle, sectionRuleIssues };
+    module2.exports = { MARKDOWN_FENCE, scanBody, splitSectionBody, sectionTitle, sectionRuleIssues };
   }
 });
 
@@ -735,7 +807,7 @@ var require_avatar = __commonJS({
 var require_files = __commonJS({
   "src/resume/files.js"(exports2, module2) {
     var { normalizePath, stringifyYaml } = require("obsidian");
-    var { RESUME_CLASS } = require_identity();
+    var { RESUME_CLASS, NOTE_LAYOUT_PROPERTY: NOTE_LAYOUT_PROPERTY2 } = require_identity();
     var { BASE_TEMPLATE, geometryForSave, layoutMetadata, noteLayoutKey } = require_geometry();
     var { DRAFT_FOLDER } = require_store();
     var { sourceText, sourceParts, editableBody, withEditedBody } = require_markdown();
@@ -820,16 +892,28 @@ ${stringifyYaml(properties).trimEnd()}
 ---
 ${body}`);
       }
-      async writeNoteLayout(file, expected, layout) {
-        const resume = this.catalog.resume(file, true);
-        if (!resume || this.catalog.isProtected(resume) || this.app.vault.getAbstractFileByPath(file.path) !== file) {
-          throw new Error(this.t("editableLayoutRequired"));
-        }
-        this.assertEditorInSync(file, await this.app.vault.read(file));
-        await this.app.fileManager.processFrontMatter(file, (properties) => {
-          if (this.catalog.isProtected(this.catalog.resume(file, true, properties))) {
+      async updateLayoutProperties(file, update) {
+        const assertEditable = (properties) => {
+          const resume = this.catalog.resume(file, true, properties);
+          if (!resume || this.app.vault.getAbstractFileByPath(file.path) !== file || this.catalog.isProtected(resume)) {
             throw new Error(this.t("editableLayoutRequired"));
           }
+        };
+        assertEditable();
+        this.assertEditorInSync(file, await this.app.vault.read(file));
+        await this.app.fileManager.processFrontMatter(file, (properties) => {
+          assertEditable(properties);
+          update(properties);
+        });
+      }
+      async setNoteLayoutEnabled(file, enabled) {
+        await this.updateLayoutProperties(file, (properties) => {
+          properties[NOTE_LAYOUT_PROPERTY2] = enabled;
+        });
+        this.onLayoutChange();
+      }
+      async writeNoteLayout(file, expected, layout) {
+        await this.updateLayoutProperties(file, (properties) => {
           if (noteLayoutKey(layoutMetadata(properties)) !== expected) {
             throw new Error(this.t("noteLayoutChanged"));
           }
@@ -1035,7 +1119,7 @@ var require_tab = __commonJS({
 // src/resume/catalog.js
 var require_catalog = __commonJS({
   "src/resume/catalog.js"(exports2, module2) {
-    var { RESUME_CLASS } = require_identity();
+    var { RESUME_CLASS, NOTE_LAYOUT_PROPERTY: NOTE_LAYOUT_PROPERTY2 } = require_identity();
     var { layoutMetadata } = require_geometry();
     var { guessChinese } = require_markdown();
     var PROTECTED_APPLICATION_STATES = /* @__PURE__ */ new Set(["ready", "applied", "interviewing", "offer", "rejected", "withdrawn", "closed"]);
@@ -1055,8 +1139,11 @@ var require_catalog = __commonJS({
         const metadata = layoutMetadata(frontmatter);
         const master = classes.includes("lapis-cv-master") || frontmatter.type === "master-resume";
         const markedResume = classes.includes("lapis-cv") && classes.includes(RESUME_CLASS);
-        const recognized = markedResume || !!(metadata.template || metadata.geometry || metadata.density || Object.keys(metadata.sections).length) || master || ["resume-draft", "tailored-resume"].includes(frontmatter.type);
+        const application = frontmatter.type === "application";
+        const noteLayoutEnabled = frontmatter[NOTE_LAYOUT_PROPERTY2];
+        const recognized = !application && (markedResume || master || ["resume-draft", "tailored-resume"].includes(frontmatter.type) || !!(metadata.template || metadata.geometry || metadata.density || Object.keys(metadata.sections).length));
         if (!recognized && !allowAny) return null;
+        const noteLayoutActive = !application && noteLayoutEnabled !== false && (noteLayoutEnabled === true || recognized);
         for (const required of ["lapis-cv", RESUME_CLASS]) {
           if (!classes.includes(required)) classes.push(required);
         }
@@ -1078,9 +1165,11 @@ var require_catalog = __commonJS({
           source,
           explicitLanguage,
           recognized,
+          noteLayoutEnabled,
+          noteLayoutActive,
           ...metadata,
           sourceLink: master && frontmatter.source,
-          explicitProtection: frontmatter.resume_protected === true,
+          explicitProtection: application || frontmatter.resume_protected === true,
           stale: frontmatter.stale === true,
           status: frontmatter.status,
           company: jobProperties?.company
@@ -1643,7 +1732,7 @@ var require_resolution = __commonJS({
 // src/resume/entry.js
 var require_entry = __commonJS({
   "src/resume/entry.js"(exports2, module2) {
-    function entryFields(label) {
+    function entryParts(label) {
       let bracketDepth = 0;
       let destinationDepth = 0;
       let angle = false;
@@ -1700,9 +1789,15 @@ var require_entry = __commonJS({
       const subtitle = dot < 0 ? "" : label.slice(dot + 1, end).trim();
       const right = pipe < 0 ? "" : label.slice(pipe + 1).trim();
       if (!title || pipe >= 0 && !right) return null;
+      return { title, subtitle, right, pipe };
+    }
+    function entryFields(label) {
+      const parts = entryParts(label);
+      if (!parts) return null;
+      const { title, subtitle, right } = parts;
       return { title, subtitle, right };
     }
-    module2.exports = { entryFields };
+    module2.exports = { entryFields, entryParts };
   }
 });
 
@@ -1723,13 +1818,14 @@ var require_rendered_markup = __commonJS({
           const suffix = doc.createElement("span");
           suffix.className = className;
           suffix.append(range.extractContents());
+          const delimiter = node.data[i];
           node.deleteData(i, 1);
-          return suffix;
+          return { element: suffix, separator: delimiter };
         }
       }
       return null;
     }
-    function decorateEntryHeadings(root) {
+    function decorateEntryHeadings(root, undo) {
       const selector = "h3[data-heading]:not(.resume-entry-heading)";
       const headings = root.matches(selector) ? [root] : root.querySelectorAll(selector);
       for (const heading of headings) {
@@ -1741,17 +1837,24 @@ var require_rendered_markup = __commonJS({
         const main = heading.ownerDocument.createElement("span");
         main.className = "entry-main";
         for (const child of [...heading.childNodes]) main.append(child);
-        if (subtitle) main.append(" \xB7 ", subtitle);
+        if (subtitle) main.append(undo ? subtitle.separator : " \xB7 ", subtitle.element);
         heading.append(main);
         if (date) {
-          heading.append(date);
+          heading.append(date.element);
           heading.classList.add("has-entry-date");
         }
         heading.classList.add("resume-entry-heading");
+        undo?.set(heading, () => {
+          if (subtitle) subtitle.element.replaceWith(...subtitle.element.childNodes);
+          main.replaceWith(...main.childNodes);
+          if (date) date.element.replaceWith(date.separator, ...date.element.childNodes);
+          heading.classList.remove("resume-entry-heading", "has-entry-date");
+          heading.normalize();
+        });
       }
     }
-    function decorateResumeMarkup(root) {
-      decorateEntryHeadings(root);
+    function decorateResumeMarkup(root, undo) {
+      decorateEntryHeadings(root, undo);
       const doc = root.ownerDocument;
       const blocks = [...root.querySelectorAll("h2, blockquote")];
       if (root.matches("h2, blockquote")) blocks.unshift(root);
@@ -1764,6 +1867,12 @@ var require_rendered_markup = __commonJS({
         for (const node of icons) {
           const parent = node.parentElement;
           if (parent.tagName === "SPAN" && /^[\s\uE000-\uF8FF]+$/u.test(parent.textContent)) {
+            const hidden = parent.getAttribute("aria-hidden");
+            undo?.set(parent, () => {
+              parent.classList.remove("resume-layout-icon");
+              if (hidden === null) parent.removeAttribute("aria-hidden");
+              else parent.setAttribute("aria-hidden", hidden);
+            });
             parent.classList.add("resume-layout-icon");
             parent.setAttribute("aria-hidden", "true");
             continue;
@@ -1776,6 +1885,7 @@ var require_rendered_markup = __commonJS({
               icon.className = "resume-layout-icon";
               icon.setAttribute("aria-hidden", "true");
               icon.textContent = part;
+              undo?.set(icon, () => icon.replaceWith(...icon.childNodes));
               fragment.append(icon);
             } else {
               fragment.append(part);
@@ -1907,15 +2017,180 @@ var require_section_layout = __commonJS({
   }
 });
 
+// src/resume/note-layout.js
+var require_note_layout = __commonJS({
+  "src/resume/note-layout.js"(exports2, module2) {
+    var { entryParts } = require_entry();
+    var { scanBody, sectionTitle, sectionRuleIssues } = require_structure();
+    var { ruleFor } = require_section_layout();
+    function noteStyle(layout, builtInId) {
+      const { avatarShape, avatarRatio } = layout.appearance;
+      return {
+        attrs: {
+          "data-resume-note": builtInId ?? "default",
+          "data-resume-avatar": avatarShape ?? (avatarRatio && avatarRatio !== "1:1" ? "rounded" : "round"),
+          "data-resume-ratio": avatarRatio ?? "1:1"
+        },
+        tags: Object.keys(layout.sections).filter((title) => ruleFor(layout.sections, title).display === "tags")
+      };
+    }
+    function noteBlocks(body, start, tags) {
+      const blocks = [];
+      const headings = [];
+      let section, list;
+      scanBody(body, (line, offset, index, heading) => {
+        const from = start + offset;
+        const to = from + line.length;
+        if (heading || !line.trim() || list?.last !== index - 1) list = null;
+        if (heading?.[1] === "##") {
+          section = sectionTitle(heading[2]);
+          headings.push({ title: section });
+        } else if (heading) {
+          const label = heading[2];
+          const entry = entryParts(label);
+          if (!entry || !entry.right && !entry.subtitle) return;
+          const begin = from + line.indexOf(label, line.indexOf("###") + 3);
+          const end = begin + label.length;
+          const mainEnd = entry.right ? begin + label.slice(0, entry.pipe).trimEnd().length : end;
+          blocks.push({
+            from,
+            to,
+            begin,
+            end,
+            mainEnd,
+            subtitle: entry.subtitle ? mainEnd - entry.subtitle.length : null,
+            date: entry.right ? end - entry.right.length : null
+          });
+        } else if (tags.includes(section)) {
+          const bullet = line.match(/^[-*+][ \t]+(\S.*)$/);
+          if (bullet) {
+            if (!list) {
+              list = { from, section, items: [] };
+              blocks.push(list);
+            }
+            list.last = index;
+            list.to = to;
+            if (/^\[.\](?:\s|$)/.test(bullet[1]) || /^[-*_ ]+$/.test(bullet[1])) list.complex = true;
+            list.items.push({ from: to - bullet[1].length, to });
+          } else if (list) {
+            list.last = index;
+            list.complex = true;
+          }
+        }
+      });
+      const { duplicate } = sectionRuleIssues(headings, {});
+      return blocks.filter((block) => !block.complex && !duplicate.includes(block.section));
+    }
+    module2.exports = { noteStyle, noteBlocks };
+  }
+});
+
+// src/obsidian/live-preview.js
+var require_live_preview = __commonJS({
+  "src/obsidian/live-preview.js"(exports2, module2) {
+    var { editorInfoField, editorLivePreviewField } = require("obsidian");
+    var { StateField, StateEffect, Prec } = require("@codemirror/state");
+    var { EditorView, ViewPlugin, Decoration } = require("@codemirror/view");
+    var { sourceParts } = require_markdown();
+    var { noteBlocks } = require_note_layout();
+    function previewFile(state) {
+      return state.field(editorLivePreviewField, false) ? state.field(editorInfoField, false)?.file : null;
+    }
+    function decorations(blocks, selection) {
+      const marks = [], hidden = [];
+      const mark = (from, to, name) => marks.push(Decoration.mark({ class: name }).range(from, to));
+      const hide = (from, to) => hidden.push(Decoration.replace({}).range(from, to));
+      for (const block of blocks) {
+        if (selection.ranges.some((range) => range.from <= block.to && range.to >= block.from)) continue;
+        if (block.items) {
+          marks.push(Decoration.line({ class: "resume-note-tags" }).range(block.from));
+          let previous = block.from;
+          for (const item of block.items) {
+            hide(previous, item.from);
+            mark(item.from, item.to, "resume-note-tag");
+            previous = item.to;
+          }
+        } else {
+          const { begin, end, mainEnd, subtitle, date } = block;
+          mark(begin, end, date ? "resume-entry-heading has-entry-date" : "resume-entry-heading");
+          mark(begin, mainEnd, "entry-main");
+          if (subtitle) mark(subtitle, mainEnd, "entry-sub");
+          if (date) {
+            mark(mainEnd, date, "resume-note-separator");
+            mark(date, end, "entry-date");
+          }
+        }
+      }
+      return { marks: Decoration.set(marks, true), hidden: Decoration.set(hidden, true) };
+    }
+    function livePreview(styleFor) {
+      const views = /* @__PURE__ */ new Set();
+      const refresh = StateEffect.define();
+      function build(state, file, style) {
+        if (!style) return { file, attrs: {}, marks: Decoration.none, hidden: Decoration.none };
+        const { body, prefix } = sourceParts(state.doc.toString());
+        const blocks = noteBlocks(body, prefix.length, style.tags);
+        return { file, style, attrs: style.attrs, blocks, ...decorations(blocks, state.selection) };
+      }
+      const field = StateField.define({
+        create(state) {
+          const file = previewFile(state);
+          return build(state, file, file && styleFor(file));
+        },
+        update(current, transaction) {
+          const state = transaction.state;
+          const file = previewFile(state);
+          if (file !== current.file) return build(state, file, file && styleFor(file));
+          const effect = transaction.effects.find((effect2) => effect2.is(refresh));
+          if (effect) return build(state, file, effect.value);
+          if (!current.style) return current;
+          if (transaction.docChanged) return build(state, file, current.style);
+          if (!transaction.selection) return current;
+          return { ...current, ...decorations(current.blocks, state.selection) };
+        },
+        provide: (field2) => [
+          EditorView.editorAttributes.from(field2, (value) => value.attrs),
+          (EditorView.outerDecorations ?? EditorView.decorations).from(field2, (value) => value.marks),
+          Prec.highest(EditorView.decorations.from(field2, (value) => value.hidden))
+        ]
+      });
+      const track = ViewPlugin.define((view) => {
+        views.add(view);
+        return { destroy() {
+          views.delete(view);
+        } };
+      });
+      return {
+        extension: [field, track],
+        // Changes saved by the workbench or the metadata cache may arrive
+        // without an editor transaction. Only invalidate changed note layouts.
+        refresh() {
+          for (const view of views) {
+            const current = view.state.field(field, false);
+            if (!current) continue;
+            const file = previewFile(view.state);
+            const style = file && styleFor(file) || void 0;
+            if (file !== current.file || JSON.stringify(style) !== JSON.stringify(current.style)) {
+              view.dispatch({ effects: refresh.of(style) });
+            }
+          }
+        }
+      };
+    }
+    module2.exports = { livePreview };
+  }
+});
+
 // src/obsidian/presentation.js
 var require_presentation = __commonJS({
   "src/obsidian/presentation.js"(exports2, module2) {
     var { MarkdownView: MarkdownView2 } = require("obsidian");
-    var { MARGINS, applyMargins, applyTypography } = require_geometry();
-    var { editableBody } = require_markdown();
+    var { applyMargins, applyTypography } = require_geometry();
     var { decorateResumeMarkup } = require_rendered_markup();
     var { SectionLayout } = require_section_layout();
-    var { applyAppearance } = require_appearance();
+    var { sectionTitle, sectionRuleIssues } = require_structure();
+    var { noteStyle } = require_note_layout();
+    var { livePreview } = require_live_preview();
     var ResumePresentation2 = class {
       constructor(app, catalog, layouts, themes, styles, t) {
         this.app = app;
@@ -1924,24 +2199,35 @@ var require_presentation = __commonJS({
         this.themes = themes;
         this.styles = styles;
         this.t = t;
-        this.readingClasses = /* @__PURE__ */ new WeakMap();
+        this.live = livePreview((file) => this.styleFor(file));
+        this.readingStyles = /* @__PURE__ */ new WeakMap();
+        this.undoMarkup = /* @__PURE__ */ new WeakMap();
+        this.listLines = /* @__PURE__ */ new WeakMap();
       }
-      postProcess(element, { sourcePath }) {
+      styleFor(file) {
+        const resume = this.catalog.resume(file, true);
+        if (!resume?.noteLayoutActive) return;
+        const layout = this.layouts.noteLayout(resume);
+        return noteStyle(layout, this.themes.templates.get(layout.template)?.builtInId);
+      }
+      postProcess(element, context) {
         const root = element.closest(".print > .markdown-preview-view");
-        const file = this.app.vault.getAbstractFileByPath(sourcePath);
+        const file = this.app.vault.getAbstractFileByPath(context.sourcePath);
         if (root) {
           if (!element.closest(".internal-embed")) this.styleNativePrint(root, file);
           if (root.dataset.resumeAtelierPrint) decorateResumeMarkup(element);
-        } else {
-          const resume = this.catalog.resume(file);
-          if (resume) decorateResumeMarkup(element);
+        } else if (this.catalog.resume(file, true)?.noteLayoutActive || element.closest("[data-resume-note] .markdown-embed")) {
+          const lists = element.matches("ul") ? [element] : element.querySelectorAll("ul");
+          if (lists.length) {
+            const info = context.getSectionInfo(element);
+            if (info) for (const list of lists) this.listLines.set(list, { file, line: info.lineStart });
+          }
+          this.scheduleReadingStyles();
         }
       }
       dispose() {
         if (this.readingRefresh !== void 0) window.cancelAnimationFrame(this.readingRefresh);
-        this.forEachReadingView((root, file) => {
-          if (this.readingClasses.has(root)) this.clearReadingStyle(root, this.catalog.resume(file, true)?.declaredClasses);
-        });
+        this.forEachReadingView((root) => this.clearReadingStyle(root));
       }
       async openNativeExport(file, studioLeaf, layout) {
         const { vault, workspace } = this.app;
@@ -2005,7 +2291,8 @@ var require_presentation = __commonJS({
         if (this.readingRefresh !== void 0) return;
         this.readingRefresh = window.requestAnimationFrame(() => {
           this.readingRefresh = void 0;
-          this.forEachReadingView((root, file, view) => void this.styleReadingNote(root, file, view));
+          this.live.refresh();
+          this.forEachReadingView((root, file) => this.styleReadingNote(root, file));
         });
       }
       forEachReadingView(callback) {
@@ -2013,55 +2300,51 @@ var require_presentation = __commonJS({
           if (!(view instanceof MarkdownView2)) continue;
           const preview = view.previewMode?.containerEl;
           const root = preview?.matches(".markdown-preview-view") ? preview : view.contentEl.querySelector(".markdown-reading-view > .markdown-preview-view");
-          if (root) callback(root, view.file, view);
-        }
-      }
-      async styleReadingNote(root, file, view) {
-        let resume = this.catalog.resume(file);
-        if (!resume) {
-          if (this.readingClasses.has(root)) this.clearReadingStyle(root, this.catalog.resume(file, true)?.declaredClasses);
-          return;
-        }
-        if (!resume.explicitLanguage) {
-          try {
-            const contents = await this.app.vault.cachedRead(file);
-            if (view.file !== file) return;
-            resume = this.catalog.resume(file);
-            if (!resume) return;
-            resume = this.catalog.resumeForContent(resume, editableBody(contents));
-          } catch (error) {
-            console.error("Could not read resume language", error);
+          if (root) callback(root, view.file);
+          for (const embed of view.contentEl.querySelectorAll(".cm-editor .markdown-embed")) {
+            if (embed.closest(".cm-editor[data-resume-note]")) callback(embed, view.file);
+            else this.clearReadingStyle(embed);
           }
         }
-        const added = [
-          ...resume.classes.filter((cssClass) => !resume.declaredClasses.includes(cssClass)),
-          "resume-layout-reading",
-          "resume-layout-styled"
-        ];
-        for (const cssClass of this.readingClasses.get(root) ?? []) {
-          if (!resume.declaredClasses.includes(cssClass) && !added.includes(cssClass)) root.classList.remove(cssClass);
-        }
-        root.classList.add(...added);
-        this.readingClasses.set(root, added);
-        const layout = this.layouts.noteLayout(resume);
-        applyMargins(root, layout);
-        applyTypography(root, layout);
-        this.styles.apply(root, this.themes.templates.get(layout.template)?.css);
-        decorateResumeMarkup(root);
       }
-      clearReadingStyle(root, declaredClasses = []) {
-        for (const cssClass of this.readingClasses.get(root) ?? []) {
-          if (!declaredClasses.includes(cssClass)) root.classList.remove(cssClass);
+      styleReadingNote(root, file) {
+        const style = this.styleFor(file);
+        if (!style) return this.clearReadingStyle(root);
+        const attrs = root.matches(".markdown-embed") ? {} : style.attrs;
+        for (const [name, value] of Object.entries(attrs)) root.setAttribute(name, value);
+        this.readingStyles.set(root, attrs);
+        this.styleRenderedContent(root, file, style);
+      }
+      styleRenderedContent(root, file, style) {
+        decorateResumeMarkup(root, this.undoMarkup);
+        const sections = /* @__PURE__ */ new Map();
+        let title;
+        for (const node of root.querySelectorAll("h2[data-heading], ul")) {
+          if (node.closest("blockquote, li")) continue;
+          if (node.matches("h2")) {
+            title = sectionTitle(node.dataset.heading);
+            continue;
+          }
+          const { file: source = file, line } = this.listLines.get(node) ?? {};
+          if (!sections.has(source)) {
+            const headings2 = (this.app.metadataCache.getFileCache(source)?.headings ?? []).filter((heading) => heading.level === 2).map((heading) => ({ title: sectionTitle(heading.heading), line: heading.position.start.line }));
+            sections.set(source, { headings: headings2, duplicate: sectionRuleIssues(headings2, {}).duplicate });
+          }
+          const { headings, duplicate } = sections.get(source);
+          const section = line == null ? title : headings.filter((item) => item.line < line).at(-1)?.title;
+          node.classList.toggle("resume-section-tags", style.tags.includes(section) && !duplicate.includes(section) && !node.querySelector("ul,ol,.task-list-item"));
         }
-        this.readingClasses.delete(root);
-        applyAppearance(root);
-        delete root.dataset.resumeDensity;
-        for (const { key } of MARGINS) root.style.removeProperty(`--resume-margin-${key}`);
-        root.style.removeProperty("--resume-paper-width");
-        root.style.removeProperty("--resume-paper-height");
-        root.style.removeProperty("--text-size");
-        root.style.removeProperty("--line-height");
-        this.styles.apply(root);
+      }
+      clearReadingStyle(root) {
+        const previous = this.readingStyles.get(root);
+        if (!previous) return;
+        for (const name of Object.keys(previous)) root.removeAttribute(name);
+        for (const node of root.querySelectorAll("h3.resume-entry-heading, .resume-layout-icon")) {
+          this.undoMarkup.get(node)?.();
+          this.undoMarkup.delete(node);
+        }
+        for (const list of root.querySelectorAll(".resume-section-tags")) list.classList.remove("resume-section-tags");
+        this.readingStyles.delete(root);
       }
       styleNativePrint(root, file) {
         if (root.dataset.resumeAtelierPrint) return;
@@ -2291,12 +2574,42 @@ var require_layout_panel = __commonJS({
         guide.createSpan({ text: this.t("showMarginGuides") });
         this.resetButton = fineTune.createEl("button", { cls: "resume-layout-reset", text: this.t("resetFineTuning") });
         this.resetButton.addEventListener("click", () => this.resetLayout());
+        this.mountLayoutActions(layout);
+      }
+      mountLayoutActions(layout) {
         this.layoutActions = layout.createDiv({ cls: "resume-layout-save" });
-        this.applyTemplateButton = this.layoutActions.createEl("button", { text: this.t("applyLayout") });
+        this.applyTemplateButton = this.layoutActions.createEl("button", { cls: "mod-cta", text: this.t("applyLayout") });
         this.applyTemplateButton.addEventListener("click", () => void this.saveNoteLayout());
         this.layoutHint = this.layoutActions.createDiv({ cls: "resume-layout-hint", attr: { role: "status" } });
+        this.noteLayoutToggleRow = this.layoutActions.createEl("label", { cls: "resume-layout-toggle resume-layout-note-toggle" });
+        this.noteLayoutToggle = this.noteLayoutToggleRow.createEl("input", { type: "checkbox" });
+        this.noteLayoutToggleRow.createSpan({ text: this.t("showNoteLayout") });
+        this.noteLayoutToggleHint = this.layoutActions.createDiv({
+          cls: "resume-layout-hint resume-layout-note-toggle-hint",
+          text: this.t("showNoteLayoutHelp")
+        });
+        this.noteLayoutToggle.addEventListener("change", () => this.toggleNoteLayout());
         this.undoLayoutButton = this.layoutActions.createEl("button", { text: this.t("undo"), attr: { "aria-label": this.t("undoLayout") } });
         this.undoLayoutButton.addEventListener("click", () => this.undoLayoutChange());
+      }
+      async toggleNoteLayout() {
+        const resume = this.view.selected;
+        if (!resume || resume.protected || this.noteLayoutToggleRow.hidden || this.togglingNoteLayout) return;
+        const next = this.noteLayoutToggle.checked;
+        this.togglingNoteLayout = true;
+        this.noteLayoutToggle.disabled = true;
+        try {
+          await this.view.plugin.setNoteLayoutEnabled(resume.file, next);
+          if (this.view.selected?.file === resume.file) {
+            this.view.selected = { ...this.view.selected, noteLayoutEnabled: next, noteLayoutActive: next };
+            if (!this.view.selected.recognized) this.view.updateFileTitle();
+          }
+        } catch (error) {
+          new Notice2(error.message);
+        } finally {
+          this.togglingNoteLayout = false;
+          this.updateLayoutActions();
+        }
       }
       setAppearance(values, save = true) {
         this.resetUndo.delete(this.view.selected.file);
@@ -2404,17 +2717,24 @@ var require_layout_panel = __commonJS({
         try {
           await this.view.plugin.files.writeNoteLayout(resume.file, noteLayoutKey(resume), layout);
           if (this.view.selected?.file === resume.file) {
-            this.view.selected = { ...this.view.selected, ...properties, stored: true, recognized: true };
+            const noteLayoutActive = this.view.selected.noteLayoutEnabled !== false;
+            this.view.selected = { ...this.view.selected, ...properties, stored: true, recognized: true, noteLayoutActive };
             this.savedLayout = layout;
             this.layoutFeedback = this.t("saved");
             this.rememberDraft();
+            if (!resume.recognized) {
+              this.view.updateFileTitle();
+              this.view.editor.syncSourceControls();
+              this.view.sections.render();
+            }
             this.updateLayoutActions();
           }
           if (showNotice) new Notice2(this.t("layoutSaved"));
           return true;
         } catch (error) {
-          this.layoutFeedback = error.message || this.t("layoutSaveFailed");
-          if (showNotice) new Notice2(this.layoutFeedback);
+          const message = error.message || this.t("layoutSaveFailed");
+          if (this.view.selected?.file === resume.file) this.layoutFeedback = message;
+          if (showNotice || !resume.recognized) new Notice2(message);
           return false;
         } finally {
           this.layoutWrite = null;
@@ -2533,12 +2853,16 @@ var require_layout_panel = __commonJS({
       }
       updateLayoutActions() {
         if (!this.layoutActions || !this.view.selected) return;
-        const { protected: readOnly, recognized, file } = this.view.selected;
+        const { protected: readOnly, recognized, file, noteLayoutActive, noteLayoutEnabled } = this.view.selected;
         this.applyTemplateButton.hidden = readOnly || recognized;
-        this.applyTemplateButton.disabled = this.applyingLayout;
+        this.applyTemplateButton.disabled = !!this.applyingLayout;
+        const showToggle = !readOnly && (recognized || noteLayoutEnabled === true);
+        this.noteLayoutToggleRow.hidden = this.noteLayoutToggleHint.hidden = !showToggle;
+        this.noteLayoutToggle.checked = !!noteLayoutActive;
+        this.noteLayoutToggle.disabled = !!this.togglingNoteLayout;
         this.undoLayoutButton.hidden = !this.layoutUndo.get(file)?.length;
         this.undoLayoutButton.disabled = !!this.undoingBody;
-        const hint = readOnly ? this.t("localPreviewHelp") : this.applyingLayout || this.queuedLayout ? this.t("layoutSaving") : !recognized ? this.t("previewOnly") : this.layoutFeedback || "";
+        const hint = readOnly ? this.t("localPreviewHelp") : this.applyingLayout || this.queuedLayout ? this.t("layoutSaving") : !recognized ? this.t(noteLayoutEnabled === false ? "previewLayoutOff" : "previewOnly") : this.layoutFeedback || "";
         this.layoutHint.setText(hint);
       }
       update() {
@@ -2614,7 +2938,7 @@ var require_layout_panel = __commonJS({
           new Notice2(this.t("fitUndone"));
           return;
         }
-        if (!this.view.preview.pageMetrics().overflow || this.view.preview.visiblePageBreaks()) return;
+        if (!this.view.preview.pageMetrics().overflow || this.view.preview.visiblePageBreaks().length) return;
         const before = { ...this.current };
         const language = classes.includes("lapis-cv-zh") ? "zh" : "en";
         const lineHeightFloor = language === "zh" ? 1.32 : 1.24;
@@ -2706,7 +3030,7 @@ var require_layout_panel = __commonJS({
           const index = history.indexOf(step);
           if (index >= 0) history.splice(index, 1);
           if (this.view.selected?.file === file) await this.view.show(file);
-          new Notice2(this.t("sectionChangeUndone"));
+          new Notice2(this.t("bodyChangeUndone"));
         } catch (error) {
           if (error.code === "CONFLICT") {
             const index = history.indexOf(step);
@@ -2802,6 +3126,8 @@ var require_pagination = __commonJS({
             const next = rect && pages[columnOf(rect) + 1];
             if (next) {
               next.manual = true;
+              next.hrElement = original;
+              next.embedded = !!original.closest(".internal-embed");
               next.offset = Math.max(0, (original.getBoundingClientRect().bottom - top) / zoom);
             }
             continue;
@@ -2847,6 +3173,159 @@ var require_pagination = __commonJS({
   }
 });
 
+// src/resume/page-breaks.js
+var require_page_breaks = __commonJS({
+  "src/resume/page-breaks.js"(exports2, module2) {
+    var { scanBody, splitSectionBody, sectionTitle, sectionRuleIssues } = require_structure();
+    var { ruleFor } = require_section_layout();
+    var { entryParts } = require_entry();
+    var THEMATIC_BREAK = /^ {0,3}(?:(-)(?:[ \t]*-){2,}|(\*)(?:[ \t]*\*){2,}|(_)(?:[ \t]*_){2,})[ \t]*$/;
+    var QUOTE = /^ {0,3}>/;
+    function scan(body) {
+      let offset = 0;
+      const lines = body.split("\n").map((text) => {
+        const start = offset;
+        offset += text.length + 1;
+        const raw = text.replace(/\r$/, "");
+        return { raw, start, end: start + raw.length, blank: !raw.trim() };
+      });
+      const breaks = [];
+      let block;
+      scanBody(body, (raw, start, line, heading) => {
+        if (heading) lines[line].heading = heading;
+        if (!THEMATIC_BREAK.test(raw)) return;
+        const prev = lines[line - 1];
+        if (/^ {0,3}-{3,}[ \t]*$/.test(raw) && prev && !prev.blank && !prev.isBreak && !prev.block && !/^ {0,3}#{1,6}(?:[ \t]|$)/.test(prev.raw) && !QUOTE.test(prev.raw)) {
+          lines[line].setext = true;
+          return;
+        }
+        lines[line].isBreak = true;
+        breaks.push({ line, start, end: start + raw.length, raw });
+      }, (line, kind, closed, prefix) => {
+        if (!block) block = { kind };
+        lines[line].block = block;
+        if (prefix) lines[line].prefix = prefix;
+        if (closed) {
+          block.last = line;
+          block = null;
+        }
+      });
+      if (block) lines.at(-1).block = block;
+      return { lines, breaks };
+    }
+    function findPageBreaks(body) {
+      return scan(body).breaks;
+    }
+    function cleanText(raw, limit) {
+      const text = raw.replace(/^\s*(?:[-+*]|\d+[.)])\s+(?:\[[ xX]\]\s+)?/, "").replace(/<!--.*?-->/g, "").replace(/!?\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g, "$1").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/(\*\*|__|~~|`)(.+?)\1/g, "$2").trim();
+      const chars = Array.from(text);
+      return chars.length > limit ? chars.slice(0, limit).join("") + "\u2026" : text;
+    }
+    function summaryAfter(lines, line) {
+      for (let i = line + 1; i < lines.length; i++) {
+        const { raw, blank, block, prefix, heading, isBreak } = lines[i];
+        if (blank || block?.kind === "comment" && !prefix) continue;
+        if (isBreak) return { kind: "consecutive" };
+        if (heading?.[1] === "##") return { kind: "section", text: sectionTitle(heading[2]) };
+        if (heading) {
+          const label = sectionTitle(heading[2]);
+          const pipe = entryParts(label)?.pipe ?? -1;
+          return { kind: "entry", text: cleanText(pipe < 0 ? label : label.slice(0, pipe), 16) };
+        }
+        return { kind: "text", text: cleanText(prefix ?? raw, 14) };
+      }
+      return { kind: "trailing" };
+    }
+    function pageBreakSummary(body, breakLine) {
+      return summaryAfter(scan(body).lines, breakLine);
+    }
+    function sectionsWithVisibility(body, rules, duplicates) {
+      const { sections } = splitSectionBody(body);
+      duplicates ??= new Set(sectionRuleIssues(sections, {}).duplicate);
+      return sections.map(({ title, startLine, endLine }) => ({
+        title,
+        startLine,
+        endLine,
+        hidden: !duplicates.has(title) && ruleFor(rules, title).hidden === true
+      }));
+    }
+    function visibleSourcePageBreaks(body, sectionRules = {}, duplicateSections) {
+      const { lines, breaks } = scan(body);
+      const sections = sectionsWithVisibility(body, sectionRules, duplicateSections);
+      for (const [index, { startLine, endLine, hidden }] of sections.entries()) {
+        if (!hidden) continue;
+        let end = endLine;
+        if (index < sections.length - 1) {
+          while (end > startLine && (lines[end - 1].blank || lines[end - 1].isBreak)) end--;
+        }
+        for (let i = startLine; i < end; i++) lines[i].hidden = true;
+      }
+      return breaks.filter((item) => !lines[item.line].hidden).map((item) => ({ ...item, summary: summaryAfter(lines, item.line) }));
+    }
+    function previousLine(lines, before) {
+      let i = before - 1;
+      while (lines[i]?.blank) i--;
+      return lines[i];
+    }
+    function patch(start, end, text) {
+      const cursor = start + text.length;
+      return { start, end, text, selectionStart: cursor, selectionEnd: cursor };
+    }
+    function gapPatch(body, lines, at, remove = false) {
+      const left = previousLine(lines, at);
+      let i = remove ? at + 1 : at;
+      while (lines[i]?.blank) i++;
+      const right = lines[i];
+      const eol = body.includes("\r\n") ? "\r\n" : "\n";
+      if (remove) {
+        const text = !left ? "" : right ? eol + eol : body.endsWith("\n") ? eol : "";
+        return patch(left?.end ?? 0, right?.start ?? body.length, text);
+      }
+      if (!left) return { blocked: "atStart" };
+      if (left.isBreak || right?.isBreak) return { blocked: "duplicate" };
+      return patch(left.end, right?.start ?? body.length, eol + eol + "---" + eol + eol);
+    }
+    function insertSectionPageBreakPatch(body, sectionStartLine) {
+      if (sectionStartLine <= 0) return { blocked: "atStart" };
+      const { lines } = scan(body);
+      if (lines[sectionStartLine]?.heading?.[1] !== "##") return { blocked: "stale" };
+      return gapPatch(body, lines, sectionStartLine);
+    }
+    function insertCursorPageBreakPatch(body, cursorOffset) {
+      const before = body.slice(0, cursorOffset);
+      if (!before.trim()) return { blocked: "atStart" };
+      const { lines } = scan(body);
+      const index = before.split("\n").length - 1;
+      const { block, raw, start } = lines[index];
+      let at = index;
+      if (block) {
+        if (block.last === void 0) return { blocked: "unclosed" };
+        at = block.last + 1;
+      } else if (QUOTE.test(raw)) {
+        while (lines[at] && QUOTE.test(lines[at].raw)) at++;
+      } else if (body.slice(start, cursorOffset).trim()) {
+        at++;
+      }
+      if (lines[at]?.setext) at++;
+      return gapPatch(body, lines, at);
+    }
+    function removePageBreakPatch(body, pageBreak) {
+      const { lines, breaks } = scan(body);
+      const match = breaks.find((item) => item.start === pageBreak.start && item.end === pageBreak.end);
+      if (!match) return { blocked: "stale" };
+      return gapPatch(body, lines, match.line, true);
+    }
+    module2.exports = {
+      findPageBreaks,
+      visibleSourcePageBreaks,
+      insertSectionPageBreakPatch,
+      insertCursorPageBreakPatch,
+      removePageBreakPatch,
+      pageBreakSummary
+    };
+  }
+});
+
 // src/workbench/preview-pane.js
 var require_preview_pane = __commonJS({
   "src/workbench/preview-pane.js"(exports2, module2) {
@@ -2855,6 +3334,7 @@ var require_preview_pane = __commonJS({
     var { measurePageStarts, pageBreakCounts } = require_pagination();
     var { sourceParts, sourceText } = require_markdown();
     var { splitSectionBody } = require_structure();
+    var { visibleSourcePageBreaks } = require_page_breaks();
     var { SectionLayout } = require_section_layout();
     var { decorateResumeMarkup, locatePreviewBlocks } = require_rendered_markup();
     var PreviewPane = class {
@@ -2886,8 +3366,10 @@ var require_preview_pane = __commonJS({
         this.stage.addEventListener("click", (event) => {
           if (this.sectionLayout?.portrait?.contains(event.target)) {
             event.preventDefault();
-            if (this.view.editor.edit) this.view.editor.toolbar.openPhoto();
-            else {
+            if (this.view.editor.edit) {
+              this.view.editor.showSource();
+              this.view.editor.toolbar.openPhoto();
+            } else {
               this.view.toggleInspector(false);
               this.view.setPanel("layout");
               this.view.layout.fineTune.open = true;
@@ -2925,6 +3407,8 @@ var require_preview_pane = __commonJS({
         this.clearPreview();
       }
       clearPreview() {
+        this.clearPageHighlight();
+        this.pageBreaksModel = null;
         this.guides?.replaceChildren();
         if (this.rendered) {
           this.observer?.unobserve(this.rendered);
@@ -2976,7 +3460,6 @@ ${body}` : body, next, file.path, renderer);
           this.view.sourceMarkdown = markdown;
           this.renderedBody = sourceText(body);
           this.view.layout.updateContextControls();
-          this.view.sections.render();
           this.observer.observe(next);
           this.stage.scrollTop = scrollTop;
           swapped = true;
@@ -3009,8 +3492,7 @@ ${body}` : body, next, file.path, renderer);
       }
       setPageMeasurement(label, detail = "") {
         if (this.measurement.textContent !== label) this.measurement.setText(label);
-        if (this.pageStatus.title === detail) return;
-        this.pageStatus.title = detail;
+        this.pageStatus.title = detail || label;
         if (detail) this.measurement.setAttribute("aria-label", detail);
         else this.measurement.removeAttribute("aria-label");
       }
@@ -3027,21 +3509,63 @@ ${body}` : body, next, file.path, renderer);
         if (this.paper.style.zoom !== scale) this.paper.style.zoom = scale;
         if (!this.rendered || this.renderedFile !== this.view.selected.file) return;
         const { used, printable, overflow } = this.pageMetrics();
-        const breaks = this.visiblePageBreaks();
-        const starts = overflow || breaks ? measurePageStarts(this.rendered, this.view.layout.current, Number(scale)) : [{ offset: 0, manual: false }];
+        const rules = this.visiblePageBreaks();
+        const starts = overflow || rules.length ? measurePageStarts(this.rendered, this.view.layout.current, Number(scale)) : [{ offset: 0, manual: false }];
         const pages = starts.length;
         this.showPageGuides(starts, Number(scale));
         const usage = Math.min(100, Math.round(100 * used / printable));
+        const remaining = Math.max(0, Math.floor(printable - used));
         const { manual, automatic } = pageBreakCounts(starts);
         let label = this.t("onePage", { usage });
         if (automatic && manual) label = this.t("mixedPages", { pages });
         else if (automatic) label = this.t("overflowPages", { pages, excess: Math.max(0, Math.ceil(used - printable)) });
         else if (manual) label = this.t("estimatedPages", { pages });
-        const detail = pages > 1 ? this.pageGuideDetail(pages, manual, automatic) : this.t("onePageDetail", { usage, remaining: Math.max(0, Math.floor(printable - used)) });
+        const detail = pages > 1 ? this.pageGuideDetail(pages, manual, automatic) : this.t("onePageDetail", { usage, remaining });
         this.pageStatus.toggleClass("is-overflowing", automatic > 0);
         this.fill.style.setProperty("--page-usage", `${Math.min(100, used / printable * 100)}%`);
         this.setPageMeasurement(label, detail);
-        this.view.layout.syncFitButton(automatic > 0, manual);
+        this.view.layout.syncFitButton(automatic > 0, rules.length);
+        const previous = this.pageBreaksModel;
+        this.pageBreaksModel = this.pageBreakModel(starts, rules);
+        if (!previous || previous.starts.length !== starts.length || previous.external !== this.pageBreaksModel.external || previous.trailing?.sourceBreak.line !== this.pageBreaksModel.trailing?.sourceBreak.line || starts.some((item, i) => item.sourceBreak?.line !== previous.starts[i].sourceBreak?.line)) {
+          this.view.sections.render();
+        }
+      }
+      pageBreakModel(starts, rules) {
+        const body = this.renderedBody;
+        const sections = this.view.layout.current.sections;
+        const duplicates = this.sectionLayout?.duplicates;
+        const liveHrs = rules.filter((hr) => !hr.closest(".internal-embed"));
+        const sourceBreaks = liveHrs.length ? visibleSourcePageBreaks(body, sections, duplicates) : [];
+        const matches = /* @__PURE__ */ new Map();
+        if (liveHrs.length === sourceBreaks.length) {
+          liveHrs.forEach((hr, index) => matches.set(hr, sourceBreaks[index]));
+        }
+        for (const item of starts) {
+          if (item.manual) item.sourceBreak = item.embedded ? null : matches.get(item.hrElement) ?? null;
+        }
+        const last = liveHrs.at(-1);
+        const sourceBreak = matches.get(last);
+        const trailing = sourceBreak?.summary.kind === "trailing" && !starts.some((item) => item.hrElement === last) ? { manual: true, hrElement: last, sourceBreak } : null;
+        const external = liveHrs.length !== rules.length || matches.size !== rules.length;
+        return { file: this.renderedFile, body, starts, trailing, external };
+      }
+      scrollToPageBreak(index) {
+        const guide = index === null ? this.pageBreaksModel.trailing?.hrElement : this.guides.children[index];
+        if (!guide) return;
+        this.clearPageHighlight();
+        const stage = this.stage;
+        const top = stage.scrollTop + guide.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+        stage.scrollTo({ top: Math.max(0, top - stage.clientHeight / 3), behavior: "smooth" });
+        this.highlightedGuide = guide;
+        guide.classList.add("is-highlighted");
+        this.highlightTimer = stage.ownerDocument.defaultView.setTimeout(() => this.clearPageHighlight(), 1200);
+      }
+      clearPageHighlight() {
+        if (!this.highlightedGuide) return;
+        this.stage.ownerDocument.defaultView.clearTimeout(this.highlightTimer);
+        this.highlightedGuide.classList.remove("is-highlighted");
+        this.highlightedGuide = null;
       }
       pageGuideDetail(pages, manual, automatic) {
         if (manual && automatic) return this.t("pageGuideMixed", { pages, manual, automatic });
@@ -3056,7 +3580,12 @@ ${body}` : body, next, file.path, renderer);
         const inset = (this.rendered.getBoundingClientRect().top - this.paper.getBoundingClientRect().top) / zoom;
         starts.forEach((start, index) => {
           const guide = this.guides.children[index] ?? this.guides.createDiv({ cls: "resume-layout-page-guide" });
-          guide.style.top = index ? `${Math.max(0, inset + start.offset - 2)}px` : "0";
+          const rule = start.manual && !start.embedded && start.hrElement;
+          const style = rule && rule.ownerDocument.defaultView.getComputedStyle(rule);
+          const gap = !!style && Math.min(parseFloat(style.marginTop), parseFloat(style.marginBottom)) >= 16;
+          const top = gap ? (rule.getBoundingClientRect().top - this.paper.getBoundingClientRect().top) / zoom : inset + start.offset - 2;
+          guide.toggleClass("is-sheet-gap", gap);
+          guide.style.top = index ? `${Math.max(0, top)}px` : "0";
           guide.dataset.break = index ? start.manual ? "manual" : "automatic" : "first";
           guide.title = this.t(index ? start.manual ? "manualGuide" : "automaticGuide" : "previewLabel");
           const page = `${index + 1}/${starts.length}`;
@@ -3072,7 +3601,7 @@ ${body}` : body, next, file.path, renderer);
         return { used, printable, overflow: used - printable > 0.2 };
       }
       visiblePageBreaks() {
-        return [...this.rendered.querySelectorAll("hr")].filter((rule) => rule.getClientRects().length > 0).length;
+        return [...this.rendered.querySelectorAll("hr")].filter((rule) => rule.getClientRects().length > 0);
       }
     };
     module2.exports = { PreviewPane };
@@ -3490,6 +4019,7 @@ var require_source_editor = __commonJS({
   "src/workbench/source-editor.js"(exports2, module2) {
     var { Notice: Notice2, Scope } = require("obsidian");
     var { editableBody, withEditedBody } = require_markdown();
+    var { insertCursorPageBreakPatch } = require_page_breaks();
     var { changeSourceIndent, continueSourceList, toggleSourceBold, replaceSourceSelection } = require_formatting();
     var { copySourceText, runWithNotice: runWithNotice2 } = require_dom();
     var { SourceRecoveryModal, PhotoPicker } = require_modals();
@@ -3591,11 +4121,10 @@ var require_source_editor = __commonJS({
       async openEditor() {
         const resume = this.view.selected;
         if (!resume || this.view.editButton.disabled) return;
-        if (!resume.recognized && !resume.protected) {
-          this.view.toggleInspector(false);
-          this.view.setPanel("layout");
-          this.view.layout.applyTemplateButton.focus();
-          new Notice2(this.t("applyBeforeEdit"));
+        if (this.view.themeEditor.draft) {
+          this.view.themeEditor.draft.requestClose(() => {
+            if (this.view.selected?.file === resume.file) void this.openEditor();
+          });
           return;
         }
         this.view.editButton.disabled = true;
@@ -3605,17 +4134,22 @@ var require_source_editor = __commonJS({
               if (await this.endSourceEdit()) await this.view.show(this.view.file);
               return;
             }
+            if (!resume.recognized && !resume.protected) {
+              const saved2 = await this.view.layout.saveNoteLayout(false);
+              if (!saved2 || this.view.selected?.file !== resume.file || this.view.selected.protected) return;
+            }
             const file = resume.protected ? await this.view.plugin.files.copyForEditing(resume, { ...this.view.layout.current }) : resume.file;
             if (this.view.selected?.file !== resume.file) return;
             if (resume.protected) await this.view.bindFile(file);
             if (this.view.file !== file) return;
             const saved = await this.app.vault.read(file);
-            if (this.view.file !== file) return;
+            if (this.view.file !== file || this.view.selected?.file !== file || this.view.selected.protected) return;
             const text = editableBody(saved);
-            this.edit = { file, saved, text };
+            this.edit = { file, saved, text, previousPanel: this.view.panelMode };
             this.sourceField.value = text;
             this.setSourceStatus("saved");
             this.syncSourceControls();
+            this.showSource();
             this.sourceField.focus();
             const offset = Math.max(0, text.search(/\S/));
             this.sourceField.setSelectionRange(offset, offset);
@@ -3624,6 +4158,53 @@ var require_source_editor = __commonJS({
         } finally {
           this.view.editButton.disabled = false;
         }
+      }
+      showSource() {
+        if (this.edit && this.view.panelMode !== "source") this.view.setPanel("source");
+      }
+      insertPageBreak(edit) {
+        const field = this.sourceField;
+        if (this.edit !== edit || edit.conflicted || field.readOnly) return;
+        const offset = field.selectionDirection === "backward" ? field.selectionStart : field.selectionEnd;
+        const patch = insertCursorPageBreakPatch(edit.text, offset);
+        if (patch.blocked) {
+          this.showSource();
+          field.focus({ preventScroll: true });
+        }
+        return this.applyBodyPatch(patch, "pageBreakInserted", edit.text);
+      }
+      async applyBodyPatch(patch, noticeKey, expectedBody) {
+        const { selected: resume, sourceMarkdown, plugin, themeEditor } = this.view;
+        const { edit, sourceField: field } = this;
+        if (!resume?.recognized || resume.protected || themeEditor.draft || edit?.conflicted) return false;
+        const { file } = resume;
+        if (edit ? edit.file !== file || field.readOnly : sourceMarkdown == null) return false;
+        const current = plugin.catalog.resume(file);
+        if (!current || plugin.catalog.isProtected(current)) return false;
+        const before = edit ? edit.text : editableBody(sourceMarkdown);
+        if (expectedBody !== void 0 && before !== expectedBody || edit && field.value !== before) {
+          new Notice2(this.t("fileUpdated"));
+          return false;
+        }
+        if (patch.blocked) {
+          const key = { atStart: "pageBreakBlockedStart", duplicate: "pageBreakBlockedDuplicate", unclosed: "pageBreakBlockedUnclosed" };
+          new Notice2(this.t(key[patch.blocked] ?? "fileUpdated"));
+          return false;
+        }
+        const { start, end, text, selectionStart, selectionEnd, direction } = patch;
+        if (before.slice(start, end) === text) return false;
+        if (edit) {
+          this.showSource();
+          field.focus({ preventScroll: true });
+          replaceSourceSelection(field, start, end, text, selectionStart, selectionEnd, direction);
+        } else {
+          const after = before.slice(0, start) + text + before.slice(end);
+          await plugin.files.writeSourceBody(file, before, after);
+          this.view.layout.recordChange(file, { kind: "body", before, after });
+          if (this.view.selected?.file === file) await this.view.show(file);
+          if (noticeKey) new Notice2(this.t(noticeKey));
+        }
+        return true;
       }
       changePhoto(pick) {
         const { selected: resume, sourceMarkdown } = this.view;
@@ -3634,26 +4215,21 @@ var require_source_editor = __commonJS({
         const original = edit ? field.value : editableBody(sourceMarkdown);
         const selection = edit && [field.selectionStart, field.selectionEnd, field.selectionDirection];
         const apply = async (image) => {
-          if (this.view.selected?.file !== file || this.edit !== edit || this.view.plugin.catalog.isProtected(resume)) return;
-          if (edit && (field.readOnly || edit.conflicted || field.value !== original)) return;
+          if (this.view.selected?.file !== file || this.edit !== edit) return;
           const patch = avatarEdit(original, file.path, image?.path);
           if (!patch) return;
           const { start, end, text } = patch;
           if (edit) {
             const offset = (pos) => pos < start ? pos : Math.max(start + text.length, pos + text.length - (end - start));
             const nextSelection = [offset(selection[0]), offset(selection[1]), selection[2]];
-            field.focus({ preventScroll: true });
-            replaceSourceSelection(field, start, end, text, ...nextSelection);
+            const [selectionStart, selectionEnd, direction] = nextSelection;
+            if (!await this.applyBodyPatch({ ...patch, selectionStart, selectionEnd, direction }, null, original)) return;
             edit.lastPhotoChange = {
               before: { text: original, selection },
               after: { text: field.value, selection: nextSelection }
             };
           } else {
-            const after = original.slice(0, start) + text + original.slice(end);
-            if (after === original) return;
-            await this.view.plugin.files.writeSourceBody(file, original, after);
-            this.view.layout.recordChange(file, { kind: "body", before: original, after });
-            if (this.view.selected?.file === file) await this.view.show(file);
+            await this.applyBodyPatch(patch, null, original);
           }
         };
         const returnFocus = () => {
@@ -3665,14 +4241,15 @@ var require_source_editor = __commonJS({
       syncSourceControls() {
         const editing = !!this.edit;
         this.toolbar.syncAvailability();
-        this.sourcePane.hidden = !editing;
         this.view.body.toggleClass("is-source-editing", editing);
-        this.view.editButton.setText(editing ? this.t("doneEditing") : this.view.selected?.protected ? this.t("copyAndEdit") : this.t("editSource"));
-        this.view.editButton.title = editing ? this.t("doneEditingHelp") : this.view.selected?.protected ? this.t("copyAndEditHelp") : this.t("editSourceHelp");
+        const action = editing ? "doneEditing" : this.view.selected?.protected ? "copyAndEdit" : this.view.selected?.recognized ? "editSource" : "saveAndEdit";
+        this.view.editButton.setText(this.t(action));
+        this.view.editButton.title = this.t(action + "Help");
         this.view.inspectorButton.hidden = editing || !this.view.selected;
         this.view.toggleInspector(!!this.view.inspectorCollapsed);
       }
       setSourceStatus(status, state = "", detail) {
+        if (this.edit && (state || this.view.contentTab?.disabled)) this.view.setPanel("source");
         const label = this.t(state === "conflict" ? "sourceSaveConflict" : status);
         const message = detail || (state === "conflict" ? this.t(status) : label);
         this.sourceStatus.setText(label);
@@ -3832,6 +4409,7 @@ var require_source_editor = __commonJS({
         this.highlightedBlock?.classList.remove("resume-layout-current-block");
         this.highlightedBlock = null;
         this.syncSourceControls();
+        this.view.setPanel(this.view.panelMode === "content" ? "content" : edit.previousPanel ?? "layout");
       }
       queueCursorFollow() {
         const field = this.sourceField;
@@ -3875,6 +4453,13 @@ var require_source_editor = __commonJS({
             new Notice2(this.t(help));
             return;
           }
+          if (!selected.recognized) {
+            this.view.toggleInspector(false);
+            this.view.setPanel("layout");
+            this.view.layout.applyTemplateButton.focus();
+            new Notice2(this.t("previewDoubleClickHint"));
+            return;
+          }
           await this.openEditor();
         }
         const edit = this.edit;
@@ -3882,13 +4467,18 @@ var require_source_editor = __commonJS({
         event.preventDefault();
         const lines = body.split("\n");
         const start = lines.slice(0, line).reduce((length, text) => length + text.length + 1, 0);
-        const field = this.sourceField;
-        field.focus({ preventScroll: true });
-        field.setSelectionRange(start, start + lines[line].length);
-        this.scrollSourceTo(start);
+        this.locateSourceRange(start, start + lines[line].length);
         this.highlightedBlock?.classList.remove("resume-layout-current-block");
         this.highlightedBlock = this.previewBlocks?.find((block) => block.line === location.line)?.element;
         this.highlightedBlock?.classList.add("resume-layout-current-block");
+      }
+      locateSourceRange(start, end) {
+        this.showSource();
+        const field = this.sourceField;
+        field.focus({ preventScroll: true });
+        field.setSelectionRange(start, end);
+        this.scrollSourceTo(start);
+        this.cancelCursorFollow();
       }
       scrollSourceTo(offset) {
         const field = this.sourceField;
@@ -3932,6 +4522,455 @@ var require_source_editor = __commonJS({
   }
 });
 
+// src/resume/section-pages.js
+var require_section_pages = __commonJS({
+  "src/resume/section-pages.js"(exports2, module2) {
+    var { splitSectionBody, sectionRuleIssues } = require_structure();
+    var { ruleFor } = require_section_layout();
+    var { visibleSourcePageBreaks } = require_page_breaks();
+    function sectionPages(body, rules = {}) {
+      const { intro, sections } = splitSectionBody(body);
+      const duplicates = new Set(sectionRuleIssues(sections, {}).duplicate);
+      const breaks = visibleSourcePageBreaks(body, rules, duplicates);
+      const pages = [{ items: [] }];
+      const parts = [];
+      let offset = 0;
+      let cursor = 0;
+      function part(markdown) {
+        const gap = markdown.match(/(?:\r?\n[ \t]*)+$/)?.[0] ?? "";
+        const block = { text: markdown.slice(0, markdown.length - gap.length), gap, order: parts.length };
+        parts.push(block);
+        return block;
+      }
+      function append(markdown, section, index) {
+        const end = offset + markdown.length;
+        const first = cursor;
+        while (breaks[cursor]?.start < end) cursor++;
+        let cut = end;
+        let boundary = cursor;
+        while (boundary > first && !body.slice(breaks[boundary - 1].end, cut).trim()) {
+          cut = breaks[--boundary].start;
+        }
+        const block = part(body.slice(offset, cut));
+        if (section) {
+          const { title } = section;
+          const hidden = !duplicates.has(title) && ruleFor(rules, title).hidden === true;
+          pages.at(-1).items.push({ index, title, hidden, block });
+        }
+        for (let i = boundary; i < cursor; i++) {
+          const endOfRule = i + 1 < cursor ? breaks[i + 1].start : end;
+          const separator = part(body.slice(breaks[i].start, endOfRule));
+          pages.push({ items: [], separator, sourceBreak: breaks[i] });
+        }
+        offset = end;
+      }
+      append(intro);
+      sections.forEach((section, index) => append(section.markdown, section, index));
+      for (const page of pages) page.canSplit = page.items.filter((item) => !item.hidden).length > 1;
+      return { body, pages, parts, rules, breaks };
+    }
+    function pageParts(pages, intro) {
+      const result = [intro];
+      for (const page of pages) {
+        if (page.separator) result.push(page.separator);
+        for (const item of page.items) result.push(item.block);
+      }
+      return result;
+    }
+    function serialize(plan, pages, moving) {
+      const { body, parts } = plan;
+      const eol = body.includes("\r\n") ? "\r\n" : "\n";
+      let after = "";
+      let caret;
+      const next = pageParts(pages, parts[0]);
+      for (const [index, part] of next.entries()) {
+        if (part === moving.block) caret = after.length;
+        after += part.text;
+        if (index === next.length - 1) after += parts.at(-1).gap;
+        else if (index === 0 && !part.text.trim() || next[index + 1].order === part.order + 1) after += part.gap;
+        else after += eol + eol;
+      }
+      if (after === body) return null;
+      const check = sectionPages(after, plan.rules);
+      const intact = check.pages.length === pages.length && pages.every((page, i) => page.items.length === check.pages[i].items.length && page.items.every((item, j) => item.block.text === check.pages[i].items[j].block.text));
+      if (!intact) return { blocked: "structure" };
+      let start = 0;
+      while (start < body.length && body[start] === after[start]) start++;
+      start = start ? body.lastIndexOf("\n", start - 1) + 1 : 0;
+      let suffix = 0;
+      while (suffix < Math.min(body.length, after.length) - start && body.at(-1 - suffix) === after.at(-1 - suffix)) suffix++;
+      while (suffix && body[body.length - suffix - 1] !== "\n") suffix--;
+      return {
+        start,
+        end: body.length - suffix,
+        text: after.slice(start, after.length - suffix),
+        selectionStart: caret,
+        selectionEnd: caret,
+        sectionIndex: pages.flatMap((page) => page.items).indexOf(moving)
+      };
+    }
+    function moveSectionPatch(plan, index, destination, slot) {
+      const pages = plan.pages.map((page) => ({ ...page, items: [...page.items] }));
+      const from = pages.findIndex((page) => page.items.some((item) => item.index === index));
+      if (from < 0 || !Number.isInteger(destination) || destination < 0 || destination > pages.length) return null;
+      if (destination === pages.length) {
+        if (!pages.at(-1).items.length || !pages[from].canSplit) return null;
+        pages.push({ items: [], separator: { text: "---" } });
+      }
+      const origin = pages[from].items;
+      const target = pages[destination].items;
+      const position = origin.findIndex((item) => item.index === index);
+      slot ??= target.length;
+      if (!Number.isInteger(slot) || slot < 0 || slot > target.length) return null;
+      if (origin === target && position < slot) slot--;
+      if (origin === target && position === slot) return null;
+      const [moving] = origin.splice(position, 1);
+      if (moving.hidden && !target.some((item) => !item.hidden)) return null;
+      if (origin !== target && !target.length && !origin.some((item) => !item.hidden) && destination === from + 1) return null;
+      target.splice(slot, 0, moving);
+      if (origin !== target && (!origin.length || !moving.hidden && !origin.some((item) => !item.hidden))) {
+        pages.splice(from, 1);
+        if (from) pages[from - 1].items.push(...origin);
+        else {
+          pages[0].items.unshift(...origin);
+          delete pages[0].separator;
+        }
+      }
+      return serialize(plan, pages, moving);
+    }
+    module2.exports = { sectionPages, moveSectionPatch };
+  }
+});
+
+// src/workbench/section-drag.js
+var require_section_drag = __commonJS({
+  "src/workbench/section-drag.js"(exports2, module2) {
+    function enableSectionDrag(list, rows, targets, move) {
+      const doc = list.ownerDocument;
+      const win = doc.defaultView;
+      const scroll = list.closest(".resume-layout-inspector");
+      let gesture;
+      let indicator;
+      let frame;
+      let suppressClick = false;
+      function targetAt(x, y) {
+        const element = doc.elementFromPoint(x, y);
+        const row = element?.closest(".resume-layout-section-row");
+        if (row === gesture.row) return null;
+        if (rows.has(row)) {
+          if (!targets.has(row.closest(".resume-layout-section-page"))) return null;
+          const { top, height } = row.getBoundingClientRect();
+          const { page: page2, slot } = rows.get(row);
+          const after = y >= top + height / 2;
+          return { node: row, cls: after ? "is-drop-after" : "is-drop-before", page: page2, slot: slot + Number(after) };
+        }
+        const card = element?.closest(".resume-layout-section-page, .resume-layout-add-page");
+        if (!targets.has(card)) return null;
+        const page = targets.get(card);
+        for (const [node, item] of rows) {
+          if (item.page === page && node.getBoundingClientRect().top > y) {
+            return { node, cls: "is-drop-before", page, slot: item.slot };
+          }
+        }
+        return { node: card, cls: "is-drop-page", page };
+      }
+      function mark(target) {
+        if (target?.node === indicator?.node && target?.cls === indicator?.cls) return;
+        indicator?.node.toggleClass(indicator.cls, false);
+        indicator = target;
+        indicator?.node.toggleClass(indicator.cls, true);
+      }
+      function track() {
+        if (!list.isConnected) return clear();
+        const { x, y, ghost } = gesture;
+        const bounds = list.getBoundingClientRect();
+        ghost.style.top = Math.max(0, Math.min(y - bounds.top - 14, bounds.height - ghost.offsetHeight)) + "px";
+        mark(targetAt(x, y));
+        if (!scroll || x < bounds.left || x > bounds.right) return;
+        const { top, bottom } = scroll.getBoundingClientRect();
+        const speed = y < top + 32 ? -8 : y > bottom - 32 ? 8 : 0;
+        if (!speed || frame !== void 0) return;
+        frame = win.requestAnimationFrame(() => {
+          frame = void 0;
+          const prior = scroll.scrollTop;
+          scroll.scrollTop += speed;
+          if (scroll.scrollTop !== prior) track();
+        });
+      }
+      function clear() {
+        if (!gesture) return;
+        if (frame !== void 0) win.cancelAnimationFrame(frame);
+        frame = void 0;
+        gesture.row.toggleClass("is-dragging", false);
+        gesture.ghost?.remove();
+        gesture = null;
+        mark(null);
+        doc.removeEventListener("keydown", escape, true);
+      }
+      function escape(event) {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        suppressClick = true;
+        clear();
+      }
+      list.addEventListener("pointerdown", (event) => {
+        suppressClick = false;
+        const row = event.target.closest(".resume-layout-section-row");
+        if (event.button !== 0 || event.isPrimary === false || !rows.has(row) || event.target.closest("button:not(.resume-layout-section-label)")) return;
+        clear();
+        gesture = { row, id: event.pointerId, startX: event.clientX, startY: event.clientY };
+        event.target.setPointerCapture(event.pointerId);
+        doc.addEventListener("keydown", escape, true);
+      });
+      list.addEventListener("pointermove", (event) => {
+        if (gesture?.id !== event.pointerId) return;
+        const { row, startX, startY } = gesture;
+        if (!gesture.ghost) {
+          if (Math.hypot(event.clientX - startX, event.clientY - startY) < 5) return;
+          row.toggleClass("is-dragging", true);
+          gesture.ghost = list.createDiv({ cls: "resume-layout-drag-title", text: rows.get(row).title });
+          suppressClick = true;
+        }
+        gesture.x = event.clientX;
+        gesture.y = event.clientY;
+        track();
+      });
+      list.addEventListener("pointerup", (event) => {
+        if (gesture?.id !== event.pointerId) return;
+        const { index } = rows.get(gesture.row);
+        const target = gesture.ghost && targetAt(event.clientX, event.clientY);
+        clear();
+        if (target) return move(index, target.page, target.slot);
+      });
+      list.addEventListener("click", (event) => {
+        if (!suppressClick || !event.detail) return;
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
+      list.addEventListener("pointercancel", clear);
+      list.addEventListener("lostpointercapture", clear);
+      return clear;
+    }
+    module2.exports = { enableSectionDrag };
+  }
+});
+
+// src/workbench/page-organizer.js
+var require_page_organizer = __commonJS({
+  "src/workbench/page-organizer.js"(exports2, module2) {
+    var { Notice: Notice2, setIcon } = require("obsidian");
+    var { sectionPages, moveSectionPatch } = require_section_pages();
+    var { removePageBreakPatch } = require_page_breaks();
+    var { enableSectionDrag } = require_section_drag();
+    var { runWithNotice: runWithNotice2 } = require_dom();
+    var PageOrganizer = class {
+      constructor(view, body) {
+        this.view = view;
+        this.t = view.t;
+        this.file = view.selected.file;
+        this.edit = view.editor.edit;
+        this.plan = sectionPages(body, view.layout.current.sections);
+        const model = view.preview.pageBreaksModel;
+        const numbers = this.numbers = /* @__PURE__ */ new Map();
+        model?.starts.forEach((item, i) => {
+          if (item.sourceBreak) numbers.set(item.sourceBreak.line, i + 1);
+        });
+        if (model?.trailing) numbers.set(model.trailing.sourceBreak.line, model.starts.length + 1);
+        const current = model?.file === this.file && model.body === body;
+        this.aligned = current && !model.external && this.plan.breaks.every((rule) => numbers.has(rule.line));
+        this.canWrite = current && view.selected.recognized && !view.selected.protected && !view.themeEditor.draft && (!this.edit || !this.edit.conflicted && !view.editor.sourceField.readOnly && this.edit.text === body);
+        this.editable = this.aligned && this.canWrite;
+        const { pages } = this.plan;
+        this.canAdd = this.editable && pages.at(-1).items.length > 0 && pages.some((page) => page.canSplit);
+        this.pageLabels = pages.map((page, i) => {
+          const first = i ? numbers.get(page.sourceBreak.line) : 1;
+          if (first > model?.starts.length) return this.t("trailingPage");
+          const last = i + 1 < pages.length ? numbers.get(pages[i + 1].sourceBreak.line) - 1 : model?.starts.length;
+          return last > first ? this.t("sectionPageRange", { first, last }) : this.t("sectionPage", { page: first });
+        });
+        this.nextLabel = model?.starts.length === pages.length ? this.t("sectionPage", { page: pages.length + 1 }) : this.t("newPage");
+      }
+      async apply(patch, notice, sourceBreak) {
+        const { view, file, edit, plan } = this;
+        if (!patch || !this.canWrite) return;
+        const current = view.preview.pageBreaksModel;
+        if (view.selected?.file !== file || view.editor.edit !== edit || current?.file !== file || current.body !== plan.body || view.preview.renderedBody !== plan.body) {
+          throw new Error(this.t("noteChanged"));
+        }
+        const aligned = sourceBreak ? current.starts.some((item) => item.sourceBreak?.line === sourceBreak.line) || current.trailing?.sourceBreak.line === sourceBreak.line : !current.external && this.aligned;
+        if (!aligned || view.layout.current.sections !== plan.rules) throw new Error(this.t("sectionsChanged"));
+        if (patch.blocked) throw new Error(this.t("sectionStructureChanged"));
+        if (!await view.editor.applyBodyPatch(patch, notice, plan.body) || view.selected?.file !== file) return;
+        if (edit) view.editor.scrollSourceTo(patch.selectionStart);
+        else if (patch.sectionIndex !== void 0) view.sections.jumpToSection(patch.sectionIndex);
+      }
+      move(index, page, slot) {
+        return runWithNotice2(() => {
+          const patch = moveSectionPatch(this.plan, index, page, slot);
+          if (!patch && page === this.plan.pages.length) {
+            const hidden = this.plan.pages.some((group) => group.items.some((item) => item.index === index && item.hidden));
+            new Notice2(this.t(hidden ? "showBeforeMove" : "sectionAlreadySeparate"));
+          }
+          return this.apply(patch, "sectionMoved");
+        });
+      }
+      mount(parent, { tools, pending = false } = {}) {
+        this.tools = tools;
+        this.list = parent.createDiv({ cls: "resume-layout-section-list" });
+        this.list.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && this.pending) {
+            event.preventDefault();
+            this.cancelPage();
+          }
+        });
+        this.render(pending && this.canAdd);
+      }
+      cancelPage() {
+        this.render(false);
+        this.addButton.focus({ preventScroll: true });
+      }
+      renderHeader(card, label, index, source) {
+        const { view, t, plan } = this;
+        const heading = card.createDiv({ cls: "resume-layout-section-page-header" });
+        if (index === 0 || this.pending) {
+          heading.createEl("strong", { text: label });
+          return;
+        }
+        const locate = heading.createEl("button", {
+          text: label,
+          cls: "resume-layout-page-number",
+          attr: { type: "button", title: t("locateBreak") }
+        });
+        locate.addEventListener("click", () => {
+          if (view.selected?.file !== this.file || view.preview.renderedBody !== plan.body) return;
+          view.preview.scrollToPageBreak(index);
+          const { edit, sourceField } = view.editor;
+          if (source && edit && edit === this.edit && !edit.conflicted && !sourceField.readOnly && sourceField.value === plan.body) {
+            view.editor.locateSourceRange(source.start, source.end);
+          }
+        });
+        if (!source || !this.canWrite) return;
+        const merge = heading.createEl("button", { text: t("mergePage"), attr: { type: "button" } });
+        merge.addEventListener("click", () => runWithNotice2(() => this.apply(removePageBreakPatch(plan.body, source), "pageBreakRemoved", source)));
+      }
+      // A break inside an entry has no section card of its own. Show its next
+      // line so it can still be found and merged, even in a note without headings.
+      renderOtherBreaks(cards) {
+        const { t, plan, view } = this;
+        const model = view.preview.pageBreaksModel;
+        if (model?.file !== this.file || model.body !== plan.body) return;
+        let group = cards.get(0) ?? this.list;
+        const render = ({ sourceBreak: source }, index) => {
+          if (cards.has(index)) {
+            group = cards.get(index);
+            return;
+          }
+          const card = group.createDiv({ cls: "resume-layout-inline-break" });
+          const label = index === null ? t("trailingPage") : t("sectionPage", { page: index + 1 });
+          this.renderHeader(card, label, index, source);
+          const summary = source?.summary;
+          const text = !summary ? t("pageBreakExternalHelp") : summary.kind === "trailing" ? t("pageBreakTrailing") : summary.kind === "consecutive" ? t("pageBreakConsecutive") : t("pageBreakStartsAt", summary);
+          card.createDiv({ cls: "resume-layout-hint", text });
+        };
+        model.starts.forEach((item, index) => {
+          if (item.manual) render(item, index);
+        });
+        if (model.trailing) render(model.trailing, null);
+      }
+      render(pending) {
+        this.stopDrag?.();
+        const { list, plan, t } = this;
+        const { pages } = plan;
+        this.pending = pending;
+        list.empty();
+        list.toggleClass("is-adding-page", pending);
+        const cards = /* @__PURE__ */ new Map();
+        const targets = /* @__PURE__ */ new Map();
+        const rows = /* @__PURE__ */ new Map();
+        const grouped = this.aligned && pages.some((page) => page.items.length);
+        for (const [index, page] of pages.entries()) {
+          const card = grouped ? list.createDiv({ cls: "resume-layout-section-page" }) : list;
+          if (grouped) {
+            const trailing = page.sourceBreak && page.sourceBreak.line === this.view.preview.pageBreaksModel.trailing?.sourceBreak.line;
+            const guide = index === 0 ? 0 : trailing ? null : this.numbers.get(page.sourceBreak.line) - 1;
+            cards.set(guide, card);
+            this.renderHeader(card, this.pageLabels[index], guide, page.sourceBreak);
+            if (!pending) targets.set(card, index);
+            if (!page.items.length && this.editable && !pending) {
+              card.createDiv({ cls: "resume-layout-page-drop-hint", text: t(trailing ? "fillTrailingPage" : "dropSectionHere") });
+            }
+          }
+          for (const [slot, item] of page.items.entries()) {
+            if (pending && item.hidden) continue;
+            const { row, title, sortable } = this.renderRow(card, item, index, slot);
+            if (sortable) rows.set(row, { index: item.index, title, page: index, slot });
+          }
+        }
+        if (!pending) this.renderOtherBreaks(cards);
+        if (pending) {
+          const card = list.createDiv({ cls: "resume-layout-section-page is-new-page" });
+          const heading = card.createDiv({ cls: "resume-layout-section-page-header" });
+          heading.createEl("strong", { text: this.nextLabel });
+          const cancel = heading.createEl("button", { text: t("cancelNewSection"), attr: { type: "button" } });
+          cancel.addEventListener("click", () => this.cancelPage());
+          card.createDiv({ cls: "resume-layout-page-drop-hint", text: t("newPageDropHint"), attr: { role: "status" } });
+          targets.set(card, pages.length);
+          card.scrollIntoView({ block: "nearest" });
+          cancel.focus({ preventScroll: true });
+        } else if (this.canAdd) {
+          const add = this.addButton = list.createEl("button", {
+            text: t("addPage"),
+            cls: "resume-layout-add-page",
+            attr: { type: "button" }
+          });
+          setIcon(add.createSpan({ attr: { "aria-hidden": "true" } }), "plus");
+          add.addEventListener("click", () => this.render(true));
+          targets.set(add, pages.length);
+        }
+        if (rows.size) this.stopDrag = enableSectionDrag(list, rows, targets, (index, page, slot) => this.move(index, page, slot));
+      }
+      renderRow(card, item, page, slot) {
+        const { index, hidden } = item;
+        const { t, pending, editable, plan } = this;
+        const title = item.title || t("untitledSection");
+        const row = card.createDiv({ cls: "resume-layout-section-row" });
+        const separate = pending && !plan.pages[page].canSplit;
+        const sortable = editable && !separate && (plan.pages.length > 1 || plan.pages[0].items.length > 1);
+        if (sortable) {
+          row.toggleClass("is-sortable", true);
+          setIcon(row.createSpan({ cls: "resume-layout-section-grip", attr: { "aria-hidden": "true" } }), "grip-vertical");
+        }
+        const label = separate ? t("sectionAlreadySeparate") : pending ? t("selectForNewPage", { title }) : t("findSectionOnPage", { title });
+        const select = row.createEl("button", { text: title, cls: "resume-layout-section-label", attr: { type: "button", title: label } });
+        select.disabled = hidden || separate;
+        if (separate) row.createSpan({ cls: "resume-layout-hint", text: t("alreadyOnOwnPage") });
+        row.toggleClass("is-muted-section", hidden);
+        select.addEventListener("click", () => pending ? this.move(index, plan.pages.length) : this.view.sections.jumpToSection(index));
+        if (!pending) {
+          this.tools?.(row, item);
+          if (editable) this.arrows(row, title, index, page, slot);
+        }
+        return { row, title, sortable };
+      }
+      arrows(row, title, index, page, slot) {
+        const { pages } = this.plan;
+        for (const [delta, key, icon] of [[-1, "moveSectionUp", "arrow-up"], [1, "moveSectionDown", "arrow-down"]]) {
+          const local = !!pages[page].items[slot + delta];
+          const destination = local ? page : page + delta;
+          if (!pages[destination]) continue;
+          const gap = local ? delta < 0 ? slot - 1 : slot + 2 : delta < 0 ? pages[destination].items.length : 0;
+          const label = local ? this.t(key, { title }) : this.t("moveToPage", { title, page: this.pageLabels[destination] });
+          const button = row.createEl("button", { attr: { "aria-label": label, title: label, type: "button" } });
+          setIcon(button, icon);
+          button.addEventListener("click", () => this.move(index, destination, gap));
+        }
+      }
+    };
+    module2.exports = { PageOrganizer };
+  }
+});
+
 // src/workbench/sections-panel.js
 var require_sections_panel = __commonJS({
   "src/workbench/sections-panel.js"(exports2, module2) {
@@ -3939,29 +4978,45 @@ var require_sections_panel = __commonJS({
     var { editableBody, sourceParts, splitSectionBody } = require_markdown();
     var { sectionRuleIssues } = require_structure();
     var { changeSectionRule, ruleFor } = require_section_layout();
+    var { PageOrganizer } = require_page_organizer();
     var { runWithNotice: runWithNotice2 } = require_dom();
     var SectionsPanel = class {
       constructor(view) {
         this.view = view;
         this.t = view.t;
       }
+      clearPages() {
+        this.organizer?.stopDrag?.();
+        this.organizer = null;
+      }
       render() {
+        const previous = this.organizer;
+        this.clearPages();
         const panel = this.view.contentPanel;
-        if (!panel || this.view.panelMode !== "content") return;
+        if (!panel || this.view.panelMode !== "content" || this.view.inspector?.hidden) return;
         panel.empty();
         const resume = this.view.selected;
         if (!resume || this.view.sourceMarkdown === null || this.view.sourceMarkdown === void 0) return;
         const source = this.view.sourceMarkdown;
-        const editable = resume.recognized && !resume.protected;
-        const sections = splitSectionBody(sourceParts(source).body).sections;
+        const { editor, preview } = this.view;
+        const { edit } = editor;
+        if (edit && edit.file !== resume.file) return;
+        const editable = resume.recognized && !resume.protected && !this.view.themeEditor.draft && (!edit || !edit.conflicted && !editor.sourceField.readOnly);
+        const body = edit?.text ?? editableBody(source);
+        const sections = splitSectionBody(body).sections;
         const issues = sectionRuleIssues(sections, this.view.layout.current.sections);
         const actions = panel.createDiv({ cls: "resume-layout-content-actions" });
-        if (editable) this.renderSectionActions(actions, resume, source, sections);
-        if (this.view.layout.layoutUndo.get(resume.file)?.length) {
+        if (editable && edit) {
+          actions.createEl("button", {
+            text: this.t("insertBreakAtCursor"),
+            attr: { type: "button", title: this.t("insertBreakCursorHelp") }
+          }).addEventListener("click", () => runWithNotice2(() => editor.insertPageBreak(edit)));
+        } else if (editable) this.renderSectionActions(actions, resume, source, sections);
+        if (!edit && this.view.layout.layoutUndo.get(resume.file)?.length) {
           actions.createEl("button", { text: this.t("undoLast") }).addEventListener("click", () => void this.view.layout.undoLayoutChange());
         }
         for (const title of issues.duplicate) panel.createDiv({ cls: "resume-layout-hint", text: this.t("duplicateSectionRule", { title }) });
-        for (const title of issues.missing) {
+        for (const title of edit ? [] : issues.missing) {
           const row = panel.createDiv({ cls: "resume-layout-rule-warning" });
           row.createSpan({ text: this.t("missingSectionRule", { title }) });
           row.createEl("button", { text: this.t("clearRule") }).addEventListener("click", () => {
@@ -3973,15 +5028,24 @@ var require_sections_panel = __commonJS({
             this.render();
           });
         }
-        const list = panel.createDiv({ cls: "resume-layout-section-list" });
-        sections.forEach(({ title }, index) => this.renderSection(list, title, index, sections.length, source, editable, !!title && !issues.duplicate.includes(title)));
-        if (editable && sections.length > 1) this.enableSectionDrag(list, resume.file, source);
-        if (sections.length) {
-          panel.createDiv({
-            cls: "resume-layout-hint",
-            text: this.t(editable ? "sectionsHelpEditable" : "sectionsHelpReadOnly")
+        const model = preview.pageBreaksModel;
+        if (sections.length || model?.trailing || model?.starts.some((item) => item.manual)) {
+          const organizer = this.organizer = new PageOrganizer(this.view, body);
+          organizer.mount(panel, {
+            pending: previous?.pending && previous.file === resume.file && previous.edit === edit && previous.plan.body === body && previous.plan.rules === organizer.plan.rules,
+            tools: (row, { title, index }) => {
+              if (!edit && title && !issues.duplicate.includes(title)) this.renderTools(row, title, index);
+            }
           });
-        } else {
+          let help;
+          if (resume.protected) help = "pageBreakReadOnlyHelp";
+          else if (!resume.recognized) help = "pageBreakPreviewHelp";
+          else if (!organizer.aligned) help = "sectionPageMismatch";
+          else if (organizer.canAdd) help = "sectionsHelpPages";
+          else if (sections.length && organizer.plan.pages.length > 1) help = "sectionsHelpEditable";
+          else if (!edit && sections.length) help = "singleSectionHelp";
+          if (help) panel.createDiv({ cls: "resume-layout-hint", text: this.t(help) });
+        } else if (!edit) {
           panel.createDiv({
             cls: "resume-layout-modal-hint",
             text: editable ? this.t("createSectionsHelp") : this.t("emptySections")
@@ -4041,41 +5105,15 @@ var require_sections_panel = __commonJS({
         const reducedMotion = this.view.preview.paper.ownerDocument.defaultView.matchMedia("(prefers-reduced-motion: reduce)").matches;
         this.previewHeadings()[index]?.scrollIntoView({ block: "center", behavior: reducedMotion ? "instant" : "smooth" });
       }
-      renderSection(container, title, index, count, source, editable, unique) {
-        title ||= this.t("untitledSection");
-        const row = container.createDiv({ cls: "resume-layout-section-row" });
-        if (editable && count > 1) {
-          row.classList.add("is-sortable");
-          const grip = row.createSpan({ cls: "resume-layout-section-grip", attr: { "aria-hidden": "true" } });
-          setIcon(grip, "grip-vertical");
+      renderTools(row, title, index) {
+        const rule = ruleFor(this.view.layout.current.sections, title);
+        const flow = this.view.preview.sectionLayout;
+        if (flow?.sections[index]?.lists.length || rule.display === "tags") {
+          const tags = rule.display === "tags";
+          this.ruleButton(row, title, tags ? "sectionAsList" : "sectionAsTags", "tags", "display", tags ? void 0 : "tags");
         }
-        const jump = row.createEl("button", {
-          text: title,
-          cls: "resume-layout-section-label",
-          attr: { title: this.t("findSectionOnPage", { title }) }
-        });
-        jump.addEventListener("click", () => this.jumpToSection(index));
-        if (unique) {
-          const layout = this.view.layout.current;
-          const rule = ruleFor(layout.sections, title);
-          const flow = this.view.preview.sectionLayout;
-          if (flow?.sections[index]?.lists.length || rule.display === "tags") {
-            const tags = rule.display === "tags";
-            this.ruleButton(row, title, tags ? "sectionAsList" : "sectionAsTags", "tags", "display", tags ? void 0 : "tags");
-          }
-          const hidden = rule.hidden === true;
-          jump.disabled = hidden;
-          row.classList.toggle("is-muted-section", hidden);
-          this.ruleButton(row, title, hidden ? "showSection" : "hideSection", hidden ? "eye-off" : "eye", "hidden", hidden ? void 0 : true);
-        }
-        if (!editable) return;
-        for (const [delta, message, icon] of [[-1, "moveSectionUp", "arrow-up"], [1, "moveSectionDown", "arrow-down"]]) {
-          if (index + delta < 0 || index + delta >= count) continue;
-          const label = this.t(message, { title });
-          const button = row.createEl("button", { attr: { "aria-label": label, title: label } });
-          setIcon(button, icon);
-          button.addEventListener("click", () => void runWithNotice2(() => this.moveSection(index, index + delta, source)));
-        }
+        const hidden = rule.hidden === true;
+        this.ruleButton(row, title, hidden ? "showSection" : "hideSection", hidden ? "eye-off" : "eye", "hidden", hidden ? void 0 : true);
       }
       ruleButton(row, title, message, icon, key, value) {
         const label = this.t(message, { title });
@@ -4088,58 +5126,6 @@ var require_sections_panel = __commonJS({
           this.render();
         });
       }
-      enableSectionDrag(list, file, source) {
-        const rows = Array.from(list.children);
-        let gesture;
-        let indicator;
-        const findRow = (element) => {
-          const row = element?.closest(".resume-layout-section-row");
-          return row?.parentElement === list ? row : null;
-        };
-        const atPointer = (event) => {
-          const row = findRow(list.ownerDocument.elementFromPoint(event.clientX, event.clientY));
-          if (!row) return null;
-          const { top, height } = row.getBoundingClientRect();
-          return { row, after: event.clientY >= top + height / 2 };
-        };
-        const markTarget = (target) => {
-          indicator?.row.classList.remove("is-drop-before", "is-drop-after");
-          indicator = target;
-          indicator?.row.classList.add(indicator.after ? "is-drop-after" : "is-drop-before");
-        };
-        const clear = () => {
-          gesture?.row.classList.remove("is-dragging");
-          gesture = null;
-          markTarget(null);
-        };
-        list.addEventListener("pointerdown", (event) => {
-          const row = findRow(event.target);
-          if (!row || event.button !== 0 || event.target.closest("button")) return;
-          clear();
-          event.preventDefault();
-          gesture = { row, pointerId: event.pointerId, from: rows.indexOf(row) };
-          list.setPointerCapture(event.pointerId);
-          row.classList.add("is-dragging");
-        });
-        list.addEventListener("pointermove", (event) => {
-          if (gesture?.pointerId !== event.pointerId) return;
-          const target = atPointer(event);
-          markTarget(target?.row === gesture.row ? null : target);
-        });
-        list.addEventListener("pointerup", (event) => {
-          if (gesture?.pointerId !== event.pointerId) return;
-          const { from } = gesture;
-          const target = atPointer(event);
-          clear();
-          if (!target) return;
-          const insertion = rows.indexOf(target.row) + Number(target.after);
-          const to = insertion - Number(from < insertion);
-          if (to >= 0 && to !== from && this.view.selected?.file === file) {
-            void runWithNotice2(() => this.moveSection(from, to, source));
-          }
-        });
-        list.addEventListener("pointercancel", clear);
-      }
       addSection(title, source) {
         return this.changeContent(source, (body) => {
           if (!title || /[\r\n]/.test(title)) throw new Error(this.t("sectionNameRequired"));
@@ -4150,19 +5136,6 @@ var require_sections_panel = __commonJS({
           const separator = body.endsWith(newline.repeat(2)) || !body ? "" : body.endsWith(newline) ? newline : newline.repeat(2);
           return body + separator + `## ${title}` + newline;
         }, this.t("sectionAdded"));
-      }
-      async moveSection(from, to, source) {
-        if (from === to) return;
-        await this.changeContent(source, (body) => {
-          const { intro, sections } = splitSectionBody(body);
-          if (!sections[from] || !sections[to]) throw new Error(this.t("sectionsChanged"));
-          sections.splice(to, 0, sections.splice(from, 1)[0]);
-          const newline = body.includes("\r\n") ? "\r\n" : "\n";
-          return intro + sections.map(({ markdown }, index) => {
-            if (index === sections.length - 1 || markdown.endsWith(newline.repeat(2))) return markdown;
-            return markdown + (markdown.endsWith(newline) ? newline : newline.repeat(2));
-          }).join("");
-        }, this.t("sectionsReordered"));
       }
       async changeContent(source, transform, message) {
         const resume = this.view.selected;
@@ -4185,7 +5158,7 @@ var require_sections_panel = __commonJS({
 // src/workbench/view.js
 var require_view = __commonJS({
   "src/workbench/view.js"(exports2, module2) {
-    var { FileView, Notice: Notice2, setIcon } = require("obsidian");
+    var { FileView, MarkdownView: MarkdownView2, Notice: Notice2, setIcon } = require("obsidian");
     var { VIEW_TYPE: VIEW_TYPE2 } = require_identity();
     var { sourceParts, withEditedBody } = require_markdown();
     var { LayoutPanel } = require_layout_panel();
@@ -4255,18 +5228,8 @@ var require_view = __commonJS({
         const body = this.body = view.createDiv({ cls: "resume-layout-body" });
         this.preview.mount(body);
         this.layout.mountMarginHandles();
-        const inspector = this.inspector = body.createDiv({ cls: "resume-layout-inspector" });
-        this.editor.mount(body);
-        const tabs = this.tabs = inspector.createDiv({ cls: "resume-layout-panels" });
-        this.layoutTab = tabs.createEl("button", { text: this.t("layoutTab") });
-        this.layoutTab.addEventListener("click", () => this.setPanel("layout"));
-        this.contentTab = tabs.createEl("button", { text: this.t("sections") });
-        this.contentTab.addEventListener("click", () => this.setPanel("content"));
-        const layout = this.layoutElement = inspector.createDiv();
-        this.contentPanel = inspector.createDiv({ cls: "resume-layout-content" });
-        this.cssPanel = inspector.createDiv({ cls: "resume-layout-css-panel" });
-        this.setPanel(this.panelMode);
-        this.layout.mount(layout);
+        this.mountInspector(body);
+        this.layout.mount(this.layoutElement);
         this.preview.observe();
         this.registerEvent(this.app.metadataCache.on("changed", (file, contents) => {
           const bound = this.file;
@@ -4280,9 +5243,28 @@ var require_view = __commonJS({
         }));
         await this.show(this.file);
       }
+      mountInspector(body) {
+        const inspector = this.inspector = body.createDiv({ cls: "resume-layout-inspector" });
+        const tabs = this.tabs = inspector.createDiv({ cls: "resume-layout-panels" });
+        this.layoutTab = tabs.createEl("button");
+        this.layoutTab.addEventListener("click", () => {
+          if (!this.editor.edit) return this.setPanel("layout");
+          this.editor.showSource();
+          this.editor.sourceField.focus({ preventScroll: true });
+        });
+        this.contentTab = tabs.createEl("button", { text: this.t("sections") });
+        this.contentTab.addEventListener("click", () => this.setPanel("content"));
+        this.editor.mount(inspector);
+        this.layoutElement = inspector.createDiv();
+        this.contentPanel = inspector.createDiv({ cls: "resume-layout-content" });
+        this.cssPanel = inspector.createDiv({ cls: "resume-layout-css-panel" });
+        this.setPanel(this.panelMode);
+      }
       async onClose() {
+        this.sections.clearPages();
         await this.layout.waitForLayoutSave();
         await this.editor.endSourceEdit(true);
+        await this.plugin.state.flushRecentFile();
         this.editor.cancelCursorFollow();
         this.preview.dispose();
         await super.onClose();
@@ -4295,6 +5277,7 @@ var require_view = __commonJS({
         await this.show(file);
       }
       async onUnloadFile() {
+        this.sections.clearPages();
         await this.layout.waitForLayoutSave();
         if (await this.editor.endSourceEdit(true)) await this.show(null);
       }
@@ -4331,7 +5314,14 @@ var require_view = __commonJS({
         const content = empty.createDiv({ cls: "resume-layout-empty-content" });
         content.createEl("p", { text: this.t("emptyWorkbench") });
         const actions = content.createDiv({ cls: "resume-layout-empty-actions" });
-        const example = actions.createEl("button", { text: this.t("createExample"), cls: "mod-cta" });
+        this.emptyPreviewButton = actions.createEl("button", { cls: "mod-cta" });
+        this.emptyPreviewButton.addEventListener("click", async () => {
+          const file = this.suggestedNote;
+          if (!file || this.file) return;
+          if (!this.isAvailableNote(file)) return this.setSuggestedNote(null);
+          await this.bindFile(file);
+        });
+        const example = this.emptyExampleButton = actions.createEl("button", { text: this.t("createExample"), cls: "mod-cta" });
         this.emptyPickerButton = actions.createEl("button", { text: this.t("chooseExisting") });
         this.emptyPickerButton.addEventListener("click", () => this.openPicker());
         example.addEventListener("click", async () => {
@@ -4346,19 +5336,40 @@ var require_view = __commonJS({
             example.disabled = false;
           }
         });
-        const refresh = (file) => {
-          if (file.extension === "md" && !empty.hidden) this.updateEmptyChoices();
-        };
-        for (const event of ["create", "delete"]) this.registerEvent(this.app.vault.on(event, refresh));
+        this.registerEvent(this.app.workspace.on("active-leaf-change", (leaf) => {
+          if (!this.file && leaf?.view instanceof MarkdownView2) this.setSuggestedNote(leaf.view.file);
+        }));
+        for (const event of ["create", "delete", "rename"]) {
+          this.registerEvent(this.app.vault.on(event, (file) => {
+            if (file === this.suggestedNote || !empty.hidden && file.extension === "md") {
+              this.setSuggestedNote(event === "delete" && file === this.suggestedNote ? null : this.suggestedNote);
+            }
+          }));
+        }
+      }
+      isAvailableNote(file) {
+        return file?.extension === "md" && this.app.vault.getAbstractFileByPath(file.path) === file;
+      }
+      setSuggestedNote(file) {
+        this.suggestedNote = this.isAvailableNote(file) ? file : null;
+        if (this.emptyState && !this.emptyState.hidden) this.updateEmptyChoices();
       }
       updateEmptyChoices() {
+        const note = this.suggestedNote;
+        this.emptyPreviewButton.hidden = !note;
+        this.emptyPreviewButton.setText(note ? this.t("previewActiveNote", { name: note.basename }) : "");
+        this.emptyExampleButton.toggleClass("mod-cta", !note);
+        this.emptyPickerButton.setText(this.t(note ? "chooseOtherNote" : "chooseExisting"));
         const hasNotes = this.app.vault.getMarkdownFiles().length > 0;
         this.emptyPickerButton.disabled = !hasNotes;
         this.emptyPickerButton.title = hasNotes ? "" : this.t("noMarkdownNotes");
       }
       toggleInspector(collapsed = !this.inspectorCollapsed) {
+        const wasHidden = this.inspector.hidden;
         this.inspectorCollapsed = collapsed;
-        this.inspector.hidden = collapsed || !this.selected || !!this.editor.edit;
+        this.inspector.hidden = !this.selected || collapsed && !this.editor.edit;
+        if (this.inspector.hidden) this.sections.clearPages();
+        else if (wasHidden && this.panelMode === "content") this.sections.render();
         this.body.toggleClass("is-inspector-hidden", this.inspector.hidden);
         const label = collapsed ? this.t("showPanel") : this.t("hidePanel");
         this.inspectorButton.setAttribute("aria-label", label);
@@ -4372,7 +5383,7 @@ var require_view = __commonJS({
         const text = count ? this.t("sectionsTabHidden", { count }) : this.t("sections");
         if (this.contentTab && this.contentTab.textContent !== text) this.contentTab.setText(text);
         if (!this.hiddenBadge) return;
-        this.hiddenBadge.hidden = !this.selected || !count || !this.inspectorCollapsed && !this.editor.edit && this.panelMode !== "css";
+        this.hiddenBadge.hidden = !this.selected || !count || !this.inspector.hidden && this.panelMode !== "css";
         if (count) this.hiddenBadge.setText(this.t("hiddenExportHint", { count }));
       }
       setPanel(mode) {
@@ -4380,18 +5391,27 @@ var require_view = __commonJS({
           this.themeEditor.draft.requestClose(() => this.setPanel(mode));
           return;
         }
+        this.contentTab.disabled = !!this.editor.edit?.conflicted;
+        if (this.contentTab.disabled) mode = "source";
         this.panelMode = mode;
         const content = mode === "content";
         const css = mode === "css";
         this.tabs.hidden = css;
+        this.layoutTab.setText(this.t(this.editor.edit ? "sourceTab" : "layoutTab"));
         this.layoutTab.setAttribute("aria-pressed", String(!content));
         this.contentTab.setAttribute("aria-pressed", String(content));
-        this.layoutElement.hidden = content || css;
+        this.inspector.toggleClass("is-showing-source", mode === "source");
+        this.editor.sourcePane.hidden = mode !== "source";
+        this.layoutElement.hidden = mode !== "layout";
         this.contentPanel.hidden = !content;
         this.cssPanel.hidden = !css;
         this.updateExportButton();
         this.updateHiddenSections(this.hiddenCount ?? 0);
         if (content) this.sections.render();
+        else {
+          this.sections.clearPages();
+          this.contentPanel.empty();
+        }
       }
       updateFileTitle() {
         const resume = this.selected;
@@ -4401,7 +5421,7 @@ var require_view = __commonJS({
           master: [this.t("masterBadge"), this.t("masterHelp")],
           frozen: [this.t("frozenBadge"), this.t("frozenHelp")],
           protected: [this.t("protectedBadge"), this.t("protectedHelp")],
-          preview: [this.t("previewBadge"), this.t("previewHelp")]
+          preview: [this.t("previewBadge"), this.t(resume?.noteLayoutEnabled === false ? "previewLayoutOff" : "previewHelp")]
         };
         const badge = badges[resume?.protectionReason ?? (resume && !resume.recognized ? "preview" : "")];
         this.filePath.setText(badge?.[0] ?? "");
@@ -4413,6 +5433,7 @@ var require_view = __commonJS({
       }
       async show(file) {
         if (!this.preview.paper) return;
+        if (file !== this.selected?.file) this.sections.clearPages();
         const version = this.preview.beginRender();
         const prior = this.selected;
         let resume = this.plugin.catalog.resume(file, true);
@@ -4507,7 +5528,7 @@ var require_sample_resume_zh = __commonJS({
 
 // src/main.js
 var { MarkdownView, Notice, Plugin, TFolder } = require("obsidian");
-var { VIEW_TYPE } = require_identity();
+var { VIEW_TYPE, NOTE_LAYOUT_PROPERTY } = require_identity();
 var { obsidianLanguage, createTranslator } = require_localization();
 var { SettingsStore } = require_store();
 var { ResumeLayoutSettingTab } = require_tab();
@@ -4541,8 +5562,21 @@ var ResumeLayoutPlugin = class extends Plugin {
     this.presentation = new ResumePresentation(this.app, this.catalog, this.layouts, this.themes, this.styles, this.t);
     await this.themes.loadTemplates();
     this.registerView(VIEW_TYPE, (leaf) => new ResumeLayoutView(leaf, this));
+    this.registerPropertyType?.(NOTE_LAYOUT_PROPERTY, "checkbox");
+    this.registerEditorExtension(this.presentation.live.extension);
     this.addSettingTab(new ResumeLayoutSettingTab(this.app, this));
     this.addCommand({ id: "open", name: this.t("openCommand"), callback: () => void this.open() });
+    this.addCommand({
+      id: "toggle-note-layout",
+      name: this.t("toggleNoteLayoutCommand"),
+      checkCallback: (checking) => {
+        const file = this.app.workspace.getActiveViewOfType(MarkdownView)?.file;
+        const note = this.catalog.resume(file, true);
+        if (!note || !note.recognized && note.noteLayoutEnabled !== true || this.catalog.isProtected(note)) return false;
+        if (!checking) void runWithNotice(() => this.setNoteLayoutEnabled(file, !note.noteLayoutActive));
+        return true;
+      }
+    });
     this.addRibbonIcon("file-text", this.t("openAtelier"), () => void this.open());
     this.registerEvent(this.app.workspace.on("file-menu", (menu, file) => this.addFileMenuItem(menu, file)));
     this.registerNotebookNavigatorMenus();
@@ -4572,6 +5606,10 @@ var ResumeLayoutPlugin = class extends Plugin {
     const title = target === file ? "layoutThisResume" : target ? "layoutLinkedResume" : "previewAsResume";
     menu.addItem((item) => item.setTitle(this.t(title)).setIcon("file-text").onClick(() => void this.open((target ?? file).path)));
   }
+  async setNoteLayoutEnabled(file, enabled) {
+    await this.files.setNoteLayoutEnabled(file, enabled);
+    new Notice(this.t(enabled ? "noteLayoutEnabled" : "noteLayoutDisabled"));
+  }
   registerNotebookNavigatorMenus() {
     const plugins = this.app.plugins;
     let activeMenus;
@@ -4597,7 +5635,7 @@ var ResumeLayoutPlugin = class extends Plugin {
   }
   async open(path, allowPreview = false) {
     const { workspace, vault } = this.app;
-    let file;
+    let file, activeNote;
     if (path) {
       file = vault.getAbstractFileByPath(path);
       if (file?.extension !== "md") {
@@ -4605,7 +5643,9 @@ var ResumeLayoutPlugin = class extends Plugin {
         return;
       }
     } else {
-      file = this.catalog.resumeForNote(workspace.getActiveViewOfType(MarkdownView)?.file)?.file;
+      const current = workspace.getActiveViewOfType(MarkdownView)?.file;
+      if (current?.extension === "md" && vault.getAbstractFileByPath(current.path) === current) activeNote = current;
+      file = this.catalog.resumeForNote(activeNote)?.file;
       const recent = this.state.lastPath && vault.getAbstractFileByPath(this.state.lastPath);
       if (!file && recent?.extension === "md") file = recent;
       if (!file) {
@@ -4631,6 +5671,7 @@ var ResumeLayoutPlugin = class extends Plugin {
     if (workspace.activeLeaf !== leaf) workspace.setActiveLeaf(leaf, { focus: true });
     if (file && leaf.view.file !== file) await leaf.view.bindFile(file);
     else if (file && path) await leaf.view.show(file);
+    else if (!file && !leaf.view.file) leaf.view.setSuggestedNote(activeNote);
     return leaf.view;
   }
   showSettings() {

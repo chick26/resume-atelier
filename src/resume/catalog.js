@@ -1,4 +1,4 @@
-const { RESUME_CLASS } = require("../identity");
+const { RESUME_CLASS, NOTE_LAYOUT_PROPERTY } = require("../identity");
 const { layoutMetadata } = require("../layout/geometry");
 const { guessChinese } = require("./markdown");
 
@@ -22,9 +22,14 @@ class ResumeCatalog {
     const metadata = layoutMetadata(frontmatter);
     const master = classes.includes("lapis-cv-master") || frontmatter.type === "master-resume";
     const markedResume = classes.includes("lapis-cv") && classes.includes(RESUME_CLASS);
-    const recognized = markedResume || !!(metadata.template || metadata.geometry || metadata.density || Object.keys(metadata.sections).length)
-      || master || ["resume-draft", "tailored-resume"].includes(frontmatter.type);
+    const application = frontmatter.type === "application";
+    const noteLayoutEnabled = frontmatter[NOTE_LAYOUT_PROPERTY];
+    // Only resume metadata allows paper auto-save. A display preference alone
+    // may style a note, but never makes it an editable resume.
+    const recognized = !application && (markedResume || master || ["resume-draft", "tailored-resume"].includes(frontmatter.type)
+      || !!(metadata.template || metadata.geometry || metadata.density || Object.keys(metadata.sections).length));
     if (!recognized && !allowAny) return null;
+    const noteLayoutActive = !application && noteLayoutEnabled !== false && (noteLayoutEnabled === true || recognized);
     for (const required of ["lapis-cv", RESUME_CLASS]) {
       if (!classes.includes(required)) classes.push(required);
     }
@@ -42,8 +47,8 @@ class ResumeCatalog {
       : file.basename;
     const source = master ? this.linkedFile(frontmatter.source, file.path) : null;
     return {
-      file, classes, declaredClasses, label, master, source, explicitLanguage, recognized, ...metadata,
-      sourceLink: master && frontmatter.source, explicitProtection: frontmatter.resume_protected === true,
+      file, classes, declaredClasses, label, master, source, explicitLanguage, recognized, noteLayoutEnabled, noteLayoutActive, ...metadata,
+      sourceLink: master && frontmatter.source, explicitProtection: application || frontmatter.resume_protected === true,
       stale: frontmatter.stale === true, status: frontmatter.status, company: jobProperties?.company,
     };
   }
