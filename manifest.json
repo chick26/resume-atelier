@@ -3,7 +3,7 @@
   "name": "Resume Atelier",
   "version": "0.9.0",
   "minAppVersion": "1.7.2",
-  "description": "Lay out Markdown resumes with A4 or US Letter page guides, single-column and timeline themes, and native PDF export.",
+  "description": "Design Markdown resumes with live A4 or US Letter previews, themes, and native PDF export. Open tailored drafts from CareerOS application notes.",
   "author": "Chick Lee",
   "isDesktopOnly": true,
   "authorUrl": "https://github.com/chick26"

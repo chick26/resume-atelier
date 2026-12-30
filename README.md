@@ -1,8 +1,10 @@
 # Resume Atelier · 简历工坊
 
-Write and design resumes in Obsidian using plain Markdown, with a live A4 / US Letter page preview, switchable themes, and native PDF export.
+Write a resume in Markdown, preview it on A4 or US Letter as you edit, and export it to PDF with Obsidian’s native dialog.
 
 [Install in Obsidian](https://community.obsidian.md/plugins/resume-atelier) · [Quick start](#quick-start) · [Markdown format](#markdown-format) · [简体中文](#简体中文)
+
+**Applying for a specific role?** [CareerOS](https://github.com/chick26/career-os#install) is an optional set of skills for Codex and Claude Code. Compare your experience with a job description and draft a tailored resume in English or Chinese. [See the same project on a QA resume and an operations resume](https://github.com/chick26/career-os#one-project-two-resumes).
 
 ![Resume Atelier workbench with an A4 resume preview and layout controls](docs/images/workbench.png)
 
@@ -38,6 +40,7 @@ Requires Obsidian desktop **1.7.2** or later. The interface automatically follow
 
 - **Start from scratch.** Right-click a folder in the file explorer or Notebook Navigator and choose **New resume**. Replace the sample text with your own. You can also open Resume Atelier from the left ribbon or run **Open workbench** from the command palette. The empty workbench offers **Create sample resume** and a note picker. If you were writing a note, you can preview it directly.
 - **Try your own note.** Right-click a Markdown file and choose **Preview in Resume Atelier…**. Try a theme, drag the margins, or export a PDF. Your original note stays unchanged during preview. Double-clicking text in preview shows how to start editing.
+- **Open a CareerOS draft.** In the file explorer, right-click the role’s `application.md` and choose **Open linked resume in Resume Atelier** to lay out the draft for that job.
 - **Keep the layout.** Choose **Save as resume** under **Layout** to save the page settings in the same note. **Save and edit** also opens the text editor beside the page. To return to a saved resume, right-click it and choose **Open in Resume Atelier**.
 
 ### 2. Write in the note or the workbench
@@ -89,9 +92,11 @@ Resume Atelier formats standard Markdown headings and lists automatically:
 
 ## 简体中文
 
-**简历工坊（Resume Atelier）** 让你在 Obsidian 里直接用纯 Markdown 写简历，提供 A4 / US Letter 实时纸面预览、多套内置主题、一键排版微调与 Obsidian 原生 PDF 导出。
+**简历工坊（Resume Atelier）** 让你在 Obsidian 里写 Markdown 简历，边写边看 A4 或 US Letter 的分页效果，排好版后用原生对话框导出 PDF。
 
 [社区插件页](https://community.obsidian.md/plugins/resume-atelier) · [安装方式](#安装方式) · [三步上手](#三步上手) · [Markdown 写作格式](#markdown-写作格式)
+
+**想针对岗位改简历？** 可以给 Codex 或 Claude Code 选装 [CareerOS 求职 Skills](https://github.com/chick26/career-os#安装)，用已有经历对照职位要求，写出中文或英文定制稿。[看看同一段经历投测试岗和运营岗怎么写](https://github.com/chick26/career-os#同一段经历两份简历)。
 
 ### 核心功能
 
@@ -125,6 +130,7 @@ Resume Atelier formats standard Markdown headings and lists automatically:
 
 - **从零新建。** 在文件列表或 Notebook Navigator 里右键文件夹，选择「新建简历」，把示例文字替换成自己的内容。也可以点击左侧栏的「打开简历工坊」图标，或从命令面板运行「打开工作台」。空白工作台可以新建示例简历、选择已有笔记，也会提供刚才正在写的笔记供你预览。
 - **试排自己的 Markdown。** 右键文件，选择「用简历工坊预览…」。可以切主题、拖动页边距、直接导出 PDF，原笔记保持不变。双击预览文字会提示如何开始编辑。
+- **打开 CareerOS 定制稿。** 在文件列表里右键对应岗位的申请卡片 `application.md`，选择「在简历工坊打开关联简历」，即可直接为这份草稿排版。
 - **保留这份版式。** 点「版式」底部的「保存为简历」，版式会保存在同一份笔记里。想马上改正文，可以直接点右上角的「保存并编辑」。以后右键这份简历，选「用简历工坊打开」即可。
 
 #### 2. 在原笔记写作，在工坊调整纸面
